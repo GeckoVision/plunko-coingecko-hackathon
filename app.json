@@ -1,0 +1,28 @@
+{
+  "expo": {
+    "scheme": "kobby",
+    "userInterfaceStyle": "automatic",
+    "orientation": "default",
+    "web": {
+      "output": "static"
+    },
+    "name": "kobby",
+    "slug": "kobby",
+    "android": {
+      "blockedPermissions": ["android.permission.SYSTEM_ALERT_WINDOW"],
+      "package": "com.anonymous.kobby"
+    },
+    "plugins": [
+      [
+        "expo-dev-client",
+        {
+          "showMenuAtLaunch": false,
+          "skipOnboarding": true
+        }
+      ],
+      "expo-router",
+      "expo-secure-store",
+      "expo-web-browser"
+    ]
+  }
+}
