@@ -1,4 +1,4 @@
-// Ten anonymous events, so Plunko can count where people stop on the path. Each one is a name,
+// Eleven anonymous events, so Plunko can count where people stop on the path. Each one is a name,
 // the surface ("app" or "web") and at most one small detail from a fixed list. Nothing else can be
 // sent: no wallet address, no goal name, no amount, no id of any kind, no free text. The server
 // rejects anything outside these lists and writes one count line. It keeps no database and calls
@@ -43,6 +43,12 @@ export const EVENT_DETAILS = {
   sign_open: ["funded", "unfunded"],
   /** A deposit landed and matched the review: the "$1 to try", the first step, or a later one. */
   deposit_signed: ["trial", "first", "next"],
+  /**
+   * Onboarding finished: which of the offered countries the saver picked (founder, 15 Dec 2026: the
+   * app is listed worldwide, and this is how Plunko learns where savers are). Only the choice made
+   * on the screen; never the phone's location, region or language.
+   */
+  country_chosen: ["bo", "py", "ar", "br", "other"],
 } as const;
 
 export type EventName = keyof typeof EVENT_DETAILS;
@@ -84,6 +90,15 @@ export function momentDetail(kind: "deposit" | "withdraw", trial: boolean): Even
 export function depositDetail(input: { trial: boolean; first: boolean }): EventDetail<"deposit_signed"> {
   if (input.trial) return "trial";
   return input.first ? "first" : "next";
+}
+
+/** The onboarding country as a detail; null before a country is picked. */
+export function countryDetail(country: "BO" | "PY" | "AR" | "BR" | "other" | null | undefined): EventDetail<"country_chosen"> | null {
+  if (country === "BO") return "bo";
+  if (country === "PY") return "py";
+  if (country === "AR") return "ar";
+  if (country === "BR") return "br";
+  return country === "other" ? "other" : null;
 }
 
 export const EVENT_PATH = "/api/trpc/kobby.event";

@@ -106,7 +106,7 @@ describe("policy text", () => {
   });
 
   it("carries each page's effective date (the terms changed on 14 December 2026: the savings total)", () => {
-    expect(read(join(site, "privacy/index.html"))).toContain("Effective date: 11 December 2026");
+    expect(read(join(site, "privacy/index.html"))).toContain("Effective date: 15 December 2026");
     expect(read(join(site, "terms/index.html"))).toContain("Effective date: 14 December 2026");
   });
 });

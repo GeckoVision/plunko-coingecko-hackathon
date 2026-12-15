@@ -35,6 +35,7 @@ export const eventInputSchema = z.discriminatedUnion("name", [
   shape("add_money_open"),
   shape("sign_open"),
   shape("deposit_signed"),
+  shape("country_chosen"),
 ]);
 
 /** The keys a log line may hold, in order. */

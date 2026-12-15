@@ -5,7 +5,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { createApp, type AppOptions } from "../server/_core/app";
 import { EVENT_LOG_KEYS, eventInputSchema, eventLogLine, eventsEnabled, recordEvent } from "../server/services/events";
-import { EVENT_DETAILS, EVENT_NAMES, EVENT_PATH, EVENT_SURFACES, eventRequest, momentDetail, planDetail, returnBucket, signatureDetail, signatureOutcome, type PlunkoEvent } from "../shared/events";
+import { countryDetail, EVENT_DETAILS, EVENT_NAMES, EVENT_PATH, EVENT_SURFACES, eventRequest, momentDetail, planDetail, returnBucket, signatureDetail, signatureOutcome, type PlunkoEvent } from "../shared/events";
 
 const root = join(__dirname, "..");
 const read = (file: string) => readFileSync(join(root, file), "utf8");
@@ -35,8 +35,8 @@ async function start(options: AppOptions = {}): Promise<string> {
 
 const post = (base: string, body: unknown) => fetch(`${base}${EVENT_PATH}`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ json: body }) });
 
-describe("the ten anonymous events: what may be sent", () => {
-  it("has exactly ten names, each with a short fixed list of details", () => {
+describe("the eleven anonymous events: what may be sent", () => {
+  it("has exactly eleven names, each with a short fixed list of details", () => {
     expect(EVENT_NAMES).toEqual([
       "goal_set",
       "number_seen",
@@ -48,6 +48,7 @@ describe("the ten anonymous events: what may be sent", () => {
       "add_money_open",
       "sign_open",
       "deposit_signed",
+      "country_chosen",
     ]);
     expect(EVENT_SURFACES).toEqual(["app", "web"]);
     expect(EVENT_DETAILS.plan_changed).toEqual(["conservative", "balanced", "aggressive"]);
@@ -260,14 +261,15 @@ describe("the client: fire and forget, three fields, no credentials", () => {
     }
     // goal_set x2, number_seen x2, plan_changed x3 (the profile screen, its detail, and the Higher yield warning), signature_result x4, moment_shown, return_open,
     // and the funnel: sign_in, add_money_open, sign_open, deposit_signed.
-    expect(calls).toHaveLength(17);
+    // and country_chosen, once, when onboarding finishes.
+    expect(calls).toHaveLength(18);
     const seen = new Set<string>();
     for (const call of calls) {
-      const name = /"(goal_set|number_seen|plan_changed|signature_result|moment_shown|return_open|sign_in|add_money_open|sign_open|deposit_signed)"/.exec(call)?.[1];
+      const name = /"(goal_set|number_seen|plan_changed|signature_result|moment_shown|return_open|sign_in|add_money_open|sign_open|deposit_signed|country_chosen)"/.exec(call)?.[1];
       expect(name, call).toBeTruthy();
       seen.add(name as string);
       const detail = call.slice(call.indexOf(`"${name}"`) + (name as string).length + 2);
-      expect(detail, call).toMatch(/^, ("(named|unnamed|monthly|past_days)"|cleanGoalName\([^)]*\) \? "named" : "unnamed"|detail|openBucket|momentDetail\(kind, trial\)|signatureDetail\(.*\)|method|firstWay|depositDetail\(\{ trial, first \}\)|walletUsdc !== null && walletUsdc >= 1 \? "funded" : "unfunded")\)?$/);
+      expect(detail, call).toMatch(/^, ("(named|unnamed|monthly|past_days)"|cleanGoalName\([^)]*\) \? "named" : "unnamed"|detail|openBucket|momentDetail\(kind, trial\)|signatureDetail\(.*\)|method|firstWay|depositDetail\(\{ trial, first \}\)|walletUsdc !== null && walletUsdc >= 1 \? "funded" : "unfunded"|country)\)?$/);
       expect(detail, call).not.toMatch(/address|owner|wallet\.|goalName|state\.|usd|amount|target|signature\b(?!Detail|Outcome)/);
     }
     expect([...seen].sort()).toEqual([...EVENT_NAMES].sort());
@@ -277,10 +279,28 @@ describe("the client: fire and forget, three fields, no credentials", () => {
 describe("the privacy page says so", () => {
   it("adds one sentence on anonymous counts, with no wallet or personal data", () => {
     const page = read("site/privacy/index.html");
-    expect(page).toMatch(/<strong>Anonymous counts\.<\/strong> The app tells our server when one of six steps happens \(for example, "a goal was set"\), and our server keeps a count per day that holds no wallet address, no goal name, no amount and no other personal data\./);
+    // The page states the number of events: a new event needs the page (and its date) updated too.
+    expect(EVENT_NAMES.length).toBe(11);
+    expect(page).toMatch(/<strong>Anonymous counts\.<\/strong> The app tells our server when one of eleven steps happens \(for example, "a goal was set", or which of the offered countries you picked in the first screens; never your location\), and our server keeps a count per day that holds no wallet address, no goal name, no amount and no other personal data\./);
     // The page no longer says there are no analytics at all: it says none from a third party.
     expect(page).not.toMatch(/no analytics or advertising trackers|No analytics, advertising/i);
     expect(page).toMatch(/no third-party analytics/);
     expect(page).toMatch(/no cookies/);
+  });
+});
+
+describe("country_chosen", () => {
+  it("carries only the offered country the saver picked", () => {
+    expect(EVENT_DETAILS.country_chosen).toEqual(["bo", "py", "ar", "br", "other"]);
+    expect(countryDetail("BR")).toBe("br");
+    expect(countryDetail("other")).toBe("other");
+    expect(countryDetail(null)).toBeNull();
+    expect(eventInputSchema.safeParse({ name: "country_chosen", surface: "app", detail: "br" }).success).toBe(true);
+    expect(eventInputSchema.safeParse({ name: "country_chosen", surface: "app", detail: "us" }).success).toBe(false);
+  });
+
+  it("is sent once, when onboarding finishes", () => {
+    const onboarding = readFileSync(join(__dirname, "..", "app", "onboarding.tsx"), "utf8");
+    expect(onboarding).toMatch(/const country = countryDetail\(state\.country\);\n\s*if \(country\) track\("country_chosen", country\);/);
   });
 });

@@ -16,6 +16,7 @@ import { ScreenContainer } from "@/components/screen-container";
 import { FONT } from "@/lib/font-names";
 import { safeNext } from "@/lib/navigation";
 import { track, trackOnce } from "@/lib/data/events";
+import { countryDetail } from "@/shared/events";
 import { useCopy, useT } from "@/lib/i18n/use-copy";
 import { clearDeleted, wasJustDeleted } from "@/lib/state/reset";
 import { useSession } from "@/lib/state/session";
@@ -361,6 +362,9 @@ export default function Onboarding() {
     clearDeleted();
     // Counted without the name itself: only whether the goal has one.
     track("goal_set", cleanGoalName(draft.name) ? "named" : "unnamed");
+    // Which offered country was picked, and nothing else about where the saver is.
+    const country = countryDetail(state.country);
+    if (country) track("country_chosen", country);
     // On web the screens were history entries; drop them so Back from the plan does not reopen them.
     if (web && router.canDismiss()) router.dismissAll();
     router.replace((next ?? PLAN_ROUTES.plan) as never);

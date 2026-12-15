@@ -1,4 +1,4 @@
-// The client side of Plunko's six anonymous events (shared/events.ts). Fire and forget: the call
+// The client side of Plunko's anonymous events (shared/events.ts). Fire and forget: the call
 // never waits, never throws and never shows anything, so a failed count cannot touch the path.
 // It sends the event's name, "app" or "web", and one detail from a fixed list. Never a wallet
 // address, a goal name, an amount or an id.
