@@ -1,0 +1,1154 @@
+{
+  "dataset": "kobby-saving-rates",
+  "builtAt": "2026-12-06T08:04:08Z",
+  "fetchedAt": "2026-12-06T07:52:48Z",
+  "notes": "Read from keyless public endpoints in one window that started at fetchedAt. Rates are in percent per year and change every day. A null means the response did not carry the value; the app shows \"Can't tell\".",
+  "kamino": {
+    "name": "Kamino Lend USDC, main market",
+    "reserve": "D6q6wuQSrifJKZYpR1M8R4YawnLDtDsMmWM1NbBmgJ59",
+    "sourceUrl": "https://api.kamino.finance/kamino-market/7u3HeHxYDLhnCoErrtycNokbQYbWGzLs6JSDqGAv5PfF/reserves/metrics?env=mainnet-beta",
+    "fetchedAt": "2026-12-06T07:52:48Z",
+    "interestApyPct": 3.0007922490387973,
+    "suppliedUsd": 158988226.61474326,
+    "borrowedUsd": 119654675.01190814,
+    "lentOutPct": 75.26008532811218,
+    "rewardsApyPct": 0,
+    "rewardsAsOf": "2026-12-05",
+    "withdrawableUsd": 35982547.16486743,
+    "withdrawableAsOf": "2026-12-05",
+    "protocolTakePct": 10,
+    "history": {
+      "sourceUrl": "https://api.kamino.finance/kamino-market/7u3HeHxYDLhnCoErrtycNokbQYbWGzLs6JSDqGAv5PfF/reserves/D6q6wuQSrifJKZYpR1M8R4YawnLDtDsMmWM1NbBmgJ59/metrics/history?env=mainnet-beta&start=2026-09-07T00:00:00Z&end=2026-12-06T00:00:00Z&frequency=day",
+      "fetchedAt": "2026-12-06T07:52:48Z",
+      "start": "2026-09-07T00:00:00Z",
+      "end": "2026-12-06T00:00:00Z",
+      "days": [
+        {
+          "day": "2026-09-07",
+          "supplyApyPct": 3.605106942094677,
+          "rewardsApyPct": null,
+          "lentOutPct": 81.59940248018496,
+          "withdrawableUsd": 22619977.540567055,
+          "protocolTakePct": 10
+        },
+        {
+          "day": "2026-09-08",
+          "supplyApyPct": 3.6213127539684717,
+          "rewardsApyPct": null,
+          "lentOutPct": 79.32173753995559,
+          "withdrawableUsd": 26400101.65906131,
+          "protocolTakePct": 10
+        },
+        {
+          "day": "2026-09-09",
+          "supplyApyPct": 3.8012707163309822,
+          "rewardsApyPct": null,
+          "lentOutPct": 80.53845434955888,
+          "withdrawableUsd": 24728271.38763383,
+          "protocolTakePct": 10
+        },
+        {
+          "day": "2026-09-10",
+          "supplyApyPct": 4.094356569315634,
+          "rewardsApyPct": null,
+          "lentOutPct": 81.64519096900054,
+          "withdrawableUsd": 22847828.907793984,
+          "protocolTakePct": 10
+        },
+        {
+          "day": "2026-09-11",
+          "supplyApyPct": 4.324483145090067,
+          "rewardsApyPct": null,
+          "lentOutPct": 83.14081128601624,
+          "withdrawableUsd": 20882308.65917787,
+          "protocolTakePct": 10
+        },
+        {
+          "day": "2026-09-12",
+          "supplyApyPct": 3.7514644687375664,
+          "rewardsApyPct": null,
+          "lentOutPct": 81.78224761923177,
+          "withdrawableUsd": 22725666.371043865,
+          "protocolTakePct": 10
+        },
+        {
+          "day": "2026-09-13",
+          "supplyApyPct": 3.8001440715665047,
+          "rewardsApyPct": null,
+          "lentOutPct": 81.25628439366146,
+          "withdrawableUsd": 23387462.468881104,
+          "protocolTakePct": 10
+        },
+        {
+          "day": "2026-09-14",
+          "supplyApyPct": 3.9394448445072108,
+          "rewardsApyPct": null,
+          "lentOutPct": 80.43383558896326,
+          "withdrawableUsd": 24613592.836071305,
+          "protocolTakePct": 10
+        },
+        {
+          "day": "2026-09-15",
+          "supplyApyPct": 3.933429370805536,
+          "rewardsApyPct": null,
+          "lentOutPct": 81.2200385308112,
+          "withdrawableUsd": 23617296.736657247,
+          "protocolTakePct": 10
+        },
+        {
+          "day": "2026-09-16",
+          "supplyApyPct": 4.438999576672061,
+          "rewardsApyPct": null,
+          "lentOutPct": 84.50077938106512,
+          "withdrawableUsd": 19449986.141787123,
+          "protocolTakePct": 10
+        },
+        {
+          "day": "2026-09-17",
+          "supplyApyPct": 4.408017849020557,
+          "rewardsApyPct": null,
+          "lentOutPct": 84.00502747824751,
+          "withdrawableUsd": 20197223.627696205,
+          "protocolTakePct": 10
+        },
+        {
+          "day": "2026-09-18",
+          "supplyApyPct": 4.328468417590413,
+          "rewardsApyPct": null,
+          "lentOutPct": 83.64597064904709,
+          "withdrawableUsd": 20614485.8604112,
+          "protocolTakePct": 10
+        },
+        {
+          "day": "2026-09-19",
+          "supplyApyPct": 4.384163299330748,
+          "rewardsApyPct": null,
+          "lentOutPct": 84.89355018167458,
+          "withdrawableUsd": 18957066.010665324,
+          "protocolTakePct": 10
+        },
+        {
+          "day": "2026-09-20",
+          "supplyApyPct": 4.19038080739405,
+          "rewardsApyPct": null,
+          "lentOutPct": 84.17242727719264,
+          "withdrawableUsd": 19857137.83530677,
+          "protocolTakePct": 10
+        },
+        {
+          "day": "2026-09-21",
+          "supplyApyPct": 5.103457188012829,
+          "rewardsApyPct": null,
+          "lentOutPct": 88.07855306179728,
+          "withdrawableUsd": 14678261.883278538,
+          "protocolTakePct": 10
+        },
+        {
+          "day": "2026-09-22",
+          "supplyApyPct": 4.815275657531797,
+          "rewardsApyPct": null,
+          "lentOutPct": 87.88040559532556,
+          "withdrawableUsd": 15271464.226120092,
+          "protocolTakePct": 10
+        },
+        {
+          "day": "2026-09-23",
+          "supplyApyPct": 5.126339574396666,
+          "rewardsApyPct": null,
+          "lentOutPct": 91.4085486950087,
+          "withdrawableUsd": 10686257.452951064,
+          "protocolTakePct": 10
+        },
+        {
+          "day": "2026-09-24",
+          "supplyApyPct": 5.690742119613923,
+          "rewardsApyPct": null,
+          "lentOutPct": 94.5103952028853,
+          "withdrawableUsd": 6623121.112184618,
+          "protocolTakePct": 10
+        },
+        {
+          "day": "2026-09-25",
+          "supplyApyPct": 5.301699328458551,
+          "rewardsApyPct": null,
+          "lentOutPct": 94.31241292542263,
+          "withdrawableUsd": 6892780.258410457,
+          "protocolTakePct": 10
+        },
+        {
+          "day": "2026-09-26",
+          "supplyApyPct": 5.035868077686982,
+          "rewardsApyPct": null,
+          "lentOutPct": 93.18792507160579,
+          "withdrawableUsd": 8388329.609468159,
+          "protocolTakePct": 10
+        },
+        {
+          "day": "2026-09-27",
+          "supplyApyPct": 5.207423733627933,
+          "rewardsApyPct": null,
+          "lentOutPct": 93.87785595717875,
+          "withdrawableUsd": 7508641.626587282,
+          "protocolTakePct": 10
+        },
+        {
+          "day": "2026-09-28",
+          "supplyApyPct": 5.015674306917879,
+          "rewardsApyPct": null,
+          "lentOutPct": 91.78033066846443,
+          "withdrawableUsd": 10081176.143607814,
+          "protocolTakePct": 10
+        },
+        {
+          "day": "2026-09-29",
+          "supplyApyPct": 14.482675188813731,
+          "rewardsApyPct": null,
+          "lentOutPct": 94.91385397371542,
+          "withdrawableUsd": 6059705.68941319,
+          "protocolTakePct": 10
+        },
+        {
+          "day": "2026-09-30",
+          "supplyApyPct": 12.268490387546551,
+          "rewardsApyPct": null,
+          "lentOutPct": 92.58592509819887,
+          "withdrawableUsd": 8891229.969595209,
+          "protocolTakePct": 10
+        },
+        {
+          "day": "2026-10-01",
+          "supplyApyPct": 4.801773036464064,
+          "rewardsApyPct": null,
+          "lentOutPct": 89.79399590129503,
+          "withdrawableUsd": 12468097.05074376,
+          "protocolTakePct": 10
+        },
+        {
+          "day": "2026-10-02",
+          "supplyApyPct": 4.926521684259842,
+          "rewardsApyPct": null,
+          "lentOutPct": 90.9928083648317,
+          "withdrawableUsd": 10923918.633275943,
+          "protocolTakePct": 10
+        },
+        {
+          "day": "2026-10-03",
+          "supplyApyPct": 4.742983867322288,
+          "rewardsApyPct": null,
+          "lentOutPct": 90.84538547669759,
+          "withdrawableUsd": 11094886.039632887,
+          "protocolTakePct": 10
+        },
+        {
+          "day": "2026-10-04",
+          "supplyApyPct": 5.105760830819654,
+          "rewardsApyPct": null,
+          "lentOutPct": 91.2498243205922,
+          "withdrawableUsd": 10575736.716424488,
+          "protocolTakePct": 10
+        },
+        {
+          "day": "2026-10-05",
+          "supplyApyPct": 4.835471793671404,
+          "rewardsApyPct": null,
+          "lentOutPct": 91.43342390779866,
+          "withdrawableUsd": 10361661.213296758,
+          "protocolTakePct": 10
+        },
+        {
+          "day": "2026-10-06",
+          "supplyApyPct": 4.648655150205692,
+          "rewardsApyPct": null,
+          "lentOutPct": 91.36661995539727,
+          "withdrawableUsd": 10490207.50630127,
+          "protocolTakePct": 10
+        },
+        {
+          "day": "2026-10-07",
+          "supplyApyPct": 4.5254757135386345,
+          "rewardsApyPct": 0,
+          "lentOutPct": 90.77766539513206,
+          "withdrawableUsd": 11321068.476229405,
+          "protocolTakePct": 10
+        },
+        {
+          "day": "2026-10-08",
+          "supplyApyPct": 4.465863545104726,
+          "rewardsApyPct": 0,
+          "lentOutPct": 90.51611103911131,
+          "withdrawableUsd": 11728847.097790089,
+          "protocolTakePct": 10
+        },
+        {
+          "day": "2026-10-09",
+          "supplyApyPct": 4.892204757478223,
+          "rewardsApyPct": 0,
+          "lentOutPct": 91.58933214072584,
+          "withdrawableUsd": 10326569.450783644,
+          "protocolTakePct": 10
+        },
+        {
+          "day": "2026-10-10",
+          "supplyApyPct": 4.96210116217002,
+          "rewardsApyPct": 0,
+          "lentOutPct": 92.04564997474071,
+          "withdrawableUsd": 9706181.626168543,
+          "protocolTakePct": 10
+        },
+        {
+          "day": "2026-10-11",
+          "supplyApyPct": 5.116307932535762,
+          "rewardsApyPct": 0,
+          "lentOutPct": 93.01295333551933,
+          "withdrawableUsd": 8463979.484920299,
+          "protocolTakePct": 10
+        },
+        {
+          "day": "2026-10-12",
+          "supplyApyPct": 5.186973195976641,
+          "rewardsApyPct": 0,
+          "lentOutPct": 94.13108226682817,
+          "withdrawableUsd": 7068523.868401643,
+          "protocolTakePct": 10
+        },
+        {
+          "day": "2026-10-13",
+          "supplyApyPct": 5.4533299534965565,
+          "rewardsApyPct": 0,
+          "lentOutPct": 94.42453783829943,
+          "withdrawableUsd": 6724829.031807849,
+          "protocolTakePct": 10
+        },
+        {
+          "day": "2026-10-14",
+          "supplyApyPct": 6.35740229715546,
+          "rewardsApyPct": 0,
+          "lentOutPct": 95.10308436042821,
+          "withdrawableUsd": 5917484.3469674885,
+          "protocolTakePct": 10
+        },
+        {
+          "day": "2026-10-15",
+          "supplyApyPct": 6.556434030950867,
+          "rewardsApyPct": 0,
+          "lentOutPct": 95.24687935789724,
+          "withdrawableUsd": 5793928.71627479,
+          "protocolTakePct": 10
+        },
+        {
+          "day": "2026-10-16",
+          "supplyApyPct": 6.751304736962813,
+          "rewardsApyPct": 0,
+          "lentOutPct": 94.18880333405166,
+          "withdrawableUsd": 7259452.008591572,
+          "protocolTakePct": 10
+        },
+        {
+          "day": "2026-10-17",
+          "supplyApyPct": 4.990739621186111,
+          "rewardsApyPct": 0,
+          "lentOutPct": 89.80468129415821,
+          "withdrawableUsd": 13400642.328064803,
+          "protocolTakePct": 10
+        },
+        {
+          "day": "2026-10-18",
+          "supplyApyPct": 4.861232902787081,
+          "rewardsApyPct": 0,
+          "lentOutPct": 89.18468209571284,
+          "withdrawableUsd": 14274558.965892328,
+          "protocolTakePct": 10
+        },
+        {
+          "day": "2026-10-19",
+          "supplyApyPct": 4.938140342278176,
+          "rewardsApyPct": 0,
+          "lentOutPct": 90.6217351096752,
+          "withdrawableUsd": 12356554.854274007,
+          "protocolTakePct": 10
+        },
+        {
+          "day": "2026-10-20",
+          "supplyApyPct": 5.277121183104952,
+          "rewardsApyPct": 0,
+          "lentOutPct": 93.04232384155222,
+          "withdrawableUsd": 9190576.870881166,
+          "protocolTakePct": 10
+        },
+        {
+          "day": "2026-10-21",
+          "supplyApyPct": 5.650185405749522,
+          "rewardsApyPct": 0,
+          "lentOutPct": 92.3085942857234,
+          "withdrawableUsd": 10262983.856961519,
+          "protocolTakePct": 10
+        },
+        {
+          "day": "2026-10-22",
+          "supplyApyPct": 5.0537672400082405,
+          "rewardsApyPct": 0,
+          "lentOutPct": 91.990649885289,
+          "withdrawableUsd": 10669956.62909484,
+          "protocolTakePct": 10
+        },
+        {
+          "day": "2026-10-23",
+          "supplyApyPct": 5.079559888000728,
+          "rewardsApyPct": 0,
+          "lentOutPct": 90.61473501020156,
+          "withdrawableUsd": 12446275.41969429,
+          "protocolTakePct": 10
+        },
+        {
+          "day": "2026-10-24",
+          "supplyApyPct": 4.754638617690577,
+          "rewardsApyPct": 0,
+          "lentOutPct": 90.61609300371056,
+          "withdrawableUsd": 12357062.169761924,
+          "protocolTakePct": 10
+        },
+        {
+          "day": "2026-10-25",
+          "supplyApyPct": 5.083533139063036,
+          "rewardsApyPct": 0,
+          "lentOutPct": 90.66943240334625,
+          "withdrawableUsd": 12273162.835512808,
+          "protocolTakePct": 10
+        },
+        {
+          "day": "2026-10-26",
+          "supplyApyPct": 4.918541167654937,
+          "rewardsApyPct": 0,
+          "lentOutPct": 90.9553951093476,
+          "withdrawableUsd": 11888337.527482666,
+          "protocolTakePct": 10
+        },
+        {
+          "day": "2026-10-27",
+          "supplyApyPct": 4.984231327821818,
+          "rewardsApyPct": 0,
+          "lentOutPct": 90.26132114773417,
+          "withdrawableUsd": 12904877.832202656,
+          "protocolTakePct": 10
+        },
+        {
+          "day": "2026-10-28",
+          "supplyApyPct": 4.691650657697729,
+          "rewardsApyPct": 0,
+          "lentOutPct": 90.23699174945887,
+          "withdrawableUsd": 12989035.408110265,
+          "protocolTakePct": 10
+        },
+        {
+          "day": "2026-10-29",
+          "supplyApyPct": 6.575634560304233,
+          "rewardsApyPct": 0,
+          "lentOutPct": 91.4135481100194,
+          "withdrawableUsd": 11333964.47682298,
+          "protocolTakePct": 10
+        },
+        {
+          "day": "2026-10-30",
+          "supplyApyPct": 23.00902080622383,
+          "rewardsApyPct": 0,
+          "lentOutPct": 95.43239103648376,
+          "withdrawableUsd": 5554204.838311523,
+          "protocolTakePct": 10
+        },
+        {
+          "day": "2026-10-31",
+          "supplyApyPct": 3.8694729559869008,
+          "rewardsApyPct": 0,
+          "lentOutPct": 85.25241876950732,
+          "withdrawableUsd": 20075505.53003331,
+          "protocolTakePct": 10
+        },
+        {
+          "day": "2026-11-01",
+          "supplyApyPct": 4.059821428002131,
+          "rewardsApyPct": 0,
+          "lentOutPct": 87.31195736408021,
+          "withdrawableUsd": 17020722.255387396,
+          "protocolTakePct": 10
+        },
+        {
+          "day": "2026-11-02",
+          "supplyApyPct": 4.139868212911415,
+          "rewardsApyPct": 0,
+          "lentOutPct": 88.0954564021148,
+          "withdrawableUsd": 15991499.933706567,
+          "protocolTakePct": 10
+        },
+        {
+          "day": "2026-11-03",
+          "supplyApyPct": 2.943687517452281,
+          "rewardsApyPct": 0,
+          "lentOutPct": 74.54757879656573,
+          "withdrawableUsd": 41175988.30017313,
+          "protocolTakePct": 10
+        },
+        {
+          "day": "2026-11-04",
+          "supplyApyPct": 3.0933516813211384,
+          "rewardsApyPct": 0,
+          "lentOutPct": 76.39265477044749,
+          "withdrawableUsd": 38025187.52871701,
+          "protocolTakePct": 10
+        },
+        {
+          "day": "2026-11-05",
+          "supplyApyPct": 3.3667943998632794,
+          "rewardsApyPct": 0,
+          "lentOutPct": 79.62482437578127,
+          "withdrawableUsd": 32484589.708203975,
+          "protocolTakePct": 10
+        },
+        {
+          "day": "2026-11-06",
+          "supplyApyPct": 3.6585675045131585,
+          "rewardsApyPct": 0,
+          "lentOutPct": 82.91829003418682,
+          "withdrawableUsd": 25799652.08425276,
+          "protocolTakePct": 10
+        },
+        {
+          "day": "2026-11-07",
+          "supplyApyPct": 3.897824350589666,
+          "rewardsApyPct": 0,
+          "lentOutPct": 85.58442410427489,
+          "withdrawableUsd": 21197027.65613424,
+          "protocolTakePct": 10
+        },
+        {
+          "day": "2026-11-08",
+          "supplyApyPct": 3.8915753586372315,
+          "rewardsApyPct": 0,
+          "lentOutPct": 85.51977986459367,
+          "withdrawableUsd": 21249671.436702523,
+          "protocolTakePct": 10
+        },
+        {
+          "day": "2026-11-09",
+          "supplyApyPct": 3.9205326260932254,
+          "rewardsApyPct": 0,
+          "lentOutPct": 85.82976742516054,
+          "withdrawableUsd": 20629389.12603236,
+          "protocolTakePct": 10
+        },
+        {
+          "day": "2026-11-10",
+          "supplyApyPct": 4.461566438862633,
+          "rewardsApyPct": 0,
+          "lentOutPct": 86.63449816800828,
+          "withdrawableUsd": 19212744.290301103,
+          "protocolTakePct": 10
+        },
+        {
+          "day": "2026-11-11",
+          "supplyApyPct": 3.9297636533366944,
+          "rewardsApyPct": 0,
+          "lentOutPct": 85.93069037962793,
+          "withdrawableUsd": 20340238.596331652,
+          "protocolTakePct": 10
+        },
+        {
+          "day": "2026-11-12",
+          "supplyApyPct": 4.2362357842721705,
+          "rewardsApyPct": 0,
+          "lentOutPct": 85.81036257916121,
+          "withdrawableUsd": 21115970.41585279,
+          "protocolTakePct": 10
+        },
+        {
+          "day": "2026-11-13",
+          "supplyApyPct": 3.844789633213551,
+          "rewardsApyPct": 0,
+          "lentOutPct": 85.00541659617464,
+          "withdrawableUsd": 26548866.116342302,
+          "protocolTakePct": 10
+        },
+        {
+          "day": "2026-11-14",
+          "supplyApyPct": 3.6754692942398846,
+          "rewardsApyPct": 0,
+          "lentOutPct": 83.14968620330106,
+          "withdrawableUsd": 29981833.98391415,
+          "protocolTakePct": 10
+        },
+        {
+          "day": "2026-11-15",
+          "supplyApyPct": 3.461050276742354,
+          "rewardsApyPct": 0,
+          "lentOutPct": 80.73507604767735,
+          "withdrawableUsd": 34377592.0115929,
+          "protocolTakePct": 10
+        },
+        {
+          "day": "2026-11-16",
+          "supplyApyPct": 3.479416050105539,
+          "rewardsApyPct": 0,
+          "lentOutPct": 80.94525146000203,
+          "withdrawableUsd": 33970187.17575288,
+          "protocolTakePct": 10
+        },
+        {
+          "day": "2026-11-17",
+          "supplyApyPct": 3.4650369372192213,
+          "rewardsApyPct": 0,
+          "lentOutPct": 80.7780401166439,
+          "withdrawableUsd": 34378286.99912365,
+          "protocolTakePct": 10
+        },
+        {
+          "day": "2026-11-18",
+          "supplyApyPct": 3.352033989369326,
+          "rewardsApyPct": 0,
+          "lentOutPct": 79.46360710766685,
+          "withdrawableUsd": 37667531.59804186,
+          "protocolTakePct": 10
+        },
+        {
+          "day": "2026-11-19",
+          "supplyApyPct": 3.5447344778952896,
+          "rewardsApyPct": 0,
+          "lentOutPct": 81.68658851531335,
+          "withdrawableUsd": 33694369.403594986,
+          "protocolTakePct": 10
+        },
+        {
+          "day": "2026-11-20",
+          "supplyApyPct": 3.5742365465354626,
+          "rewardsApyPct": 0,
+          "lentOutPct": 82.01890522737885,
+          "withdrawableUsd": 32662359.172995407,
+          "protocolTakePct": 10
+        },
+        {
+          "day": "2026-11-21",
+          "supplyApyPct": 3.246265110567141,
+          "rewardsApyPct": 0,
+          "lentOutPct": 78.22633567887503,
+          "withdrawableUsd": 39470338.79365138,
+          "protocolTakePct": 10
+        },
+        {
+          "day": "2026-11-22",
+          "supplyApyPct": 3.2205626250461847,
+          "rewardsApyPct": 0,
+          "lentOutPct": 77.92543679578625,
+          "withdrawableUsd": 40017368.36016762,
+          "protocolTakePct": 10
+        },
+        {
+          "day": "2026-11-23",
+          "supplyApyPct": 3.317875024945085,
+          "rewardsApyPct": 0,
+          "lentOutPct": 78.92846549591755,
+          "withdrawableUsd": 37730647.75624237,
+          "protocolTakePct": 10
+        },
+        {
+          "day": "2026-11-24",
+          "supplyApyPct": 4.098777126062434,
+          "rewardsApyPct": 0,
+          "lentOutPct": 87.71557206252966,
+          "withdrawableUsd": 19997316.16056205,
+          "protocolTakePct": 10
+        },
+        {
+          "day": "2026-11-25",
+          "supplyApyPct": 4.1736458450025955,
+          "rewardsApyPct": 0,
+          "lentOutPct": 88.50385941344736,
+          "withdrawableUsd": 18758687.23594048,
+          "protocolTakePct": 10
+        },
+        {
+          "day": "2026-11-26",
+          "supplyApyPct": 4.13579060843012,
+          "rewardsApyPct": 0,
+          "lentOutPct": 88.10923263923995,
+          "withdrawableUsd": 19421160.472624682,
+          "protocolTakePct": 10
+        },
+        {
+          "day": "2026-11-27",
+          "supplyApyPct": 4.08887033897569,
+          "rewardsApyPct": 0,
+          "lentOutPct": 87.61931024067678,
+          "withdrawableUsd": 20302790.775815178,
+          "protocolTakePct": 10
+        },
+        {
+          "day": "2026-11-28",
+          "supplyApyPct": 4.104618491671099,
+          "rewardsApyPct": 0,
+          "lentOutPct": 87.78417132346044,
+          "withdrawableUsd": 20025493.979159307,
+          "protocolTakePct": 10
+        },
+        {
+          "day": "2026-11-29",
+          "supplyApyPct": 4.157069394236539,
+          "rewardsApyPct": 0,
+          "lentOutPct": 88.33248454221776,
+          "withdrawableUsd": 19159098.209711455,
+          "protocolTakePct": 10
+        },
+        {
+          "day": "2026-11-30",
+          "supplyApyPct": 4.1681801996506795,
+          "rewardsApyPct": 0,
+          "lentOutPct": 88.44801850265085,
+          "withdrawableUsd": 18951342.15289218,
+          "protocolTakePct": 10
+        },
+        {
+          "day": "2026-12-01",
+          "supplyApyPct": 4.195027411374493,
+          "rewardsApyPct": 0,
+          "lentOutPct": 88.7264753698301,
+          "withdrawableUsd": 18542082.7178032,
+          "protocolTakePct": 10
+        },
+        {
+          "day": "2026-12-02",
+          "supplyApyPct": 4.196190341317953,
+          "rewardsApyPct": 0,
+          "lentOutPct": 88.73875290588099,
+          "withdrawableUsd": 18583949.65847445,
+          "protocolTakePct": 10
+        },
+        {
+          "day": "2026-12-03",
+          "supplyApyPct": 4.018018985372801,
+          "rewardsApyPct": 0,
+          "lentOutPct": 86.83203578127949,
+          "withdrawableUsd": 22088866.981423374,
+          "protocolTakePct": 10
+        },
+        {
+          "day": "2026-12-04",
+          "supplyApyPct": 3.790770716366951,
+          "rewardsApyPct": 0,
+          "lentOutPct": 84.42068814195464,
+          "withdrawableUsd": 26421327.520044155,
+          "protocolTakePct": 10
+        },
+        {
+          "day": "2026-12-05",
+          "supplyApyPct": 3.1815036893062767,
+          "rewardsApyPct": 0,
+          "lentOutPct": 77.3303404775271,
+          "withdrawableUsd": 35982547.16486743,
+          "protocolTakePct": 10
+        }
+      ]
+    }
+  },
+  "jupiter": {
+    "name": "Jupiter Lend jlUSDC",
+    "sourceUrl": "https://lite-api.jup.ag/lend/v1/earn/tokens",
+    "fetchedAt": "2026-12-06T07:52:48Z",
+    "interestApyPct": 3.02,
+    "rewardsApyPct": 0.27,
+    "totalApyPct": 3.29,
+    "totalAssetsUsdc": 433327732.997163,
+    "withdrawableUsdc": 103428541.398198,
+    "lentOutPct": null
+  },
+  "jito": {
+    "name": "JitoSOL",
+    "sourceUrl": "https://kobe.mainnet.jito.network/api/v1/stake_pool_stats",
+    "fetchedAt": "2026-12-06T07:52:48Z",
+    "apyPct": 4.877294018577222,
+    "apyAsOf": "2026-12-05",
+    "tvlSol": 10023339.750497364,
+    "history": [
+      {
+        "day": "2026-09-01",
+        "apyPct": 4.922819822501245
+      },
+      {
+        "day": "2026-09-02",
+        "apyPct": 4.936616324208609
+      },
+      {
+        "day": "2026-09-03",
+        "apyPct": 4.936931906561437
+      },
+      {
+        "day": "2026-09-04",
+        "apyPct": 4.921071734482241
+      },
+      {
+        "day": "2026-09-05",
+        "apyPct": 3.832172753657326
+      },
+      {
+        "day": "2026-09-06",
+        "apyPct": 4.891485848807253
+      },
+      {
+        "day": "2026-09-07",
+        "apyPct": 4.816923383074512
+      },
+      {
+        "day": "2026-09-08",
+        "apyPct": 4.8631003340786405
+      },
+      {
+        "day": "2026-09-09",
+        "apyPct": 4.863358602105805
+      },
+      {
+        "day": "2026-09-10",
+        "apyPct": 4.649564889981517
+      },
+      {
+        "day": "2026-09-11",
+        "apyPct": 4.91604096581042
+      },
+      {
+        "day": "2026-09-12",
+        "apyPct": 4.916267651904205
+      },
+      {
+        "day": "2026-09-13",
+        "apyPct": 4.938415624705383
+      },
+      {
+        "day": "2026-09-14",
+        "apyPct": 4.938820440427016
+      },
+      {
+        "day": "2026-09-15",
+        "apyPct": 4.848219873943882
+      },
+      {
+        "day": "2026-09-16",
+        "apyPct": 4.808862054745715
+      },
+      {
+        "day": "2026-09-17",
+        "apyPct": 4.808862054745715
+      },
+      {
+        "day": "2026-09-18",
+        "apyPct": 4.800768621857221
+      },
+      {
+        "day": "2026-09-19",
+        "apyPct": 4.803257568380173
+      },
+      {
+        "day": "2026-09-20",
+        "apyPct": 4.852296455332896
+      },
+      {
+        "day": "2026-09-21",
+        "apyPct": 4.852296455332896
+      },
+      {
+        "day": "2026-09-22",
+        "apyPct": 4.855147007274066
+      },
+      {
+        "day": "2026-09-23",
+        "apyPct": 4.867050797006549
+      },
+      {
+        "day": "2026-09-24",
+        "apyPct": 4.879055684484985
+      },
+      {
+        "day": "2026-09-25",
+        "apyPct": 4.879055684484985
+      },
+      {
+        "day": "2026-09-26",
+        "apyPct": 4.874057717495715
+      },
+      {
+        "day": "2026-09-27",
+        "apyPct": 4.871596688233852
+      },
+      {
+        "day": "2026-09-28",
+        "apyPct": 4.871136889620041
+      },
+      {
+        "day": "2026-09-29",
+        "apyPct": 4.871136889620041
+      },
+      {
+        "day": "2026-09-30",
+        "apyPct": 4.872887813622958
+      },
+      {
+        "day": "2026-10-01",
+        "apyPct": 4.868655430194837
+      },
+      {
+        "day": "2026-10-02",
+        "apyPct": 4.859381115417745
+      },
+      {
+        "day": "2026-10-03",
+        "apyPct": 4.859381115417745
+      },
+      {
+        "day": "2026-10-04",
+        "apyPct": 4.864932072865959
+      },
+      {
+        "day": "2026-10-05",
+        "apyPct": 4.863160265889317
+      },
+      {
+        "day": "2026-10-06",
+        "apyPct": 4.850868786327428
+      },
+      {
+        "day": "2026-10-07",
+        "apyPct": 4.850868786327428
+      },
+      {
+        "day": "2026-10-08",
+        "apyPct": 4.855601250725198
+      },
+      {
+        "day": "2026-10-09",
+        "apyPct": 4.857821202500177
+      },
+      {
+        "day": "2026-10-10",
+        "apyPct": 4.854852298799769
+      },
+      {
+        "day": "2026-10-11",
+        "apyPct": 4.848780449777124
+      },
+      {
+        "day": "2026-10-12",
+        "apyPct": 4.837728767778675
+      },
+      {
+        "day": "2026-10-13",
+        "apyPct": 4.837728767778675
+      },
+      {
+        "day": "2026-10-14",
+        "apyPct": 4.804721770005738
+      },
+      {
+        "day": "2026-10-15",
+        "apyPct": 4.776841408772975
+      },
+      {
+        "day": "2026-10-16",
+        "apyPct": 4.757346486250872
+      },
+      {
+        "day": "2026-10-17",
+        "apyPct": 4.761731836544131
+      },
+      {
+        "day": "2026-10-18",
+        "apyPct": 4.753536155449643
+      },
+      {
+        "day": "2026-10-19",
+        "apyPct": 4.716958877595688
+      },
+      {
+        "day": "2026-10-20",
+        "apyPct": 4.707144580306881
+      },
+      {
+        "day": "2026-10-21",
+        "apyPct": 4.699976547041764
+      },
+      {
+        "day": "2026-10-22",
+        "apyPct": 4.7065125257953655
+      },
+      {
+        "day": "2026-10-23",
+        "apyPct": 4.711940003469707
+      },
+      {
+        "day": "2026-10-24",
+        "apyPct": 4.739987924073204
+      },
+      {
+        "day": "2026-10-25",
+        "apyPct": 4.757052168093547
+      },
+      {
+        "day": "2026-10-26",
+        "apyPct": 4.753940967457644
+      },
+      {
+        "day": "2026-10-27",
+        "apyPct": 4.7524745228440315
+      },
+      {
+        "day": "2026-10-28",
+        "apyPct": 4.7524745228440315
+      },
+      {
+        "day": "2026-10-29",
+        "apyPct": 4.76737427381528
+      },
+      {
+        "day": "2026-10-30",
+        "apyPct": 4.818312197061449
+      },
+      {
+        "day": "2026-10-31",
+        "apyPct": 4.81718895231746
+      },
+      {
+        "day": "2026-11-01",
+        "apyPct": 4.8215943671973625
+      },
+      {
+        "day": "2026-11-02",
+        "apyPct": 4.809593688538762
+      },
+      {
+        "day": "2026-11-03",
+        "apyPct": 4.823237931161308
+      },
+      {
+        "day": "2026-11-04",
+        "apyPct": 4.825609625725455
+      },
+      {
+        "day": "2026-11-05",
+        "apyPct": 4.841312515974437
+      },
+      {
+        "day": "2026-11-06",
+        "apyPct": 4.867015674177701
+      },
+      {
+        "day": "2026-11-07",
+        "apyPct": 4.8772775978871525
+      },
+      {
+        "day": "2026-11-08",
+        "apyPct": 4.867431509220017
+      },
+      {
+        "day": "2026-11-09",
+        "apyPct": 4.8464908386498955
+      },
+      {
+        "day": "2026-11-10",
+        "apyPct": 4.830823566438925
+      },
+      {
+        "day": "2026-11-11",
+        "apyPct": 4.831509495121785
+      },
+      {
+        "day": "2026-11-12",
+        "apyPct": 4.831509495121785
+      },
+      {
+        "day": "2026-11-13",
+        "apyPct": 4.826835520321896
+      },
+      {
+        "day": "2026-11-14",
+        "apyPct": 4.820430283398539
+      },
+      {
+        "day": "2026-11-15",
+        "apyPct": 4.832882217526448
+      },
+      {
+        "day": "2026-11-16",
+        "apyPct": 4.836203103354512
+      },
+      {
+        "day": "2026-11-17",
+        "apyPct": 4.833884199665782
+      },
+      {
+        "day": "2026-11-18",
+        "apyPct": 4.819451748952003
+      },
+      {
+        "day": "2026-11-19",
+        "apyPct": 4.850225483404555
+      },
+      {
+        "day": "2026-11-20",
+        "apyPct": 4.87297624916963
+      },
+      {
+        "day": "2026-11-21",
+        "apyPct": 4.899371521613307
+      },
+      {
+        "day": "2026-11-22",
+        "apyPct": 4.904211282245828
+      },
+      {
+        "day": "2026-11-23",
+        "apyPct": 4.923112878756701
+      },
+      {
+        "day": "2026-11-24",
+        "apyPct": 4.928904251151136
+      },
+      {
+        "day": "2026-11-25",
+        "apyPct": 4.9133544702327505
+      },
+      {
+        "day": "2026-11-26",
+        "apyPct": 4.9133544702327505
+      },
+      {
+        "day": "2026-11-27",
+        "apyPct": 4.893525070290833
+      },
+      {
+        "day": "2026-11-28",
+        "apyPct": 4.886723066160799
+      },
+      {
+        "day": "2026-11-29",
+        "apyPct": 4.901498180541107
+      },
+      {
+        "day": "2026-11-30",
+        "apyPct": 4.884722258925097
+      },
+      {
+        "day": "2026-12-01",
+        "apyPct": 4.862543534559184
+      },
+      {
+        "day": "2026-12-02",
+        "apyPct": 4.8480798071363616
+      },
+      {
+        "day": "2026-12-03",
+        "apyPct": 4.844811034884619
+      },
+      {
+        "day": "2026-12-04",
+        "apyPct": 4.89537969181195
+      },
+      {
+        "day": "2026-12-05",
+        "apyPct": 4.877294018577222
+      }
+    ]
+  }
+}

@@ -1,76 +1,130 @@
-# kobby
+<p align="center"><img src="docs/images/banner.png" alt="Plunko AI: save for a goal in digital dollars. Your money stays in your wallet." width="720" /></p>
 
-This is a reference sample: read it, run it, copy the parts you need. It shows a working [Privy](https://privy.io) integration in an [Expo](https://expo.dev) project pre-configured with [Uniwind](https://uniwind.dev/) for styling and Solana libraries.
+# Plunko AI
 
-## Technologies
+![Platform](https://img.shields.io/badge/platform-Android%20%C2%B7%20Solana%20Seeker-3DDC84?logo=android&logoColor=white)
+![Expo SDK](https://img.shields.io/badge/Expo%20SDK-58-000020?logo=expo)
+![Solana](https://img.shields.io/badge/Solana-mainnet-black?logo=solana)
+![License](https://img.shields.io/badge/license-Apache--2.0-blue)
 
-- [Expo](https://expo.dev)
-- [Uniwind](https://uniwind.dev/) (Tailwind CSS for React Native)
-- [@solana/kit](https://www.solanakit.com/)
-- [@wallet-ui/react-native-kit](https://wallet-ui.dev/)
+**Save in dollars. From your phone. With your own keys.**
 
-## Set up Privy
+Plunko is an Android app for the Solana Seeker. A saver in Bolivia, Paraguay or Argentina picks a goal, puts digital dollars (USDC) to work, and signs every move in their own wallet.
 
-1. Log in or sign up at the [Privy dashboard](https://dashboard.privy.io).
-2. On the [organization overview](https://dashboard.privy.io/organization-overview), click `New app`.
-3. Enter your app name, select `Mobile app`, and click `Create app`.
-4. Save the `App ID`, then click `Close`.
-5. Under `User management` in the sidebar, go to `Authentication`.
-6. In the `External wallets` card, enable `SVM (Solana) wallets`.
-7. Go to `App settings` > `Clients`.
-8. Set the app identifier to the `expo.android.package` value from `app.json`.
-9. Save the `Client ID` for the default mobile app client.
-10. Copy `.env.example` to `.env` and set:
+**[Download the APK](https://github.com/GeckoVision/plunko-coingecko-hackathon/releases/latest)** · **[www.plunko.app](https://www.plunko.app)**
+
+Track: Seeker Mobile Apps with CoinGecko Data (Superteam Long Tail).
+
+## Plunko in 30 seconds
+
+| | |
+| --- | --- |
+| **The problem** | Local money loses value. The bank limits dollar accounts. Cash at home earns nothing. |
+| **What you do** | Pick a goal and a date. Plunko shows the monthly step in your currency. Your dollars earn in a Kamino vault. |
+| **Who holds the money** | You. Seed Vault signs every move with your fingerprint. Plunko never holds a key. |
+| **What it costs** | Saving is free. Plunko takes 10% of what you earned, and only after a profit. |
+| **Why a phone** | Seed Vault signs. The camera pays a QR code. The phone tells you when the dollar moves. |
+| **CoinGecko** | Every price in the app: your dollars in your currency, the past year, the weekly news, the notifications. |
+
+<p align="center">
+  <img src="docs/images/screenshot-1-home.png" width="200" alt="Home: the wallet balance in dollars and in reais at CoinGecko's price, with Add, Receive, Pay, Send and Pot" />
+  <img src="docs/images/screenshot-2-simulate.png" width="200" alt="Simulate: what saving earlier would have done, on real past data" />
+  <img src="docs/images/screenshot-3-sign.png" width="200" alt="Checked before you sign: real USDC, then a free signed promise, then the first deposit" />
+</p>
+
+<p align="center"><img src="docs/images/notification-dollar-rose.png" width="520" alt="A Plunko notification on a Seeker: The dollar rose 1.4% this week" /></p>
+
+## The saver
+
+An adult in Bolivia, Argentina or Paraguay with a phone and a goal ("school fees by March"), who saves monthly in local currency while prices rise, and has never used a crypto wallet. The bank limits or refuses a dollar account, cash at home earns nothing, and an exchange is charts, jargon and someone else holding the money.
+
+## Try it in three minutes
+
+1. Install the APK and pick a language (English, Português, Español) and a country.
+2. **Connect a wallet through Mobile Wallet Adapter**: Seed Vault on a Seeker, or any Solana wallet app (Phantom, Solflare, Fake Wallet). Signing in is a message, not a transaction.
+3. Set a goal: what, how much, by when. Plunko shows the monthly step in your currency, priced with CoinGecko.
+4. See your dollars against your currency over the last year, with the bank's rate beside it (CoinGecko data).
+5. Sign a free goal commitment (a message), then a small deposit into the Steakhouse USDC vault on Kamino. Plunko's relay pays the network fee.
+6. Take money out in one signature.
+7. **Pay a code.** Tap **Pay** on Home and point the camera at a Solana Pay code. Plunko shows the address, the amount in USDC and in your currency, then your wallet signs. A code that asks for another token, a website or a memo is refused by name, and nothing is signed.
+8. Turn on **Reminders and price news** on the Me tab. Android then wakes Plunko a few times a day, and the phone tells you when the dollar moved against your currency.
+
+Google or email sign-in (a Coinbase CDP embedded wallet) is also offered, for savers without a wallet app. It is not the Mobile Wallet Adapter path.
+
+## How Solana Mobile is used
+
+- **Mobile Wallet Adapter** for sign-in and every signature from a wallet app, through the template's `MobileWalletProvider` ([src/features/core/data-access/app-providers.tsx](src/features/core/data-access/app-providers.tsx)). The identity the wallet shows is `https://www.plunko.app` ([lib/wallet/types.ts](lib/wallet/types.ts)).
+- **Seed Vault** on the Seeker signs sign-in, the goal commitment, deposits and withdrawals, with the fingerprint.
+- **Scan to pay**: the camera reads a Solana Pay code and Plunko pays it in USDC from the saver's own wallet, signed in Seed Vault ([app/money/scan.tsx](app/money/scan.tsx), [shared/pay-request.ts](shared/pay-request.ts)). Receive shows the matching code, with an optional amount, so two phones can pay each other.
+- **`.skr` names**: Send accepts `name.skr` and shows the address it resolves to before you sign ([shared/skr.ts](shared/skr.ts)).
+- **Seeker Genesis Token**: a read-only check for the "Seeker saver" badge ([server/services/seeker-genesis.ts](server/services/seeker-genesis.ts)).
+- **On-device reminders**: a monthly deposit reminder and goal milestones, scheduled on the phone with no push server ([shared/reminders.ts](shared/reminders.ts)).
+- **Price news from the phone**: a background task wakes the app a few times a day, reads CoinGecko prices through our backend and posts the notification itself: "The dollar rose 1.4% this week", or "USDC is off its price" ([shared/price-news.ts](shared/price-news.ts), [lib/notifications/price-news-task.native.ts](lib/notifications/price-news-task.native.ts)). No Firebase, no push token; the request carries the saver's currency and nothing else.
+- **Verified identity**: `https://www.plunko.app/.well-known/assetlinks.json` carries the app's package and signing fingerprint, so a wallet can check that a request comes from Plunko ([site/.well-known/assetlinks.json](site/.well-known/assetlinks.json)).
+
+## How the CoinGecko API is used
+
+Every call goes through our backend ([server/services/coingecko-client.ts](server/services/coingecko-client.ts)); the API key lives only in the server environment and never reaches the APK. Every screen that shows the data credits it with CoinGecko's attribution mark.
+
+| Endpoint | Where it is read | What it feeds |
+| --- | --- | --- |
+| `/simple/price?ids=usd-coin&vs_currencies=usd,brl` | server, `kobby.usdcPrice` (cached 60 s) | "USDC today", and USDC in reais for Brazil |
+| `/simple/price?ids=usd-coin&vs_currencies=<brl, ars or eur>` | server, `kobby.usdcRate` | The onboarding's amount screen, and Scan to pay: the amount in the saver's currency before signing |
+| `/coins/markets?ids=usd-coin&price_change_percentage=7d` | server, `kobby.weekNews` (cached 10 min) | The "This week" card, and the "USDC is off its price" notification |
+| `/coins/markets` (7 d change, sparkline) and `/news` | server, `kobby.news` | The News screen (`/news` needs a paid plan; `KOBBY_CG_NEWS`) |
+| `/coins/usd-coin/market_chart?vs_currency={brl,ars}&days=365` | server, `kobby.fxHistory` (cached 6 h) | "Your dollars vs your currency", and the weekly "The dollar rose / fell" notification |
+| `/coins/usd-coin/market_chart?vs_currency={eur,gbp,sgd,xau}` | server, `kobby.strongHistory` (cached 6 h) | Simulate's "Dollars next to other strong money": the same monthly deposits in euros, pounds, Singapore dollars and gold |
+| `/coins/{coin}/market_chart/range` | server, `kobby.backtest` (cached 1 h) | Simulate and profile backtests |
+| `/coins/solana/market_chart/range` | server, `kobby.weather` (cached 1 h) | SOL's last 30 days |
+| `/simple/price?ids=solana,jito-staked-sol,usd-coin` | server, `/api/sign-price` (cached 45 s); the phone falls back to the keyless public endpoint ([lib/wallet/device-reads.ts](lib/wallet/device-reads.ts)) | Prices shown before signing |
+| `/simple/price?ids=solana,jito-staked-sol` | server, trade guard ([server/services/trade-price.ts](server/services/trade-price.ts)) | Not shown: the yardstick for the dollar cap |
+| `/coins/solana/market_chart/range`, GeckoTerminal on-chain endpoints | bundled datasets in `shared/data/` | SOL replays, the Advanced pool and token checks, Learn examples |
+
+## Who holds what
+
+- **Your wallet app** holds your key; Plunko only asks it to sign.
+- **The Coinbase CDP sign-in wallet** is held in Coinbase's embedded-wallet infrastructure; **Me > Export my account** moves it out of Plunko.
+- **Vault shares** sit in your wallet. Plunko accepts only the two pinned Kamino vault addresses ([shared/vault.ts](shared/vault.ts)).
+- **Plunko's server** holds no key to any saver's wallet. It builds unsigned transactions and simulates them; the phone rebuilds, checks and simulates the exact bytes again before the wallet is asked ([lib/wallet/vault-phone.ts](lib/wallet/vault-phone.ts)).
+- **Fee:** deposits are free. Plunko takes 10% of the earnings on the part withdrawn, never principal, and only after a profit: if less comes out than the saver put in, the withdrawal carries no fee ([shared/earnings-fee.ts](shared/earnings-fee.ts)). The app can pin the treasury address at build time; the phone then refuses a fee sent anywhere else ([lib/wallet/phone-policy.ts](lib/wallet/phone-policy.ts)).
+- **Caps:** a saver's vault deposits are held to a total (default $500, `KOBBY_VAULT_TOTAL_MAX_USD`), and the Advanced tools to $50 per transaction, while the app is new.
+
+## Run it
+
+You need Node 26, pnpm 9.12.0 (`corepack enable`), and an Android device or emulator with a development client (Expo Go cannot load the native wallet modules).
 
 ```bash
-EXPO_PUBLIC_PRIVY_APP_ID=your-privy-app-id
-EXPO_PUBLIC_PRIVY_CLIENT_ID=your-privy-client-id
+git clone https://github.com/GeckoVision/plunko-coingecko-hackathon.git && cd plunko-coingecko-hackathon && pnpm install
+cp .env.example .env    # every variable is documented inline; none is needed to start
+pnpm dev                # local KV stand-in, API on :3000, Metro on :8081
+pnpm android            # build and install the development client
 ```
 
-Do not put the Privy app secret in `.env`; this Expo app only uses public client-side Privy identifiers.
+`pnpm check && pnpm lint && pnpm test` runs TypeScript, ESLint and the Vitest suite.
 
-## Get started
+## Built from the Solana Mobile template
 
-1. Install dependencies
+Commit [`2dc8030`](https://github.com/GeckoVision/plunko-coingecko-hackathon/commit/2dc8030) is the untouched output of `npx solana-mobile@latest create` with the `sample-expo-kit-privy` template, generated on 6 Dec 2026. Plunko is built on top of it; the template's Privy sign-in was replaced by Coinbase CDP embedded wallets, and its `MobileWalletProvider` wiring, Uniwind styling and native polyfills are kept.
 
-   ```bash
-   npm install
-   ```
+## What existed before, and what this repository is
 
-2. Start the app
+All of Plunko was built during the hackathon, starting 5 Dec 2026. The first version was a guide to Meteora liquidity pools; on 9 Dec it became a savings app. Those earlier pool tools are still reachable under **Ask Plunko > Advanced** and are not part of the savings flow.
 
-This steps builds the dependencies for the development client.
+This public repository is a curated copy of our private product repository, made for the submission. Payment-partner integrations (adding money with local payment rails) and business operations stay private and are not in this tree.
 
-```bash
-npm run android
-```
+The release APK is built from the private repository at the matching commit, with the same app code as this tree. It therefore also contains that add-money code, which a saver sees only after picking Brazil.
 
-In the output, you'll find options to open the app in an Android development build:
+## Limitations
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
+- Android only. iOS is not built.
+- Withdrawals larger than what the vault can release right now are refused, not queued.
+- Rate limits are kept in memory per server instance.
+- No crash reporting or device end-to-end tests yet.
 
-This sample requires native modules and Mobile Wallet Adapter support, so it does not support Expo Go or iOS simulator.
+## License
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+Apache License 2.0. See [LICENSE](LICENSE).
 
-## Test wallet connections
+## Disclaimer
 
-Follow the [Solana Mobile development setup](https://docs.solanamobile.com/get-started/development-setup) to configure a Seeker or Android emulator for testing Mobile Wallet Adapter flows. For emulator development, install the [Mock MWA Wallet](https://github.com/solana-mobile/mock-mwa-wallet.git) and open it once before connecting from this app.
-
-If wallet connection fails with `java.util.concurrent.CancellationException` or `-1/authorization request declined`, make sure the emulator has a PIN or password set, then restart the mock wallet:
-
-```bash
-adb shell locksettings set-pin 1234
-adb shell am force-stop com.solana.mwallet
-```
-
-Open the mock wallet again so it can create and persist its seed, then try connecting from this app.
-
-## Learn more
-
-To learn more about developing your project with Expo, look at the following resources:
-
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Uniwind documentation](https://uniwind.dev/): Learn how to style your app with Tailwind CSS.
-- [Solana documentation](https://solana.com/docs): Learn how to build on Solana.
+Plunko is not a bank and nothing here is financial advice. Your USDC goes into Kamino vaults, which lend it out and can lose money; USDC depends on its issuer, Circle. Rates shown are past rates. Balances are not deposits and are not insured.

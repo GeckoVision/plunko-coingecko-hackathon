@@ -1,0 +1,25 @@
+{
+  "name": "Goal signed",
+  "description": "This wallet signed a savings goal in Plunko AI. The badge can't be sold or sent, and it has no money value.",
+  "image": "https://plunkoai.vercel.app/badges/goal-signed.png",
+  "external_url": "https://plunkoai.vercel.app",
+  "attributes": [
+    {
+      "trait_type": "badge",
+      "value": "goal-signed"
+    },
+    {
+      "trait_type": "series",
+      "value": "v1"
+    }
+  ],
+  "properties": {
+    "files": [
+      {
+        "uri": "https://plunkoai.vercel.app/badges/goal-signed.png",
+        "type": "image/png"
+      }
+    ],
+    "category": "image"
+  }
+}

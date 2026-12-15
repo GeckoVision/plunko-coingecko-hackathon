@@ -1,0 +1,15 @@
+{
+  "name": "Plunko AI badges",
+  "description": "Badges Plunko AI puts in a saver's own wallet. They can't be sold or sent, and they have no money value.",
+  "image": "https://plunkoai.vercel.app/badges/collection.png",
+  "external_url": "https://plunkoai.vercel.app",
+  "properties": {
+    "files": [
+      {
+        "uri": "https://plunkoai.vercel.app/badges/collection.png",
+        "type": "image/png"
+      }
+    ],
+    "category": "image"
+  }
+}

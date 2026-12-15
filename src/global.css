@@ -1,6 +1,43 @@
 @import 'tailwindcss';
 @import 'uniwind';
 
-@import 'heroui-native/styles';
+/*
+ * Plunko on Uniwind (Tailwind 4). The template's Uniwind setup is kept; Plunko's NativeWind
+ * tokens moved here from tailwind.config.js + theme.config.js, which stay the source for the
+ * JS side (constants/theme.ts reads theme.config.js). Keep the two in step.
+ * Plunko design system: light only (founder, 11 Dec 2026), cold gray plus one blue (#0062FF, the
+ * pufferfish logo's blue) for fills, icons and large text; #0052D6 is the blue for text and links.
+ */
+@source '../app';
+@source '../components';
+@source '../lib';
+@source '../hooks';
 
-@source '../node_modules/heroui-native/lib';
+@theme {
+  --color-accent: #0062ff;
+  --color-primary: #0052d6;
+  --color-background: #f6f7f9;
+  --color-surface: #ffffff;
+  --color-surface2: #f0f2f5;
+  --color-foreground: #1c1f24;
+  --color-muted: #5b6270;
+  --color-dim: #a3a9b4;
+  --color-border: #e3e6eb;
+  --color-accentSoft: #e8f0ff;
+  --color-accentLine: #b9d0ff;
+  --color-success: #3f4652;
+  --color-warning: #8a4b00;
+  --color-error: #b42318;
+
+  /* Native fonts are one file per weight, so the weight names double as families. */
+  --font-sans: TASAText-Regular;
+  --font-medium: TASAText-Medium;
+  --font-semibold: TASAText-SemiBold;
+  --font-bold: TASAText-Bold;
+  --font-display: TASADisplay-SemiBold;
+  --font-display-bold: TASADisplay-Bold;
+  --font-mono: GeistMono-Regular;
+
+  /* Gecko radius 0.5rem: the bare `rounded` class. */
+  --radius: 8px;
+}

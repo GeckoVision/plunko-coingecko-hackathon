@@ -2,14 +2,18 @@
 
 # dependencies
 node_modules/
+.pnpm-store/
+*.manus-starter-[0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f]
 
 # Expo
 .expo/
 dist/
 web-build/
+web-dist/
 expo-env.d.ts
 
 # Native
+.kotlin/
 *.orig.*
 *.jks
 *.p8
@@ -30,8 +34,9 @@ yarn-error.*
 *.pem
 
 # local env files
-.env*.local
 .env
+.env.*
+!.env.example
 
 # typescript
 *.tsbuildinfo
@@ -41,3 +46,37 @@ app-example
 # generated native folders
 /ios
 /android
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Logs
+logs
+*.log
+
+# OS
+Thumbs.db
+
+# Build files
+*.tgz
+*.tar.gz
+.cache/
+
+
+# Vercel CLI link state
+.vercel/
+
+# Webdev artifacts (checkpoint zips, migrations, etc.)
+.webdev/
+
+# turborepo
+.turbo
+
+# Release artifacts and the dApp Store publisher keypair never live in the repo
+*.apk
+*.aab
+dapp-store/*.json

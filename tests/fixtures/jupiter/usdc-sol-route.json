@@ -1,0 +1,267 @@
+{
+ "recordedAt": "2026-12-06",
+ "source": "lite-api.jup.ag /swap/v1 (useSharedAccounts false)",
+ "owner": "GQ3t25A2YGQampJUqQzaNhxdU7GnDrA754qsqgjAES2V",
+ "quote": {
+  "inputMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+  "inAmount": "1000000",
+  "outputMint": "So11111111111111111111111111111111111111112",
+  "outAmount": "16255807",
+  "otherAmountThreshold": "16174528",
+  "swapMode": "ExactIn",
+  "slippageBps": 50,
+  "platformFee": null,
+  "priceImpactPct": "0",
+  "routePlan": [
+   {
+    "swapInfo": {
+     "ammKey": "AxUoLjciEgQKoqQmN5WUVPD37XcCQnGRvhyhu1BiMmrZ",
+     "label": "Raydium CLMM",
+     "inputMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+     "outputMint": "So11111111111111111111111111111111111111112",
+     "inAmount": "1000000",
+     "outAmount": "16255807",
+     "updateContextSlot": "478290428"
+    },
+    "percent": 100,
+    "bps": null
+   }
+  ],
+  "contextSlot": 478290429,
+  "timeTaken": 0.000613174,
+  "swapUsdValue": "0.9998160809143686739184",
+  "mostReliableAmmsQuoteReport": {
+   "info": {
+    "BZtgQEyS6eXUXicYPHecYQ7PybqodXQMvkjUbP4R8mUU": "1000531",
+    "Czfq3xZZDmsdGdUyrNLtRhGc47cXcZtLG4crryfu44zE": "16247070"
+   }
+  },
+  "longtailMarketQuoteReport": null,
+  "useIncurredSlippageForQuoting": null,
+  "useRewards": null,
+  "loadedLongtailToken": false,
+  "instructionVersion": null,
+  "transactionVersion": 0
+ },
+ "swapInstructions": {
+  "tokenLedgerInstruction": null,
+  "computeBudgetInstructions": [
+   {
+    "programId": "ComputeBudget111111111111111111111111111111",
+    "accounts": [],
+    "data": "AsBcFQA="
+   },
+   {
+    "programId": "ComputeBudget111111111111111111111111111111",
+    "accounts": [],
+    "data": "A9lHAAAAAAAA"
+   }
+  ],
+  "setupInstructions": [
+   {
+    "programId": "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL",
+    "accounts": [
+     {
+      "pubkey": "GQ3t25A2YGQampJUqQzaNhxdU7GnDrA754qsqgjAES2V",
+      "isSigner": true,
+      "isWritable": true
+     },
+     {
+      "pubkey": "Ar64rvcRzwJrx1gC7DeTyb1bxMPWxfAzpywPVpzZDFN6",
+      "isSigner": false,
+      "isWritable": true
+     },
+     {
+      "pubkey": "GQ3t25A2YGQampJUqQzaNhxdU7GnDrA754qsqgjAES2V",
+      "isSigner": false,
+      "isWritable": false
+     },
+     {
+      "pubkey": "So11111111111111111111111111111111111111112",
+      "isSigner": false,
+      "isWritable": false
+     },
+     {
+      "pubkey": "11111111111111111111111111111111",
+      "isSigner": false,
+      "isWritable": false
+     },
+     {
+      "pubkey": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "isSigner": false,
+      "isWritable": false
+     }
+    ],
+    "data": "AQ=="
+   }
+  ],
+  "swapInstruction": {
+   "programId": "JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4",
+   "accounts": [
+    {
+     "pubkey": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+     "isSigner": false,
+     "isWritable": false
+    },
+    {
+     "pubkey": "GQ3t25A2YGQampJUqQzaNhxdU7GnDrA754qsqgjAES2V",
+     "isSigner": true,
+     "isWritable": false
+    },
+    {
+     "pubkey": "6zf7ohFW7rwrhT6Pq6LMMECLq3wUQTXeE75BMobBCvNr",
+     "isSigner": false,
+     "isWritable": true
+    },
+    {
+     "pubkey": "Ar64rvcRzwJrx1gC7DeTyb1bxMPWxfAzpywPVpzZDFN6",
+     "isSigner": false,
+     "isWritable": true
+    },
+    {
+     "pubkey": "JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4",
+     "isSigner": false,
+     "isWritable": false
+    },
+    {
+     "pubkey": "So11111111111111111111111111111111111111112",
+     "isSigner": false,
+     "isWritable": false
+    },
+    {
+     "pubkey": "JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4",
+     "isSigner": false,
+     "isWritable": false
+    },
+    {
+     "pubkey": "D8cy77BBepLMngZx6ZukaTff5hCt1HrWyKk3Hnd9oitf",
+     "isSigner": false,
+     "isWritable": false
+    },
+    {
+     "pubkey": "JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4",
+     "isSigner": false,
+     "isWritable": false
+    },
+    {
+     "pubkey": "CAMMCzo5YL8w4VFF8KVHrK22GGUsp5VTaW7grrKgrWqK",
+     "isSigner": false,
+     "isWritable": false
+    },
+    {
+     "pubkey": "GQ3t25A2YGQampJUqQzaNhxdU7GnDrA754qsqgjAES2V",
+     "isSigner": false,
+     "isWritable": false
+    },
+    {
+     "pubkey": "9iFER3bpjf1PTTCQCfTRu17EJgvsxo9pVyA9QWwEuX4x",
+     "isSigner": false,
+     "isWritable": false
+    },
+    {
+     "pubkey": "AxUoLjciEgQKoqQmN5WUVPD37XcCQnGRvhyhu1BiMmrZ",
+     "isSigner": false,
+     "isWritable": true
+    },
+    {
+     "pubkey": "6zf7ohFW7rwrhT6Pq6LMMECLq3wUQTXeE75BMobBCvNr",
+     "isSigner": false,
+     "isWritable": true
+    },
+    {
+     "pubkey": "Ar64rvcRzwJrx1gC7DeTyb1bxMPWxfAzpywPVpzZDFN6",
+     "isSigner": false,
+     "isWritable": true
+    },
+    {
+     "pubkey": "C51CRN8a1wXSEAm4mXNQn6YB4T1oNQJUkvR18WiZakcT",
+     "isSigner": false,
+     "isWritable": true
+    },
+    {
+     "pubkey": "8WFA14ntzEoPPJfHXyL1pNpQEWTJ1zrGdRQET87RUAK7",
+     "isSigner": false,
+     "isWritable": true
+    },
+    {
+     "pubkey": "F9ST87UaUtWajAoqSb9Vxe2ZqNjgti2EPj6KsYEvdEWW",
+     "isSigner": false,
+     "isWritable": true
+    },
+    {
+     "pubkey": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+     "isSigner": false,
+     "isWritable": false
+    },
+    {
+     "pubkey": "7wvvTEVMXd5ijgJoZ9PKYVJ8NLBmgAqvAW5zgLmV3F17",
+     "isSigner": false,
+     "isWritable": true
+    },
+    {
+     "pubkey": "Aburkq3RL13UCHJQar1UH47Pu8mietLgtFFRfj79vsz4",
+     "isSigner": false,
+     "isWritable": true
+    },
+    {
+     "pubkey": "D3ckbF2Ss4qpg8g5uC3dNvMgdFrwuPTw3W5jzzg9yaiq",
+     "isSigner": false,
+     "isWritable": true
+    },
+    {
+     "pubkey": "CL1vSFcaMsBGzd5Wy6NffiUCjMdzBeN99tkepyiH1jKW",
+     "isSigner": false,
+     "isWritable": true
+    },
+    {
+     "pubkey": "JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4",
+     "isSigner": false,
+     "isWritable": false
+    }
+   ],
+   "data": "5RfLl3rjrSoBAAAAGmQAAUBCDwAAAAAAPwv4AAAAAAAyAAA="
+  },
+  "cleanupInstruction": {
+   "programId": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+   "accounts": [
+    {
+     "pubkey": "Ar64rvcRzwJrx1gC7DeTyb1bxMPWxfAzpywPVpzZDFN6",
+     "isSigner": false,
+     "isWritable": true
+    },
+    {
+     "pubkey": "GQ3t25A2YGQampJUqQzaNhxdU7GnDrA754qsqgjAES2V",
+     "isSigner": false,
+     "isWritable": true
+    },
+    {
+     "pubkey": "GQ3t25A2YGQampJUqQzaNhxdU7GnDrA754qsqgjAES2V",
+     "isSigner": true,
+     "isWritable": false
+    }
+   ],
+   "data": "CQ=="
+  },
+  "otherInstructions": [],
+  "addressLookupTableAddresses": [
+   "Hvio27yC6pYehBPtdc7bKzCzHEBwWka4iAExSWxq1AjW"
+  ],
+  "prioritizationFeeLamports": 25750,
+  "computeUnitLimit": 1400000,
+  "loadedAccountsDataSize": 0,
+  "loadedAccountsDataSizeLimit": null,
+  "transactionVersion": 0,
+  "prioritizationType": {
+   "computeBudget": {
+    "microLamports": 18393,
+    "estimatedMicroLamports": 18393
+   }
+  },
+  "dynamicSlippageReport": null,
+  "simulationError": {
+   "errorCode": "TRANSACTION_ERROR",
+   "error": "This account may not be used to pay transaction fees"
+  },
+  "addressesByLookupTableAddress": null
+ }
+}

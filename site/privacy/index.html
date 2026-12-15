@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Privacy Policy | Plunko AI</title>
+    <meta
+      name="description"
+      content="What Plunko AI processes, what it never asks for, which services see what, and how to use your rights under the LGPD and the GDPR."
+    />
+    <meta name="theme-color" content="#0B0F1A" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="top">
+      <div class="wrap">
+        <a class="brand" href="/"><img src="/img/kobby.png" width="28" height="28" alt="" />Plunko AI</a>
+        <a href="/terms">Terms of Use</a>
+      </div>
+    </header>
+
+    <main id="main" class="wrap legal">
+      <h1>Privacy Policy</h1>
+      <p class="meta">Effective date: 11 December 2026</p>
+
+      <div class="summary">
+        <p><strong>The short version.</strong> Plunko AI keeps no user accounts or passwords on its server. We do not ask for your name or phone number, and we never ask for your seed phrase or private key.</p>
+        <p>To show your plan and prepare a transaction, we send your public wallet address to the services that read the Solana blockchain or build the transaction. Your plan (goal, amounts and choices) is saved on our server under your wallet address, so it follows you to the web or a new phone; you can erase it on the Me tab, and it is never sold or shared. Your signed goal commitment and your receipts stay on your device. If you sign in with Google, Apple or email, Coinbase creates and secures your wallet (section 6). There are no advertising trackers and no third-party analytics in the app. This website counts page views with Vercel Web Analytics, the tool of our host, Vercel: it uses no cookies, does not follow you to other sites, and does not store who you are.</p>
+      </div>
+
+      <h2 id="who">1. Who we are</h2>
+      <p>Plunko AI is an app made by Gecko (<a href="https://geckovision.tech">geckovision.tech</a>). In this policy, "Plunko" means the app. Gecko decides how the information described here is used, so Gecko is the controller of it under the Brazilian General Data Protection Law (LGPD) and the EU and UK General Data Protection Regulation (GDPR).</p>
+      <!-- TODO(founder): confirm the registered legal name, CNPJ and postal address; keep in sync with LEGAL_ENTITY in shared/legal.ts. -->
+      <p>Legal entity: Gecko Vision.</p>
+      <p>Contact: <a href="mailto:contact@geckovision.tech">contact@geckovision.tech</a>. Security reports: <a href="mailto:security@geckovision.tech">security@geckovision.tech</a>.</p>
+      <p>This policy covers the Plunko Android app, the Plunko web app, and the Privacy and Terms pages.</p>
+
+      <h2 id="not-collected">2. What we do not collect</h2>
+      <ul>
+        <li>No password. Your saved plan is kept under your wallet address, never under a name, email or phone number.</li>
+        <li>No phone number. We see your email address only if you email us. If you sign in with Google, Apple or email, Coinbase receives your email address and creates your wallet, not us (section 6).</li>
+        <li>No seed phrase, recovery phrase or private key. Plunko never asks for them. If anyone asks you for these in Plunko's name, it is not us.</li>
+        <li>No location, contacts, photos or microphone. The Android app asks for internet access and, for notifications, only if you turn reminders on.</li>
+        <li>No advertising or tracking tools, no third-party analytics in the app, and no cookies. This website counts anonymous page views with Vercel Web Analytics.</li>
+      </ul>
+
+      <h2 id="collected">3. What we process, and why</h2>
+      <p><strong>Signing in with Google, Apple or email.</strong> Coinbase runs this sign-in and creates a Solana wallet for you that only you control. Our server never receives your email address or your password. When this wallet sends a transaction, the app sends our server a short-lived sign-in token from Coinbase, and our server asks Coinbase only which wallet addresses belong to it.</p>
+      <p><strong>Signing in with a wallet app.</strong> To sign in, your wallet signs a short text message ("Sign in with Solana"). It is not a transaction and costs nothing. The app checks the signature on your device and then drops it. Our server never receives the message or the signature.</p>
+      <p><strong>Your wallet address.</strong> When you connect your wallet, the app sends its public address to our server. Our server uses it to read public data from the Solana blockchain, Meteora and Kamino, and to build the transactions you ask for. A wallet address is a public identifier on a public blockchain: anyone can look up what it holds. It can still be linked to you, so we treat it as personal data.</p>
+      <p><strong>Coin, pool, position and vault addresses.</strong> When you open a coin, a pool, a position or a vault, the app sends its address to our server, which reads public data about it.</p>
+      <p><strong>Transactions you choose to prepare.</strong> When you ask Plunko to prepare a swap, a vault deposit or withdrawal, or a fee claim, our server builds an unsigned transaction for your wallet address. It tests the transaction against the Solana network before you see it. Nothing is sent to the network unless you sign it in your own wallet.</p>
+      <p><strong>Network fees Plunko pays.</strong> For a wallet made at a Google, Apple or email sign-in, Plunko's fee service pays the Solana network fee, and once per wallet the cost of opening its savings share account. It receives the transaction, which includes your wallet address. Our server checks the transaction first, then the fee service signs as the payer.</p>
+      <p><strong>Your saved plan.</strong> When you sign in with Google, Apple, email or a wallet app, our server saves your plan under your wallet address so it follows you to the web or another phone: your goal, the name you gave it, its picture, target amount, month and currency, your country and language, the profile you chose, the lessons you finished, your streak, rest days and badges, your pretend savings, the months with a deposit, the shared pots you are in, and the answers of an onboarding you have not finished. To open it, your wallet signs a short text once ("Plunko: open my saved plan"); it is a message, not a transaction, and costs nothing. Our server checks the signature and drops it, and gives the app a token that opens only your plan, for 30 days. A wallet made at a Google, Apple or email sign-in signs this without asking; a wallet app asks you once. Your receipts, the last reading of your savings and your signed goal commitment are not saved there. In the preview, nothing is saved on our server. We use the saved plan only to show it back to you: it is never pooled with other people's data, counted, sold or shared.</p>
+      <p><strong>Reminders.</strong> If you say yes to reminders, the app asks your phone for permission to show notifications and schedules them on your phone: one a month on the day you save, and one when you reach 25%, 50%, 75% and 100% of your goal. They are local notifications. Nothing about them is sent to our server or to anyone else, and there is no push service. With reminders on, your phone also checks public prices a few times a day (USDC in dollars and, in Brazil and Argentina, in your currency, from CoinGecko through our server) and shows a notification itself when the price moves. That request carries your currency and nothing else about you: no wallet, no account, no device token. Turn them off on the Me tab or in your phone's settings.</p>
+      <p><strong>Seeker saver badge.</strong> When a wallet is connected, our server reads from the Solana blockchain whether that wallet holds a Seeker Genesis Token, to show the "Seeker saver" badge. It uses the public wallet address the app already sends (above), keeps the answer only in short-term memory, and stores nothing.</p>
+      <p><strong>Shared pots.</strong> When you create or join a shared pot, our server stores the pot's terms, each member's wallet address and the name they chose, and when they joined. Other members of the pot can see them.</p>
+      <p><strong>Your plan and its explanation.</strong> The app picks your best-fit plan on your device. To backtest it, the app sends our server the plan's parts and a starting amount based on your target. To explain it, the app sends our server the numbers of your plan: how the money is split, the rate of each part, your goal's currency, the number of months, how you feel about drops (calm, curious or nervous), and the backtest figures (the start and end value, which follow from your target, the return and the worst drop). It does not send your wallet address or the name you gave your goal. Our server passes these numbers to Anthropic, which writes the "why this plan fits you" text. If that fails, a fixed rule writes it instead.</p>
+      <p><strong>Your IP address and basic request details.</strong> Every request to our server carries your IP address, the requested address, the time and your browser or app type. We use your IP address to limit how many requests one connection can make per minute, which keeps the service running for everyone. The limit counter lives in server memory and resets every minute.</p>
+      <p><strong>Error messages.</strong> When a service we depend on fails, our server writes a short error message to its log. We remove web addresses and keys from these messages before they are written. A message can still contain a wallet, coin or pool address.</p>
+      <p><strong>Anonymous counts.</strong> The app tells our server when one of six steps happens (for example, "a goal was set"), and our server keeps a count per day that holds no wallet address, no goal name, no amount and no other personal data.</p>
+
+      <h2 id="storage">4. How long we keep it</h2>
+      <ul>
+        <li><strong>Your saved plan</strong> is kept in a database run by MongoDB (Atlas) until you erase it with "Delete my data and start over" on the Me tab, or ask us to by email. Next to it we keep one record per device that opened it (a random id, the wallet address and the dates), for 30 days. Erasing removes the plan and those records from our server at once, which also stops any other device from saving the plan back until you sign in to it again there.</li>
+        <li><strong>Stored records.</strong> Besides your saved plan, our server keeps only these records, in a key-value store run by Upstash: a shared pot and its members until the pot is deleted; and, for a wallet whose first savings share account Plunko paid for, the wallet address and the date, so it is paid only once; and, for one day, a random number from each signature that opens a saved plan, so the same signature cannot be used twice, and a count of how many times each wallet opened it that day, so it cannot be flooded. Apart from your saved plan, there is no other database of wallets or users.</li>
+        <li><strong>Short-term memory.</strong> To avoid asking the same question twice in a row, our server keeps recent answers in memory: answers about a wallet for up to 20 seconds, and answers with no personal data (rates, backtests, plan explanations) for up to one hour. It never keeps more than 5,000 answers at once. This memory is cleared whenever the server restarts.</li>
+        <li><strong>Request logs.</strong> Our host, Vercel, records requests to our server. The app sends wallet addresses inside the request, not in the request address, so they do not appear in these logs. Two exceptions: an older version of the Android app may still put a wallet address in the request address, and on the web app the page for a coin, a pool or a position shows that address in the page address. These logs are kept for the period set by our host's plan and then deleted. We do not copy them anywhere else.</li>
+        <li><strong>Emails you send us</strong> are kept for as long as we need to answer you, and then deleted.</li>
+      </ul>
+
+      <h2 id="device">5. What is on your device</h2>
+      <p>Plunko saves these on your phone or in your browser. Your goal and progress are also saved on our server under your wallet address (section 3, "Your saved plan"), except in the preview. Everything else in this list stays on your device, and we never receive it.</p>
+      <ul>
+        <li><strong>Your session:</strong> how you signed in (wallet app, Google, Apple, email or preview), the wallet address, and the time. It contains no signature or key, and it ends after 30 days or when you sign out. Next to it, the token that opens your saved plan, which is removed when you sign out. On Android it is kept in the phone's secure storage where available; on the web, in your browser's storage.</li>
+        <li><strong>Your goal and progress:</strong> your goal and the name you gave it, the target amount and month, the currency, how you feel about risk, the lessons you finished, your streak, your badges and your pretend savings. Only on your device: for each deposit or withdrawal you sign in the app, a receipt (the part, the amount, the date and the transaction's public signature), and the last reading of your savings with its date.</li>
+        <li><strong>Your signed goal commitment:</strong> if you sign one, the message (your goal, amount, month, plan and wallet address) and your wallet's signature are kept only on your device.</li>
+      </ul>
+      <p>To delete them, use "Delete my data and start over" on the Me tab, which erases your saved plan on our server, removes all of the above from the device and disconnects your wallet. You can also clear the app's storage in your phone's settings, uninstall the app, or clear site data for Plunko in your browser.</p>
+
+      <h2 id="third-parties">6. Services that see your data</h2>
+      <p>We do not sell or rent your data, and we do not share it for advertising. These services receive data so Plunko can work:</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th scope="col">Service</th><th scope="col">What it receives</th><th scope="col">Why</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Vercel (hosting)</td><td>Your IP address, the request address, time and browser or app type (see section 4 for when an address can appear in it)</td><td>Runs our server, the web app and these pages</td></tr>
+            <tr><td>Helius (Solana RPC, from our server)</td><td>Wallet, position, coin, pool and vault addresses, and the unsigned transactions we test</td><td>Reads public blockchain data and tests transactions before you see them</td></tr>
+            <tr><td>Solana public RPC (api.mainnet-beta.solana.com, run by the Solana Foundation), from your phone or browser</td><td>Your IP address, your wallet address and its token accounts, and the signatures of transactions you sent</td><td>The app reads your balances and checks a transaction landed on its own, without going through our server</td></tr>
+            <tr><td>Jupiter</td><td>Your wallet address, the two coins and the amount, from our server</td><td>Swap quotes and the swap instructions for your wallet</td></tr>
+            <tr><td>Kamino</td><td>Your wallet address and the amount when you prepare a vault deposit or withdrawal, from our server. Otherwise only vault addresses.</td><td>Builds vault deposits and withdrawals, and gives vault rates and metrics</td></tr>
+            <tr><td>Meteora</td><td>Wallet and pool addresses, from our server</td><td>Lists the pool positions a wallet holds and the details of each pool</td></tr>
+            <tr><td>Anthropic (Claude API)</td><td>The numbers of your plan listed in section 3, from our server. Never your wallet address, your IP address or your goal's name.</td><td>Writes the explanation of your plan</td></tr>
+            <tr><td>CoinGecko</td><td>Coin and pool addresses, from our server. Your phone also asks CoinGecko for prices directly before you sign, so CoinGecko sees your IP address then. Never your wallet address.</td><td>Coin details, price history, the market "weather" and an independent price check</td></tr>
+            <tr><td>Banco Central do Brasil, Jupiter Lend and Jito</td><td>Nothing about you. Our server reads public rate series from them.</td><td>Saving rates and the backtest comparison (CDI)</td></tr>
+            <tr><td>Coinbase (Coinbase Developer Platform), only if you sign in with Google, Apple or email</td><td>Your email address, and from Google or Apple the details you agree to share. Coinbase creates and secures your wallet and signs the transactions you approve.</td><td>Sign-in and your wallet. Coinbase has its own privacy policy.</td></tr>
+            <tr><td>Plunko fee service (Kora, run by Gecko on Amazon Web Services)</td><td>The transactions of a Google, Apple or email wallet, which include its wallet address</td><td>Pays the network fee, and once the cost of opening a savings share account</td></tr>
+            <tr><td>MongoDB (Atlas database)</td><td>Your saved plan and your wallet address (section 3)</td><td>Keeps your plan so it follows you to other devices</td></tr>
+            <tr><td>Upstash (key-value store)</td><td>The records listed in section 4</td><td>Shared pots and the once-only record above</td></tr>
+            <tr><td>Elfa</td><td>Nothing about you. Our server asks for news about coins.</td><td>The "This week" news, together with CoinGecko</td></tr>
+            <tr><td>Your wallet app</td><td>The sign-in message, the commitment message and the transactions you are asked to sign</td><td>You approve or reject them there, and your wallet app sends signed transactions to the network. It has its own privacy policy.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>We use these services under their own terms and expect them to protect the data they receive. Some of them process data outside your country, including in the United States. Where the law requires it, we rely on the transfer safeguards these providers offer.</p>
+      <p>Links in the app to other sites, such as a block explorer, open that site in your browser. Their privacy policies apply there.</p>
+      <p>We may disclose information if the law requires it, or to protect Plunko and its users from fraud or abuse.</p>
+
+      <h2 id="legal-basis">7. Legal basis</h2>
+      <p>We process wallet addresses, plan numbers and request details because you ask us to show you data, suggest a plan or prepare a transaction (to provide the service you request), and because we have a legitimate interest in keeping the service working and protected from abuse. Under the LGPD this is Article 7, items V and IX. Under the GDPR this is Article 6(1)(b) and (f).</p>
+
+      <h2 id="rights">8. Your rights</h2>
+      <p>Under the LGPD and the GDPR you can ask us to confirm whether we process your data, to give you a copy, to correct it, to delete it, to limit or object to how we use it, and to explain who we share it with. You can also withdraw any consent you gave.</p>
+      <p>To use these rights, email <a href="mailto:contact@geckovision.tech">contact@geckovision.tech</a>. Tell us the wallet address your request is about. We answer within 15 days under the LGPD and within one month under the GDPR. We will delete what we hold and tell you about anything we cannot reach, such as logs kept by our host until they expire.</p>
+      <p>You can also complain to a data protection authority: in Brazil, the ANPD (Autoridade Nacional de Proteção de Dados); in the EU or UK, the authority where you live.</p>
+      <p>Plunko keeps no account or password on our server. You can erase your saved plan yourself on the Me tab. To delete it or the other records in section 4 by email, write to us with your wallet address. Your device data is deleted as described in section 5. If you signed in with Google, Apple or email, your wallet is held with Coinbase: move your money out first, then ask Coinbase to delete it. Plunko cannot recover that wallet for you.</p>
+
+      <h2 id="children">9. Children</h2>
+      <p>Plunko is not made for children under 13, and we do not knowingly collect data from them. The wallet features are for adults aged 18 or older. If you believe a child has sent us personal data, email us and we will delete it.</p>
+
+      <h2 id="security">10. Security</h2>
+      <p>All traffic to our server uses HTTPS. Our server holds no keys to your wallet and cannot move your funds. It never receives your sign-in signature. We remove secrets and web addresses from error logs. No system is perfect; report a security issue to <a href="mailto:security@geckovision.tech">security@geckovision.tech</a>.</p>
+
+      <h2 id="changes">11. Changes</h2>
+      <p>If what Plunko collects changes, we update this page and the effective date above before the change takes effect.</p>
+    </main>
+
+    <footer class="foot">
+      <div class="wrap">
+        <nav aria-label="Footer">
+          <ul>
+            <li><a href="/">Open Plunko</a></li>
+            <li><a href="/privacy" aria-current="page">Privacy</a></li>
+            <li><a href="/terms">Terms</a></li>
+            <li><a href="mailto:contact@geckovision.tech">Contact</a></li>
+            <li><a href="https://geckovision.tech">Made by Gecko</a></li>
+          </ul>
+        </nav>
+        <p>Market data: <a href="https://www.coingecko.com">CoinGecko</a></p>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,760 @@
+/* Plunko landing (/, /en, /es). Light theme, the app's own palette (theme.config.js, founder
+   "go with light", 11 Dec 2026): white ground, ink text, one blue. Rhythm after gecko-landing:
+   a small label, a big heading, thin rules between sections. The legal pages keep styles.css.
+
+   Contrast on white / --bg-soft (#F6F7F9) / --accent-soft (#E8F0FF):
+   --ink #1C1F24 15+:1 · --muted #5B6270 5.4+:1 · --link #0052D6 5.8+:1 (body-size blue text)
+   --accent #0062FF 5.0:1 on white: fills (white text on it is 5.0:1), icons, large display text only. */
+
+@font-face {
+  font-family: "TASA Orbiter Display";
+  src: url("/fonts/TASAOrbiterDisplay-SemiBold.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "TASA Orbiter Display";
+  src: url("/fonts/TASAOrbiterDisplay-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "TASA Orbiter Text";
+  src: url("/fonts/TASAOrbiterText-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "TASA Orbiter Text";
+  src: url("/fonts/TASAOrbiterText-SemiBold.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --bg: #ffffff;
+  --bg-soft: #f6f7f9;
+  --surface-2: #f0f2f5;
+  --ink: #1c1f24;
+  --muted: #5b6270;
+  --border: #e3e6eb;
+  --accent: #0062ff;
+  --accent-hover: #0052d6;
+  --accent-soft: #e8f0ff;
+  --accent-line: #b9d0ff;
+  --link: #0052d6;
+  --radius: 12px;
+  --gutter: 20px;
+  --display: "TASA Orbiter Display", ui-sans-serif, system-ui, sans-serif;
+  --body: "TASA Orbiter Text", ui-sans-serif, system-ui, sans-serif;
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 1rem;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  overflow-wrap: break-word;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+a {
+  color: var(--link);
+  text-underline-offset: 0.18em;
+}
+a:hover {
+  color: var(--ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--display);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+  margin: 0;
+}
+
+p {
+  margin: 0;
+}
+
+.skip {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+}
+.skip:focus {
+  left: var(--gutter);
+  top: var(--gutter);
+  background: var(--bg);
+  color: var(--ink);
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  z-index: 10;
+}
+
+.wrap {
+  width: 100%;
+  max-width: 68rem;
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+/* Header: brand left, language switch right. */
+.top {
+  border-bottom: 1px solid var(--border);
+  background: var(--bg);
+}
+.top .wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 60px;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--ink);
+  text-decoration: none;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 1.1875rem;
+  letter-spacing: -0.02em;
+}
+.brand img {
+  width: 32px;
+  height: 32px;
+}
+.lang ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 0.25rem;
+}
+.lang a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 0.5rem;
+  border-radius: 8px;
+  color: var(--muted);
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+  letter-spacing: 0.04em;
+}
+.lang a:hover {
+  color: var(--ink);
+  background: var(--surface-2);
+}
+.lang a[aria-current="page"] {
+  color: var(--link);
+  background: var(--accent-soft);
+}
+
+/* Section label: the gecko-landing eyebrow, number + word. */
+.label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.label .num {
+  color: var(--link);
+}
+
+.accent {
+  color: var(--accent);
+}
+
+/* 1. Hero */
+.hero {
+  position: relative;
+  padding: 1.75rem 0 3rem;
+  background:
+    radial-gradient(60rem 26rem at 85% -10%, var(--accent-soft), transparent 70%),
+    var(--bg);
+  border-bottom: 1px solid var(--border);
+}
+.hero-grid {
+  display: grid;
+  gap: 1.5rem;
+  align-items: center;
+}
+.platforms {
+  list-style: none;
+  margin: 0 0 1.5rem;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.platforms li > a,
+.platforms li > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  min-height: 32px;
+  padding: 0.25rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+.platforms li > a:hover {
+  border-color: var(--accent-line);
+  color: var(--link);
+}
+.platforms svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  color: var(--ink);
+}
+.platforms .soon {
+  color: var(--muted);
+  font-weight: 400;
+}
+.hero h1 {
+  font-size: clamp(2.125rem, 9vw, 3.75rem);
+  letter-spacing: -0.02em;
+  max-width: 14ch;
+}
+.hero .lede {
+  margin-top: 1rem;
+  font-size: 1.1875rem;
+  color: var(--muted);
+  max-width: 30rem;
+}
+.cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.75rem;
+}
+/* The hackathon line under the buttons: small, muted, CoinGecko linked. */
+.built-for {
+  margin-top: 0.875rem;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+.built-for a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 50px;
+  padding: 0 1.5rem;
+  border-radius: 10px;
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: #fff;
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 1.0625rem;
+  text-decoration: none;
+}
+.button:hover {
+  color: #fff;
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+.button.ghost {
+  background: var(--bg);
+  color: var(--ink);
+  border-color: var(--border);
+}
+.button.ghost:hover {
+  background: var(--bg-soft);
+  color: var(--ink);
+}
+.hero-art {
+  justify-self: center;
+  order: -1;
+}
+.hero-art img {
+  width: 160px;
+  height: 160px;
+}
+
+/* Shared section frame */
+.section {
+  padding: 3.5rem 0;
+  border-bottom: 1px solid var(--border);
+}
+.section h2 {
+  margin-top: 0.75rem;
+  font-size: clamp(1.75rem, 6.5vw, 2.5rem);
+  max-width: 20ch;
+}
+.section .intro {
+  margin-top: 0.75rem;
+  color: var(--muted);
+  font-size: 1.0625rem;
+  max-width: 36rem;
+}
+
+/* 2. How it works */
+.steps {
+  list-style: none;
+  margin: 2rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.75rem;
+}
+.steps li {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg);
+  padding: 1.25rem;
+}
+.steps .n {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--link);
+  font-family: var(--display);
+  font-weight: 700;
+}
+.steps h3 {
+  margin-top: 0.875rem;
+  font-size: 1.25rem;
+}
+.steps p {
+  margin-top: 0.375rem;
+  color: var(--muted);
+}
+.honest {
+  margin-top: 1rem;
+  padding: 0.875rem 1rem;
+  border-left: 3px solid var(--accent);
+  background: var(--bg-soft);
+  border-radius: 0 8px 8px 0;
+  color: var(--ink);
+}
+
+.who {
+  margin-top: 2.5rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg-soft);
+  overflow: hidden;
+}
+.who h3 {
+  font-size: 1.125rem;
+  padding: 1rem 1.25rem 0;
+}
+.who ul {
+  list-style: none;
+  margin: 0.75rem 0 0;
+  padding: 0;
+  display: grid;
+}
+.who li {
+  padding: 0.875rem 1.25rem;
+  border-top: 1px solid var(--border);
+  background: var(--bg);
+}
+.who strong {
+  display: block;
+  font-family: var(--display);
+  font-weight: 600;
+}
+.who li span {
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+.who li.us {
+  background: var(--accent-soft);
+}
+.who li.us span {
+  color: var(--ink);
+}
+
+/* The fee, said once and proved with numbers (after ARQ's "no hidden fees" block). */
+.price {
+  margin-top: 2.5rem;
+  padding: 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg);
+}
+.price h3 {
+  font-size: 1.375rem;
+}
+.price-lead {
+  margin-top: 0.5rem;
+  font-size: 1.0625rem;
+  color: var(--ink);
+}
+.price table {
+  width: 100%;
+  margin-top: 1rem;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+.price caption {
+  text-align: left;
+  font-size: 0.875rem;
+  color: var(--muted);
+  padding-bottom: 0.5rem;
+}
+.price th,
+.price td {
+  padding: 0.625rem 0;
+  border-top: 1px solid var(--border);
+  font-weight: 400;
+  text-align: left;
+}
+.price td {
+  text-align: right;
+  white-space: nowrap;
+  padding-left: 1rem;
+}
+.price tr.total th,
+.price tr.total td {
+  font-family: var(--display);
+  font-weight: 600;
+  color: var(--accent);
+  border-top: 2px solid var(--ink);
+}
+.price ul {
+  margin: 1rem 0 0;
+  padding-left: 1.125rem;
+  color: var(--ink);
+}
+.price li + li {
+  margin-top: 0.25rem;
+}
+.price-note {
+  margin-top: 0.75rem;
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+
+/* The family account: shown as coming soon, with what already works today. */
+.family {
+  margin-top: 1.5rem;
+  padding: 1.25rem;
+  border: 1px dashed var(--accent-line);
+  border-radius: var(--radius);
+  background: var(--accent-soft);
+}
+.family .tag {
+  display: inline-block;
+  padding: 0.125rem 0.625rem;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+.family h3 {
+  margin-top: 0.625rem;
+  font-size: 1.25rem;
+}
+.family p {
+  margin-top: 0.375rem;
+  color: var(--ink);
+}
+.family-now {
+  font-size: 0.9375rem;
+  color: var(--muted) !important;
+}
+
+/* 3. FAQ */
+.faq {
+  margin-top: 2rem;
+  border-top: 1px solid var(--border);
+}
+.faq details {
+  border-bottom: 1px solid var(--border);
+}
+.faq summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 56px;
+  padding: 0.875rem 0;
+  cursor: pointer;
+  list-style: none;
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 1.0625rem;
+}
+.faq summary::-webkit-details-marker {
+  display: none;
+}
+.faq summary::after {
+  content: "+";
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  color: var(--link);
+  font-size: 1.125rem;
+  line-height: 1;
+}
+.faq details[open] summary::after {
+  content: "\2212";
+}
+.faq details p {
+  padding: 0 0 1.125rem;
+  color: var(--muted);
+  max-width: 44rem;
+}
+
+/* Footer */
+.foot {
+  padding: 2rem 0 2.5rem;
+  color: var(--muted);
+  font-size: 0.9375rem;
+  background: var(--bg-soft);
+}
+.foot nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+}
+.foot nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.foot p {
+  margin-top: 0.5rem;
+}
+
+@media (min-width: 720px) {
+  :root {
+    --gutter: 32px;
+  }
+  .steps {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .who ul {
+    grid-template-columns: repeat(5, 1fr);
+  }
+  .who li {
+    border-left: 1px solid var(--border);
+  }
+  .who li:first-child {
+    border-left: 0;
+  }
+  .section {
+    padding: 5rem 0;
+  }
+}
+
+@media (min-width: 960px) {
+  .hero {
+    padding: 2.5rem 0 5rem;
+  }
+  .hero-grid {
+    grid-template-columns: 1.4fr 1fr;
+    gap: 3rem;
+  }
+  .hero-art {
+    order: 0;
+    justify-self: end;
+  }
+  .hero-art img {
+    width: 300px;
+    height: 300px;
+  }
+  .platforms {
+    margin-bottom: 2rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* The big wordmark that closes the page, after the Gecko and context.dev footers: the letters
+   are filled with a dot grid (halftone) that drifts slowly, a blue band of dots sweeps across
+   them, the pufferfish sits on the last letter blowing bubbles, and a pill button sits on top.
+   CSS only (no scripts under this site's CSP); still for reduced motion. */
+.foot-mark {
+  position: relative;
+  overflow: hidden;
+  margin-top: 28px;
+  text-align: center;
+  user-select: none;
+}
+.foot-word {
+  display: block;
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: clamp(104px, 29vw, 400px);
+  line-height: 0.8;
+  letter-spacing: -0.04em;
+  transform: translateY(4%);
+  background:
+    linear-gradient(100deg, transparent 0 35%, rgba(0, 98, 255, 0.95) 45% 55%, transparent 65% 100%) 0 0 / 300% 100%,
+    radial-gradient(circle, var(--accent-line) 0 1.6px, transparent 2.1px) 0 0 / 7px 7px;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-mask-image: linear-gradient(180deg, #000 55%, rgba(0, 0, 0, 0.35) 100%);
+  mask-image: linear-gradient(180deg, #000 55%, rgba(0, 0, 0, 0.35) 100%);
+  animation: foot-sweep 7s ease-in-out infinite, foot-drift 30s linear infinite;
+}
+@keyframes foot-sweep {
+  0% { background-position: 120% 0, 0 0; }
+  60%, 100% { background-position: -20% 0, 0 0; }
+}
+@keyframes foot-drift {
+  to { background-position-y: 0, 70px; }
+}
+.foot-fish {
+  position: absolute;
+  right: 4%;
+  top: 2%;
+  width: clamp(44px, 9vw, 120px);
+  animation: puff-float 4s ease-in-out infinite;
+}
+.foot-fish img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.foot-cta {
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  transform: translate(-50%, -50%);
+  padding: 0.7rem 1.4rem;
+  border: 1.5px solid var(--accent);
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--link);
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 6px 24px rgba(0, 98, 255, 0.15);
+}
+.foot-cta:hover,
+.foot-cta:focus-visible {
+  background: var(--accent);
+  color: #fff;
+}
+@media (prefers-reduced-motion: reduce) {
+  .foot-word, .foot-fish { animation: none; }
+}
+
+/* The pufferfish floats and blows bubbles that rise and pop. CSS only: the site's CSP allows no
+   scripts. Bubbles start at the fish's mouth (right side of the art) and use % of the art box,
+   so they scale with the 120px phone and 300px desktop sizes. Still for reduced motion. */
+.hero-art {
+  position: relative;
+}
+.hero-art picture {
+  display: block;
+  animation: puff-float 4s ease-in-out infinite;
+}
+.bubble {
+  position: absolute;
+  left: 78%;
+  top: 46%;
+  width: max(12px, 9%);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 2px solid var(--accent);
+  background: radial-gradient(circle at 32% 30%, #ffffff 0 18%, var(--accent-soft) 19% 100%);
+  opacity: 0;
+  animation: bubble-rise 4.8s ease-in infinite;
+  pointer-events: none;
+}
+.bubble.b2 { width: 6%; left: 82%; animation-delay: 0.9s; }
+.bubble.b3 { width: 11%; left: 75%; animation-delay: 1.9s; }
+.bubble.b4 { width: 5%; left: 85%; animation-delay: 2.8s; }
+.bubble.b5 { width: 8%; left: 79%; animation-delay: 3.7s; }
+@keyframes puff-float {
+  0%, 100% { transform: translateY(0) rotate(0deg) scale(1); }
+  45% { transform: translateY(-5%) rotate(-3deg) scale(1.04); }
+  55% { transform: translateY(-5%) rotate(-3deg) scale(1.04); }
+}
+@keyframes bubble-rise {
+  0% { transform: translate(0, 0) scale(0.4); opacity: 0; }
+  10% { opacity: 1; }
+  80% { transform: translate(60%, -520%) scale(1); opacity: 1; }
+  88% { transform: translate(65%, -560%) scale(1.5); opacity: 0.6; border-width: 1px; }
+  92%, 100% { transform: translate(65%, -570%) scale(1.8); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-art picture, .bubble { animation: none; }
+  .bubble { display: none; }
+}
+.foot:has(.foot-mark) {
+  padding-bottom: 0;
+}

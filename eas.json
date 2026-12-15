@@ -1,0 +1,64 @@
+{
+  "cli": {
+    "version": ">= 16.0.0",
+    "appVersionSource": "local"
+  },
+  "build": {
+    "preview": {
+      "distribution": "internal",
+      "android": {
+        "buildType": "apk"
+      },
+      "env": {
+        "EXPO_PUBLIC_API_BASE_URL": "https://plunkoai.vercel.app",
+        "EXPO_PUBLIC_SITE_URL": "https://www.plunko.app",
+        "EXPO_PUBLIC_CDP_PROJECT_ID": "de099dd1-68b5-44bb-9f67-c5579a6a354e"
+      },
+      "channel": "preview"
+    },
+    "production": {
+      "android": {
+        "buildType": "app-bundle"
+      },
+      "channel": "production"
+    },
+    "development": {
+      "developmentClient": true,
+      "distribution": "internal",
+      "android": {
+        "buildType": "apk"
+      },
+      "env": {
+        "EXPO_PUBLIC_API_BASE_URL": "https://plunkoai.vercel.app",
+        "EXPO_PUBLIC_SITE_URL": "https://www.plunko.app",
+        "EXPO_PUBLIC_CDP_PROJECT_ID": "de099dd1-68b5-44bb-9f67-c5579a6a354e"
+      },
+      "channel": "development"
+    },
+    "dappstore": {
+      "distribution": "store",
+      "android": {
+        "buildType": "apk"
+      },
+      "env": {
+        "EXPO_PUBLIC_API_BASE_URL": "https://plunkoai.vercel.app",
+        "EXPO_PUBLIC_SITE_URL": "https://www.plunko.app",
+        "EXPO_PUBLIC_CDP_PROJECT_ID": "de099dd1-68b5-44bb-9f67-c5579a6a354e"
+      },
+      "channel": "production"
+    },
+    "localtest": {
+      "distribution": "internal",
+      "android": {
+        "buildType": "apk"
+      },
+      "env": {
+        "EXPO_PUBLIC_API_BASE_URL": "http://localhost:3000",
+        "EXPO_PUBLIC_SITE_URL": "https://www.plunko.app",
+        "EXPO_PUBLIC_CDP_PROJECT_ID": "de099dd1-68b5-44bb-9f67-c5579a6a354e",
+        "PLUNKO_LOCAL_API": "1"
+      },
+      "channel": "localtest"
+    }
+  }
+}

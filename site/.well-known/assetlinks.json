@@ -1,0 +1,10 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "app.plunko",
+      "sha256_cert_fingerprints": ["E8:BE:D6:1F:C9:B9:AC:5C:80:BE:0F:7D:DC:F4:BB:5A:76:46:70:B9:88:5F:E0:23:BB:A7:38:35:D4:88:F5:88"]
+    }
+  }
+]

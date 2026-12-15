@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 512 512" width="512" height="512">
+  <title>Kobby, celebrating</title>
+  <defs>
+    <path id="body" d="M256 56 C330 66 398 132 402 222 C406 292 372 344 256 346 C140 344 106 292 110 222 C114 132 182 66 256 56 Z"/>
+    <g id="fins">
+      <path d="M140 152 C100 142 76 114 82 90 C112 90 148 106 170 126 Z"/>
+      <path d="M372 152 C412 142 436 114 430 90 C400 90 364 106 342 126 Z"/>
+    </g>
+    <g id="arms-back" fill="none" stroke-linecap="round">
+      <path d="M160 296 C146 340 128 372 104 380"/>
+      <path d="M218 318 C214 362 204 392 192 410"/>
+      <path d="M294 318 C298 362 308 392 320 410"/>
+      <path d="M352 296 C366 340 384 372 408 380"/>
+    </g>
+    <g id="arms-front" fill="none" stroke-linecap="round">
+      <path d="M196 316 C192 360 180 392 160 404"/>
+      <path d="M238 322 C238 366 232 398 220 414"/>
+      <path d="M274 322 C274 366 280 398 292 414"/>
+      <path d="M316 316 C320 360 332 392 352 404"/>
+    </g>
+    <!-- both long tentacles thrown up: a cheer -->
+    <g id="tentacles" fill="none" stroke-linecap="round">
+      <path d="M128 262 C84 250 54 214 58 168"/>
+      <path d="M384 262 C428 250 458 214 454 168"/>
+    </g>
+    <g id="clubs">
+      <ellipse cx="58" cy="152" rx="18" ry="24"/>
+      <ellipse cx="454" cy="152" rx="18" ry="24"/>
+    </g>
+    <path id="spark" d="M0 -18 C3 -5 5 -3 18 0 C5 3 3 5 0 18 C-3 5 -5 3 -18 0 C-5 -3 -3 -5 0 -18 Z"/>
+  </defs>
+
+  <!-- sparkles -->
+  <use href="#spark" xlink:href="#spark" transform="translate(100 64)" fill="#4D90FF"/>
+  <use href="#spark" xlink:href="#spark" transform="translate(420 56) scale(1.3)" fill="#FFB273" stroke="#7A2E0E" stroke-width="3" stroke-linejoin="round"/>
+  <use href="#spark" xlink:href="#spark" transform="translate(482 276) scale(0.7)" fill="#4D90FF"/>
+  <use href="#spark" xlink:href="#spark" transform="translate(40 262) scale(0.7)" fill="#FFB273" stroke="#7A2E0E" stroke-width="3" stroke-linejoin="round"/>
+  <circle cx="160" cy="34" r="6" fill="#4D90FF"/>
+  <circle cx="356" cy="30" r="5" fill="#FF6F7A"/>
+
+  <!-- outline pass -->
+  <g stroke="#7A2E0E" stroke-linejoin="round">
+    <use href="#tentacles" xlink:href="#tentacles" stroke-width="34"/>
+    <use href="#clubs" xlink:href="#clubs" fill="#7A2E0E" stroke-width="12"/>
+    <use href="#arms-back" xlink:href="#arms-back" stroke-width="42"/>
+    <use href="#fins" xlink:href="#fins" fill="#7A2E0E" stroke-width="12"/>
+    <use href="#arms-front" xlink:href="#arms-front" stroke-width="42"/>
+    <use href="#body" xlink:href="#body" fill="#7A2E0E" stroke-width="12"/>
+  </g>
+
+  <!-- fill pass -->
+  <use href="#tentacles" xlink:href="#tentacles" stroke="#E8682A" stroke-width="22"/>
+  <use href="#clubs" xlink:href="#clubs" fill="#E8682A"/>
+  <use href="#arms-back" xlink:href="#arms-back" stroke="#E8682A" stroke-width="30"/>
+  <use href="#fins" xlink:href="#fins" fill="#E8682A"/>
+  <use href="#arms-front" xlink:href="#arms-front" stroke="#FF8A3D" stroke-width="30"/>
+  <use href="#body" xlink:href="#body" fill="#FF8A3D"/>
+
+  <!-- mantle sheen and spots -->
+  <ellipse cx="184" cy="122" rx="30" ry="14" transform="rotate(-32 184 122)" fill="#FFB273"/>
+  <g fill="#E8682A">
+    <circle cx="282" cy="86" r="9"/>
+    <circle cx="318" cy="112" r="13"/>
+    <circle cx="256" cy="130" r="7"/>
+    <circle cx="358" cy="190" r="8"/>
+    <circle cx="160" cy="174" r="7"/>
+  </g>
+
+  <!-- face: closed happy eyes, open smile -->
+  <ellipse cx="164" cy="256" rx="24" ry="14" fill="#FF6F7A" opacity="0.75"/>
+  <ellipse cx="348" cy="256" rx="24" ry="14" fill="#FF6F7A" opacity="0.75"/>
+  <g fill="none" stroke="#1A1F2E" stroke-width="10" stroke-linecap="round">
+    <path d="M178 220 Q206 188 234 220"/>
+    <path d="M278 220 Q306 188 334 220"/>
+  </g>
+  <path d="M224 252 Q256 254 288 252 Q284 300 256 300 Q228 300 224 252 Z" fill="#7A2E0E" stroke="#7A2E0E" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M238 286 Q256 274 274 286 Q266 298 256 298 Q246 298 238 286 Z" fill="#FF6F7A"/>
+</svg>

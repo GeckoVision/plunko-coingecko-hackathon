@@ -1,0 +1,53 @@
+// Fixture arguments for the "home" catalog section's function entries (path -> arguments), and the
+// paths whose translation may equal the English (a brand name alone, say). Read by
+// tests/i18n-catalog.test.ts. A function not listed here is called with one name, "Phantom".
+export const FIXTURES: Record<string, unknown[]> = {
+  "home.earnings.readGain": ["$1.24", "$300", "+0.41%"],
+  "home.earnings.readLoss": ["$0.30", "−0.10%"],
+  "home.earnings.readMonth": ["Steady", "$1.10", "$300"],
+  "home.quickstart.progress": [2, 5],
+  "home.goal.savedOf": ["$300", "$600"],
+  "home.goal.dueBy": ["$300", "31 Dec"],
+  "home.goal.planRate": ["Steady", "4.4%"],
+  "home.goalUi.sourceA11y": ["Kamino", "12 Dec 2026, 14:02"],
+  "home.freezeCard.checked": ["Circle can block one wallet", "14:02"],
+  "home.usdcToday.ptax": ["R$5.40", "12 Dec 2026"],
+  "home.thisWeek.noChange": ["SOL", "$142.10"],
+  "home.thisWeek.same": ["SOL", "$142.10"],
+  "home.thisWeek.down": ["SOL", "$142.10", "4.2%"],
+  "home.thisWeek.up": ["SOL", "$142.10", "4.2%"],
+  "home.trust.control.line": ["7xKp…3fQa", "you sign", "you can take it out"],
+  "home.memory.receiptsSummary": [3],
+  "home.memory.stillThere": ["$50.07", "9 Dec 2026"],
+  "home.memory.monthStep": ["December", "$300"],
+  "home.memory.change": ["$50.00", "2 Dec 2026", "$50.07", "9 Dec 2026"],
+  "home.memory.isIn": ["$35.00", "the steady part"],
+  "home.memory.saved": ["$50", "$600", 8, "Lisbon"],
+  "home.profileChart.summary": ["$1,008", "Conservative +$22"],
+  "home.profileChart.months": [18],
+  "home.profileChart.chartA11y": ["$50 a month", 18, "Past rates, not a promise."],
+  "home.fx.start": ["R$1,000", "12 Dec 2025"],
+  "home.fx.up": ["R$1,000 turned into dollars", "R$1,050"],
+  "home.fx.bankToday": ["R$1,000", "R$1,113"],
+  "home.fx.cashToday": ["pesos", "AR$1,000,000"],
+  "home.fx.behindCash": ["pesos"],
+  "home.fx.belowStart": [3, 52, "R$1,000"],
+  "home.fx.behindBankWeeks": [40, 52],
+  "home.fx.basisBank": ["12 Dec 2025", "Dec 2025 to Nov 2026", "20%"],
+  "home.fx.basisCash": ["12 Dec 2025"],
+  "home.fx.bankFigure": ["+11.3%"],
+  "home.fx.compactRate": ["R$5.40", "R$5.68"],
+  "home.fx.compactBank": ["+5.1%", "+11.3%"],
+  "home.fx.compactCash": ["pesos", "+45%"],
+  "home.fx.readAt": ["12 Dec 2026, 14:02 UTC"],
+  "home.fx.chartA11yBank": ["R$1,000"],
+  "home.fx.down": ["R$1,000 turned into dollars", "R$950", "real"],
+  "home.fx.same": ["R$1,000 turned into dollars", "R$1,001"],
+  "home.fx.chartA11y": ["R$1,000", "reais"],
+};
+
+export const SAME_AS_ENGLISH: Record<"pt-BR" | "es", readonly string[]> = {
+  // The currency names are the same words in Portuguese and Spanish; "Plan" is Spanish too.
+  "pt-BR": ["home.fx.names.brl", "home.fx.names.ars", "home.fx.units.brl", "home.fx.units.ars"],
+  es: ["home.fx.names.ars", "home.fx.units.brl", "home.fx.units.ars", "home.goal.plan"],
+};

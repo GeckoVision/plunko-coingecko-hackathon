@@ -1,0 +1,3409 @@
+{
+  "dataset": "seeker-lookalikes",
+  "description": "Solana tokens trading under the symbols beginners hold, copy-cats included, ranked listed-on-CoinGecko first, with token checks",
+  "built_at": "2026-12-05T04:38:34Z",
+  "publisher": "Gecko (geckovision.tech)",
+  "notes": "Public Solana chain data and CoinGecko onchain data. Each row's _sources gives where and when every value was read. A null value means it could not be worked out; the app shows \"can't tell\", never a guess.",
+  "columns": [
+    {
+      "name": "searched_symbol",
+      "meaning": "The symbol searched for.",
+      "compare": "text",
+      "role": "data"
+    },
+    {
+      "name": "mint",
+      "meaning": "The token's mint address.",
+      "compare": "text",
+      "role": "public_address"
+    },
+    {
+      "name": "symbol",
+      "meaning": "The token's symbol as CoinGecko gives it.",
+      "compare": "text",
+      "role": "data"
+    },
+    {
+      "name": "name",
+      "meaning": "The token's name as CoinGecko gives it.",
+      "compare": "text",
+      "role": "data"
+    },
+    {
+      "name": "rank",
+      "meaning": "Order within its symbol: listed on CoinGecko first, then largest pool.",
+      "compare": "number",
+      "role": "data"
+    },
+    {
+      "name": "coingecko_coin_id",
+      "meaning": "CoinGecko's coin id when it lists the token.",
+      "compare": "text",
+      "role": "data"
+    },
+    {
+      "name": "top_pool_liquidity_usd",
+      "meaning": "USD in the largest pool the search saw for it (self-reported, fakeable).",
+      "compare": "number",
+      "role": "data"
+    },
+    {
+      "name": "mint_authority",
+      "meaning": "Can anyone still mint this token: set or none.",
+      "compare": "text",
+      "role": "data"
+    },
+    {
+      "name": "freeze_authority",
+      "meaning": "Can anyone freeze holders' this token: set or none.",
+      "compare": "text",
+      "role": "data"
+    },
+    {
+      "name": "token_program",
+      "meaning": "The program that owns this token: classic-spl-token or token-2022.",
+      "compare": "text",
+      "role": "data"
+    },
+    {
+      "name": "token_2022_extensions",
+      "meaning": "Token-2022 extensions on this token, comma separated; none when it has none.",
+      "compare": "text",
+      "role": "data"
+    },
+    {
+      "name": "coingecko_listed",
+      "meaning": "Does CoinGecko list this token as a coin on its main site: yes or no.",
+      "compare": "text",
+      "role": "data"
+    },
+    {
+      "name": "coingecko_trust_score",
+      "meaning": "CoinGecko's GT score for this token, 0-100 (the app flags under 75).",
+      "compare": "number",
+      "role": "data"
+    },
+    {
+      "name": "top10_holder_pct",
+      "meaning": "Percent of this token held by its 10 largest holders (the app flags over 50).",
+      "compare": "number",
+      "role": "data"
+    },
+    {
+      "name": "same_symbol_count",
+      "meaning": "Other tokens the search found under this symbol.",
+      "compare": "number",
+      "role": "data"
+    }
+  ],
+  "row_count": 35,
+  "rows": [
+    {
+      "searched_symbol": "SOL",
+      "mint": "So11111111111111111111111111111111111111112",
+      "symbol": "SOL",
+      "name": "Wrapped SOL",
+      "rank": "1",
+      "coingecko_coin_id": "wrapped-solana",
+      "top_pool_liquidity_usd": "13596811.14",
+      "mint_authority": "none",
+      "freeze_authority": "none",
+      "token_program": "classic-spl-token",
+      "token_2022_extensions": "none",
+      "coingecko_listed": "yes",
+      "coingecko_trust_score": "89.6",
+      "top10_holder_pct": "60.24",
+      "same_symbol_count": "2",
+      "_sources": {
+        "searched_symbol": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:37:26Z",
+          "status": "fresh"
+        },
+        "mint": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:37:26Z",
+          "status": "fresh"
+        },
+        "symbol": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:37:26Z",
+          "status": "fresh"
+        },
+        "name": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:37:26Z",
+          "status": "fresh"
+        },
+        "rank": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:37:26Z",
+          "status": "fresh"
+        },
+        "coingecko_coin_id": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:37:26Z",
+          "status": "fresh"
+        },
+        "top_pool_liquidity_usd": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:37:26Z",
+          "status": "fresh"
+        },
+        "mint_authority": {
+          "source": "Solana mainnet RPC getMultipleAccounts",
+          "fetched_at": "2026-12-05T04:37:19Z",
+          "status": "fresh"
+        },
+        "freeze_authority": {
+          "source": "Solana mainnet RPC getMultipleAccounts",
+          "fetched_at": "2026-12-05T04:37:19Z",
+          "status": "fresh"
+        },
+        "token_program": {
+          "source": "Solana mainnet RPC getMultipleAccounts",
+          "fetched_at": "2026-12-05T04:37:19Z",
+          "status": "fresh"
+        },
+        "token_2022_extensions": {
+          "source": "Solana mainnet RPC getMultipleAccounts",
+          "fetched_at": "2026-12-05T04:37:19Z",
+          "status": "fresh"
+        },
+        "coingecko_listed": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:37:26Z",
+          "status": "fresh"
+        },
+        "coingecko_trust_score": {
+          "source": "CoinGecko onchain API (pro) /networks/solana/tokens/{address}/info",
+          "fetched_at": "2026-12-05T04:37:23Z",
+          "status": "fresh"
+        },
+        "top10_holder_pct": {
+          "source": "CoinGecko onchain API (pro) /networks/solana/tokens/{address}/info",
+          "fetched_at": "2026-12-05T04:36:23Z",
+          "status": "fresh"
+        },
+        "same_symbol_count": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:37:26Z",
+          "status": "fresh"
+        }
+      }
+    },
+    {
+      "searched_symbol": "SOL",
+      "mint": "AyiQP43hqPXRfJNH1kcRVS7jq1AjbCqXK2E4jxmWVP5u",
+      "symbol": "SOL",
+      "name": "Solana",
+      "rank": "2",
+      "coingecko_coin_id": null,
+      "top_pool_liquidity_usd": "2223425452.47",
+      "mint_authority": "none",
+      "freeze_authority": "none",
+      "token_program": "classic-spl-token",
+      "token_2022_extensions": "none",
+      "coingecko_listed": "no",
+      "coingecko_trust_score": "61.1",
+      "top10_holder_pct": "100.00",
+      "same_symbol_count": "2",
+      "_sources": {
+        "searched_symbol": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:37:26Z",
+          "status": "fresh"
+        },
+        "mint": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:37:26Z",
+          "status": "fresh"
+        },
+        "symbol": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:37:26Z",
+          "status": "fresh"
+        },
+        "name": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:37:26Z",
+          "status": "fresh"
+        },
+        "rank": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:37:26Z",
+          "status": "fresh"
+        },
+        "coingecko_coin_id": {
+          "source": "",
+          "fetched_at": null,
+          "status": "fresh",
+          "note": "CoinGecko does not list this token"
+        },
+        "top_pool_liquidity_usd": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:37:26Z",
+          "status": "fresh"
+        },
+        "mint_authority": {
+          "source": "Solana mainnet RPC getMultipleAccounts",
+          "fetched_at": "2026-12-05T04:38:09Z",
+          "status": "fresh"
+        },
+        "freeze_authority": {
+          "source": "Solana mainnet RPC getMultipleAccounts",
+          "fetched_at": "2026-12-05T04:38:09Z",
+          "status": "fresh"
+        },
+        "token_program": {
+          "source": "Solana mainnet RPC getMultipleAccounts",
+          "fetched_at": "2026-12-05T04:38:09Z",
+          "status": "fresh"
+        },
+        "token_2022_extensions": {
+          "source": "Solana mainnet RPC getMultipleAccounts",
+          "fetched_at": "2026-12-05T04:38:09Z",
+          "status": "fresh"
+        },
+        "coingecko_listed": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:37:26Z",
+          "status": "fresh"
+        },
+        "coingecko_trust_score": {
+          "source": "CoinGecko onchain API (pro) /networks/solana/tokens/{address}/info",
+          "fetched_at": "2026-12-05T04:38:10Z",
+          "status": "fresh"
+        },
+        "top10_holder_pct": {
+          "source": "CoinGecko onchain API (pro) /networks/solana/tokens/{address}/info",
+          "fetched_at": "2026-12-05T04:32:02Z",
+          "status": "fresh"
+        },
+        "same_symbol_count": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:37:26Z",
+          "status": "fresh"
+        }
+      }
+    },
+    {
+      "searched_symbol": "SOL",
+      "mint": "5vhw96LZoKA4K8kbBkTJXBYvJSN1RWJzJgJbYEorBChv",
+      "symbol": "SOL",
+      "name": "Solana",
+      "rank": "3",
+      "coingecko_coin_id": null,
+      "top_pool_liquidity_usd": "1637414257.96",
+      "mint_authority": "none",
+      "freeze_authority": "none",
+      "token_program": "classic-spl-token",
+      "token_2022_extensions": "none",
+      "coingecko_listed": "no",
+      "coingecko_trust_score": "61.1",
+      "top10_holder_pct": "100.00",
+      "same_symbol_count": "2",
+      "_sources": {
+        "searched_symbol": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:37:26Z",
+          "status": "fresh"
+        },
+        "mint": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:37:26Z",
+          "status": "fresh"
+        },
+        "symbol": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:37:26Z",
+          "status": "fresh"
+        },
+        "name": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:37:26Z",
+          "status": "fresh"
+        },
+        "rank": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:37:26Z",
+          "status": "fresh"
+        },
+        "coingecko_coin_id": {
+          "source": "",
+          "fetched_at": null,
+          "status": "fresh",
+          "note": "CoinGecko does not list this token"
+        },
+        "top_pool_liquidity_usd": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:37:26Z",
+          "status": "fresh"
+        },
+        "mint_authority": {
+          "source": "Solana mainnet RPC getMultipleAccounts",
+          "fetched_at": "2026-12-05T04:38:09Z",
+          "status": "fresh"
+        },
+        "freeze_authority": {
+          "source": "Solana mainnet RPC getMultipleAccounts",
+          "fetched_at": "2026-12-05T04:38:09Z",
+          "status": "fresh"
+        },
+        "token_program": {
+          "source": "Solana mainnet RPC getMultipleAccounts",
+          "fetched_at": "2026-12-05T04:38:09Z",
+          "status": "fresh"
+        },
+        "token_2022_extensions": {
+          "source": "Solana mainnet RPC getMultipleAccounts",
+          "fetched_at": "2026-12-05T04:38:09Z",
+          "status": "fresh"
+        },
+        "coingecko_listed": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:37:26Z",
+          "status": "fresh"
+        },
+        "coingecko_trust_score": {
+          "source": "CoinGecko onchain API (pro) /networks/solana/tokens/{address}/info",
+          "fetched_at": "2026-12-05T04:38:10Z",
+          "status": "fresh"
+        },
+        "top10_holder_pct": {
+          "source": "CoinGecko onchain API (pro) /networks/solana/tokens/{address}/info",
+          "fetched_at": "2026-12-05T04:38:08Z",
+          "status": "fresh"
+        },
+        "same_symbol_count": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:37:26Z",
+          "status": "fresh"
+        }
+      }
+    },
+    {
+      "searched_symbol": "USDC",
+      "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "symbol": "USDC",
+      "name": "USD Coin",
+      "rank": "1",
+      "coingecko_coin_id": "usd-coin",
+      "top_pool_liquidity_usd": "1012318624.48",
+      "mint_authority": "set",
+      "freeze_authority": "set",
+      "token_program": "classic-spl-token",
+      "token_2022_extensions": "none",
+      "coingecko_listed": "yes",
+      "coingecko_trust_score": "79.2",
+      "top10_holder_pct": "38.46",
+      "same_symbol_count": "1",
+      "_sources": {
+        "searched_symbol": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:37:22Z",
+          "status": "fresh"
+        },
+        "mint": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:37:22Z",
+          "status": "fresh"
+        },
+        "symbol": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:37:22Z",
+          "status": "fresh"
+        },
+        "name": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:37:22Z",
+          "status": "fresh"
+        },
+        "rank": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:37:22Z",
+          "status": "fresh"
+        },
+        "coingecko_coin_id": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:37:22Z",
+          "status": "fresh"
+        },
+        "top_pool_liquidity_usd": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:37:22Z",
+          "status": "fresh"
+        },
+        "mint_authority": {
+          "source": "Solana mainnet RPC getMultipleAccounts",
+          "fetched_at": "2026-12-05T04:37:19Z",
+          "status": "fresh"
+        },
+        "freeze_authority": {
+          "source": "Solana mainnet RPC getMultipleAccounts",
+          "fetched_at": "2026-12-05T04:37:19Z",
+          "status": "fresh"
+        },
+        "token_program": {
+          "source": "Solana mainnet RPC getMultipleAccounts",
+          "fetched_at": "2026-12-05T04:37:19Z",
+          "status": "fresh"
+        },
+        "token_2022_extensions": {
+          "source": "Solana mainnet RPC getMultipleAccounts",
+          "fetched_at": "2026-12-05T04:37:19Z",
+          "status": "fresh"
+        },
+        "coingecko_listed": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:37:22Z",
+          "status": "fresh"
+        },
+        "coingecko_trust_score": {
+          "source": "CoinGecko onchain API (pro) /networks/solana/tokens/{address}/info",
+          "fetched_at": "2026-12-05T04:37:21Z",
+          "status": "fresh"
+        },
+        "top10_holder_pct": {
+          "source": "CoinGecko onchain API (pro) /networks/solana/tokens/{address}/info",
+          "fetched_at": "2026-12-05T04:23:02Z",
+          "status": "fresh"
+        },
+        "same_symbol_count": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:37:22Z",
+          "status": "fresh"
+        }
+      }
+    },
+    {
+      "searched_symbol": "USDC",
+      "mint": "8ru8EnAh6g8S2rQWji5xtvbGzh7p8v66hrtkAa85Cvxz",
+      "symbol": "USDC",
+      "name": "USDC Token",
+      "rank": "2",
+      "coingecko_coin_id": null,
+      "top_pool_liquidity_usd": "882605065.55",
+      "mint_authority": "none",
+      "freeze_authority": "none",
+      "token_program": "classic-spl-token",
+      "token_2022_extensions": "none",
+      "coingecko_listed": "no",
+      "coingecko_trust_score": "67.4",
+      "top10_holder_pct": "100.00",
+      "same_symbol_count": "1",
+      "_sources": {
+        "searched_symbol": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:37:22Z",
+          "status": "fresh"
+        },
+        "mint": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:37:22Z",
+          "status": "fresh"
+        },
+        "symbol": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:37:22Z",
+          "status": "fresh"
+        },
+        "name": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:37:22Z",
+          "status": "fresh"
+        },
+        "rank": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:37:22Z",
+          "status": "fresh"
+        },
+        "coingecko_coin_id": {
+          "source": "",
+          "fetched_at": null,
+          "status": "fresh",
+          "note": "CoinGecko does not list this token"
+        },
+        "top_pool_liquidity_usd": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:37:22Z",
+          "status": "fresh"
+        },
+        "mint_authority": {
+          "source": "Solana mainnet RPC getMultipleAccounts",
+          "fetched_at": "2026-12-05T04:38:10Z",
+          "status": "fresh"
+        },
+        "freeze_authority": {
+          "source": "Solana mainnet RPC getMultipleAccounts",
+          "fetched_at": "2026-12-05T04:38:10Z",
+          "status": "fresh"
+        },
+        "token_program": {
+          "source": "Solana mainnet RPC getMultipleAccounts",
+          "fetched_at": "2026-12-05T04:38:10Z",
+          "status": "fresh"
+        },
+        "token_2022_extensions": {
+          "source": "Solana mainnet RPC getMultipleAccounts",
+          "fetched_at": "2026-12-05T04:38:10Z",
+          "status": "fresh"
+        },
+        "coingecko_listed": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:37:22Z",
+          "status": "fresh"
+        },
+        "coingecko_trust_score": {
+          "source": "CoinGecko onchain API (pro) /networks/solana/tokens/{address}/info",
+          "fetched_at": "2026-12-05T04:38:11Z",
+          "status": "fresh"
+        },
+        "top10_holder_pct": {
+          "source": "CoinGecko onchain API (pro) /networks/solana/tokens/{address}/info",
+          "fetched_at": "2026-12-05T04:38:02Z",
+          "status": "fresh"
+        },
+        "same_symbol_count": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:37:22Z",
+          "status": "fresh"
+        }
+      }
+    },
+    {
+      "searched_symbol": "USDT",
+      "mint": "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB",
+      "symbol": "USDT",
+      "name": "USDT",
+      "rank": "1",
+      "coingecko_coin_id": "tether",
+      "top_pool_liquidity_usd": "3051333.29",
+      "mint_authority": "set",
+      "freeze_authority": "set",
+      "token_program": "classic-spl-token",
+      "token_2022_extensions": "none",
+      "coingecko_listed": "yes",
+      "coingecko_trust_score": "79.2",
+      "top10_holder_pct": "61.89",
+      "same_symbol_count": "0",
+      "_sources": {
+        "searched_symbol": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:12Z",
+          "status": "fresh"
+        },
+        "mint": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:12Z",
+          "status": "fresh"
+        },
+        "symbol": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:12Z",
+          "status": "fresh"
+        },
+        "name": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:12Z",
+          "status": "fresh"
+        },
+        "rank": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:12Z",
+          "status": "fresh"
+        },
+        "coingecko_coin_id": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:12Z",
+          "status": "fresh"
+        },
+        "top_pool_liquidity_usd": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:12Z",
+          "status": "fresh"
+        },
+        "mint_authority": {
+          "source": "Solana mainnet RPC getMultipleAccounts",
+          "fetched_at": "2026-12-05T04:38:12Z",
+          "status": "fresh"
+        },
+        "freeze_authority": {
+          "source": "Solana mainnet RPC getMultipleAccounts",
+          "fetched_at": "2026-12-05T04:38:12Z",
+          "status": "fresh"
+        },
+        "token_program": {
+          "source": "Solana mainnet RPC getMultipleAccounts",
+          "fetched_at": "2026-12-05T04:38:12Z",
+          "status": "fresh"
+        },
+        "token_2022_extensions": {
+          "source": "Solana mainnet RPC getMultipleAccounts",
+          "fetched_at": "2026-12-05T04:38:12Z",
+          "status": "fresh"
+        },
+        "coingecko_listed": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:12Z",
+          "status": "fresh"
+        },
+        "coingecko_trust_score": {
+          "source": "CoinGecko onchain API (pro) /networks/solana/tokens/{address}/info",
+          "fetched_at": "2026-12-05T04:38:13Z",
+          "status": "fresh"
+        },
+        "top10_holder_pct": {
+          "source": "CoinGecko onchain API (pro) /networks/solana/tokens/{address}/info",
+          "fetched_at": "2026-12-05T04:35:25Z",
+          "status": "fresh"
+        },
+        "same_symbol_count": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:12Z",
+          "status": "fresh"
+        }
+      }
+    },
+    {
+      "searched_symbol": "JUP",
+      "mint": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+      "symbol": "JUP",
+      "name": "Jupiter",
+      "rank": "1",
+      "coingecko_coin_id": "jupiter-exchange-solana",
+      "top_pool_liquidity_usd": "1339894.13",
+      "mint_authority": "none",
+      "freeze_authority": "none",
+      "token_program": "classic-spl-token",
+      "token_2022_extensions": "none",
+      "coingecko_listed": "yes",
+      "coingecko_trust_score": "89.6",
+      "top10_holder_pct": "64.66",
+      "same_symbol_count": "0",
+      "_sources": {
+        "searched_symbol": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:37:30Z",
+          "status": "fresh"
+        },
+        "mint": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:37:30Z",
+          "status": "fresh"
+        },
+        "symbol": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:37:30Z",
+          "status": "fresh"
+        },
+        "name": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:37:30Z",
+          "status": "fresh"
+        },
+        "rank": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:37:30Z",
+          "status": "fresh"
+        },
+        "coingecko_coin_id": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:37:30Z",
+          "status": "fresh"
+        },
+        "top_pool_liquidity_usd": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:37:30Z",
+          "status": "fresh"
+        },
+        "mint_authority": {
+          "source": "Solana mainnet RPC getMultipleAccounts",
+          "fetched_at": "2026-12-05T04:37:19Z",
+          "status": "fresh"
+        },
+        "freeze_authority": {
+          "source": "Solana mainnet RPC getMultipleAccounts",
+          "fetched_at": "2026-12-05T04:37:19Z",
+          "status": "fresh"
+        },
+        "token_program": {
+          "source": "Solana mainnet RPC getMultipleAccounts",
+          "fetched_at": "2026-12-05T04:37:19Z",
+          "status": "fresh"
+        },
+        "token_2022_extensions": {
+          "source": "Solana mainnet RPC getMultipleAccounts",
+          "fetched_at": "2026-12-05T04:37:19Z",
+          "status": "fresh"
+        },
+        "coingecko_listed": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:37:30Z",
+          "status": "fresh"
+        },
+        "coingecko_trust_score": {
+          "source": "CoinGecko onchain API (pro) /networks/solana/tokens/{address}/info",
+          "fetched_at": "2026-12-05T04:37:30Z",
+          "status": "fresh"
+        },
+        "top10_holder_pct": {
+          "source": "CoinGecko onchain API (pro) /networks/solana/tokens/{address}/info",
+          "fetched_at": "2026-12-05T04:35:32Z",
+          "status": "fresh"
+        },
+        "same_symbol_count": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:37:30Z",
+          "status": "fresh"
+        }
+      }
+    },
+    {
+      "searched_symbol": "BONK",
+      "mint": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+      "symbol": "Bonk",
+      "name": "Bonk",
+      "rank": "1",
+      "coingecko_coin_id": "bonk",
+      "top_pool_liquidity_usd": "176989.64",
+      "mint_authority": "none",
+      "freeze_authority": "none",
+      "token_program": "classic-spl-token",
+      "token_2022_extensions": "none",
+      "coingecko_listed": "yes",
+      "coingecko_trust_score": "59.6",
+      "top10_holder_pct": "40.75",
+      "same_symbol_count": "0",
+      "_sources": {
+        "searched_symbol": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:14Z",
+          "status": "fresh"
+        },
+        "mint": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:14Z",
+          "status": "fresh"
+        },
+        "symbol": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:14Z",
+          "status": "fresh"
+        },
+        "name": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:14Z",
+          "status": "fresh"
+        },
+        "rank": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:14Z",
+          "status": "fresh"
+        },
+        "coingecko_coin_id": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:14Z",
+          "status": "fresh"
+        },
+        "top_pool_liquidity_usd": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:14Z",
+          "status": "fresh"
+        },
+        "mint_authority": {
+          "source": "Solana mainnet RPC getMultipleAccounts",
+          "fetched_at": "2026-12-05T04:38:14Z",
+          "status": "fresh"
+        },
+        "freeze_authority": {
+          "source": "Solana mainnet RPC getMultipleAccounts",
+          "fetched_at": "2026-12-05T04:38:14Z",
+          "status": "fresh"
+        },
+        "token_program": {
+          "source": "Solana mainnet RPC getMultipleAccounts",
+          "fetched_at": "2026-12-05T04:38:14Z",
+          "status": "fresh"
+        },
+        "token_2022_extensions": {
+          "source": "Solana mainnet RPC getMultipleAccounts",
+          "fetched_at": "2026-12-05T04:38:14Z",
+          "status": "fresh"
+        },
+        "coingecko_listed": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:14Z",
+          "status": "fresh"
+        },
+        "coingecko_trust_score": {
+          "source": "CoinGecko onchain API (pro) /networks/solana/tokens/{address}/info",
+          "fetched_at": "2026-12-05T04:38:14Z",
+          "status": "fresh"
+        },
+        "top10_holder_pct": {
+          "source": "CoinGecko onchain API (pro) /networks/solana/tokens/{address}/info",
+          "fetched_at": "2026-12-05T04:37:28Z",
+          "status": "fresh"
+        },
+        "same_symbol_count": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:14Z",
+          "status": "fresh"
+        }
+      }
+    },
+    {
+      "searched_symbol": "JTO",
+      "mint": "jtojtomepa8beP8AuQc6eXt5FriJwfFMwQx2v2f9mCL",
+      "symbol": "JTO",
+      "name": "JITO",
+      "rank": "1",
+      "coingecko_coin_id": "jito-governance-token",
+      "top_pool_liquidity_usd": "473584.81",
+      "mint_authority": "none",
+      "freeze_authority": "none",
+      "token_program": "classic-spl-token",
+      "token_2022_extensions": "none",
+      "coingecko_listed": "yes",
+      "coingecko_trust_score": "73.1",
+      "top10_holder_pct": "49.48",
+      "same_symbol_count": "0",
+      "_sources": {
+        "searched_symbol": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:15Z",
+          "status": "fresh"
+        },
+        "mint": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:15Z",
+          "status": "fresh"
+        },
+        "symbol": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:15Z",
+          "status": "fresh"
+        },
+        "name": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:15Z",
+          "status": "fresh"
+        },
+        "rank": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:15Z",
+          "status": "fresh"
+        },
+        "coingecko_coin_id": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:15Z",
+          "status": "fresh"
+        },
+        "top_pool_liquidity_usd": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:15Z",
+          "status": "fresh"
+        },
+        "mint_authority": {
+          "source": "Solana mainnet RPC getMultipleAccounts",
+          "fetched_at": "2026-12-05T04:38:15Z",
+          "status": "fresh"
+        },
+        "freeze_authority": {
+          "source": "Solana mainnet RPC getMultipleAccounts",
+          "fetched_at": "2026-12-05T04:38:15Z",
+          "status": "fresh"
+        },
+        "token_program": {
+          "source": "Solana mainnet RPC getMultipleAccounts",
+          "fetched_at": "2026-12-05T04:38:15Z",
+          "status": "fresh"
+        },
+        "token_2022_extensions": {
+          "source": "Solana mainnet RPC getMultipleAccounts",
+          "fetched_at": "2026-12-05T04:38:15Z",
+          "status": "fresh"
+        },
+        "coingecko_listed": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:15Z",
+          "status": "fresh"
+        },
+        "coingecko_trust_score": {
+          "source": "CoinGecko onchain API (pro) /networks/solana/tokens/{address}/info",
+          "fetched_at": "2026-12-05T04:38:15Z",
+          "status": "fresh"
+        },
+        "top10_holder_pct": {
+          "source": "CoinGecko onchain API (pro) /networks/solana/tokens/{address}/info",
+          "fetched_at": "2026-12-05T04:38:10Z",
+          "status": "fresh"
+        },
+        "same_symbol_count": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:15Z",
+          "status": "fresh"
+        }
+      }
+    },
+    {
+      "searched_symbol": "PYTH",
+      "mint": "HZ1JovNiVvGrGNiiYvEozEVgZ58xaU3RKwX8eACQBCt3",
+      "symbol": "PYTH",
+      "name": "Pyth Network",
+      "rank": "1",
+      "coingecko_coin_id": "pyth-network",
+      "top_pool_liquidity_usd": "229347.62",
+      "mint_authority": "none",
+      "freeze_authority": "none",
+      "token_program": "classic-spl-token",
+      "token_2022_extensions": "none",
+      "coingecko_listed": "yes",
+      "coingecko_trust_score": "72.6",
+      "top10_holder_pct": "45.69",
+      "same_symbol_count": "0",
+      "_sources": {
+        "searched_symbol": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:16Z",
+          "status": "fresh"
+        },
+        "mint": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:16Z",
+          "status": "fresh"
+        },
+        "symbol": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:16Z",
+          "status": "fresh"
+        },
+        "name": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:16Z",
+          "status": "fresh"
+        },
+        "rank": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:16Z",
+          "status": "fresh"
+        },
+        "coingecko_coin_id": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:16Z",
+          "status": "fresh"
+        },
+        "top_pool_liquidity_usd": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:16Z",
+          "status": "fresh"
+        },
+        "mint_authority": {
+          "source": "Solana mainnet RPC getMultipleAccounts",
+          "fetched_at": "2026-12-05T04:38:16Z",
+          "status": "fresh"
+        },
+        "freeze_authority": {
+          "source": "Solana mainnet RPC getMultipleAccounts",
+          "fetched_at": "2026-12-05T04:38:16Z",
+          "status": "fresh"
+        },
+        "token_program": {
+          "source": "Solana mainnet RPC getMultipleAccounts",
+          "fetched_at": "2026-12-05T04:38:16Z",
+          "status": "fresh"
+        },
+        "token_2022_extensions": {
+          "source": "Solana mainnet RPC getMultipleAccounts",
+          "fetched_at": "2026-12-05T04:38:16Z",
+          "status": "fresh"
+        },
+        "coingecko_listed": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:16Z",
+          "status": "fresh"
+        },
+        "coingecko_trust_score": {
+          "source": "CoinGecko onchain API (pro) /networks/solana/tokens/{address}/info",
+          "fetched_at": "2026-12-05T04:38:16Z",
+          "status": "fresh"
+        },
+        "top10_holder_pct": {
+          "source": "CoinGecko onchain API (pro) /networks/solana/tokens/{address}/info",
+          "fetched_at": "2026-12-05T04:36:57Z",
+          "status": "fresh"
+        },
+        "same_symbol_count": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:16Z",
+          "status": "fresh"
+        }
+      }
+    },
+    {
+      "searched_symbol": "RAY",
+      "mint": "4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R",
+      "symbol": "RAY",
+      "name": "Raydium",
+      "rank": "1",
+      "coingecko_coin_id": "raydium",
+      "top_pool_liquidity_usd": "5096432.77",
+      "mint_authority": "none",
+      "freeze_authority": "none",
+      "token_program": "classic-spl-token",
+      "token_2022_extensions": "none",
+      "coingecko_listed": "yes",
+      "coingecko_trust_score": "94.8",
+      "top10_holder_pct": "82.86",
+      "same_symbol_count": "1",
+      "_sources": {
+        "searched_symbol": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:17Z",
+          "status": "fresh"
+        },
+        "mint": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:17Z",
+          "status": "fresh"
+        },
+        "symbol": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:17Z",
+          "status": "fresh"
+        },
+        "name": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:17Z",
+          "status": "fresh"
+        },
+        "rank": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:17Z",
+          "status": "fresh"
+        },
+        "coingecko_coin_id": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:17Z",
+          "status": "fresh"
+        },
+        "top_pool_liquidity_usd": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:17Z",
+          "status": "fresh"
+        },
+        "mint_authority": {
+          "source": "Solana mainnet RPC getMultipleAccounts",
+          "fetched_at": "2026-12-05T04:38:17Z",
+          "status": "fresh"
+        },
+        "freeze_authority": {
+          "source": "Solana mainnet RPC getMultipleAccounts",
+          "fetched_at": "2026-12-05T04:38:17Z",
+          "status": "fresh"
+        },
+        "token_program": {
+          "source": "Solana mainnet RPC getMultipleAccounts",
+          "fetched_at": "2026-12-05T04:38:17Z",
+          "status": "fresh"
+        },
+        "token_2022_extensions": {
+          "source": "Solana mainnet RPC getMultipleAccounts",
+          "fetched_at": "2026-12-05T04:38:17Z",
+          "status": "fresh"
+        },
+        "coingecko_listed": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:17Z",
+          "status": "fresh"
+        },
+        "coingecko_trust_score": {
+          "source": "CoinGecko onchain API (pro) /networks/solana/tokens/{address}/info",
+          "fetched_at": "2026-12-05T04:38:17Z",
+          "status": "fresh"
+        },
+        "top10_holder_pct": {
+          "source": "CoinGecko onchain API (pro) /networks/solana/tokens/{address}/info",
+          "fetched_at": "2026-12-05T04:37:23Z",
+          "status": "fresh"
+        },
+        "same_symbol_count": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:17Z",
+          "status": "fresh"
+        }
+      }
+    },
+    {
+      "searched_symbol": "RAY",
+      "mint": "FJkTpy5rTZYCAUn3FXDzz9hgJYHYwBsxGm5ee75rAZNC",
+      "symbol": "RAY",
+      "name": "Raydium",
+      "rank": "2",
+      "coingecko_coin_id": null,
+      "top_pool_liquidity_usd": "2157516609.35",
+      "mint_authority": "none",
+      "freeze_authority": "none",
+      "token_program": "classic-spl-token",
+      "token_2022_extensions": "none",
+      "coingecko_listed": "no",
+      "coingecko_trust_score": "48.1",
+      "top10_holder_pct": "100.00",
+      "same_symbol_count": "1",
+      "_sources": {
+        "searched_symbol": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:17Z",
+          "status": "fresh"
+        },
+        "mint": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:17Z",
+          "status": "fresh"
+        },
+        "symbol": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:17Z",
+          "status": "fresh"
+        },
+        "name": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:17Z",
+          "status": "fresh"
+        },
+        "rank": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:17Z",
+          "status": "fresh"
+        },
+        "coingecko_coin_id": {
+          "source": "",
+          "fetched_at": null,
+          "status": "fresh",
+          "note": "CoinGecko does not list this token"
+        },
+        "top_pool_liquidity_usd": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:17Z",
+          "status": "fresh"
+        },
+        "mint_authority": {
+          "source": "Solana mainnet RPC getMultipleAccounts",
+          "fetched_at": "2026-12-05T04:38:17Z",
+          "status": "fresh"
+        },
+        "freeze_authority": {
+          "source": "Solana mainnet RPC getMultipleAccounts",
+          "fetched_at": "2026-12-05T04:38:17Z",
+          "status": "fresh"
+        },
+        "token_program": {
+          "source": "Solana mainnet RPC getMultipleAccounts",
+          "fetched_at": "2026-12-05T04:38:17Z",
+          "status": "fresh"
+        },
+        "token_2022_extensions": {
+          "source": "Solana mainnet RPC getMultipleAccounts",
+          "fetched_at": "2026-12-05T04:38:17Z",
+          "status": "fresh"
+        },
+        "coingecko_listed": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:17Z",
+          "status": "fresh"
+        },
+        "coingecko_trust_score": {
+          "source": "CoinGecko onchain API (pro) /networks/solana/tokens/{address}/info",
+          "fetched_at": "2026-12-05T04:38:18Z",
+          "status": "fresh"
+        },
+        "top10_holder_pct": {
+          "source": "CoinGecko onchain API (pro) /networks/solana/tokens/{address}/info",
+          "fetched_at": "2026-12-05T04:10:10Z",
+          "status": "fresh"
+        },
+        "same_symbol_count": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:17Z",
+          "status": "fresh"
+        }
+      }
+    },
+    {
+      "searched_symbol": "WIF",
+      "mint": "CaPnzdWpN7NJyEAZV2umZd1Pp5xfEbqMYxRwJaL7pump",
+      "symbol": "wif",
+      "name": "wifquantum",
+      "rank": "1",
+      "coingecko_coin_id": null,
+      "top_pool_liquidity_usd": "1269.20",
+      "mint_authority": "none",
+      "freeze_authority": "none",
+      "token_program": "token-2022",
+      "token_2022_extensions": "metadataPointer, tokenMetadata",
+      "coingecko_listed": "no",
+      "coingecko_trust_score": "44.2",
+      "top10_holder_pct": "100.00",
+      "same_symbol_count": "0",
+      "_sources": {
+        "searched_symbol": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:19Z",
+          "status": "fresh"
+        },
+        "mint": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:19Z",
+          "status": "fresh"
+        },
+        "symbol": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:19Z",
+          "status": "fresh"
+        },
+        "name": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:19Z",
+          "status": "fresh"
+        },
+        "rank": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:19Z",
+          "status": "fresh"
+        },
+        "coingecko_coin_id": {
+          "source": "",
+          "fetched_at": null,
+          "status": "fresh",
+          "note": "CoinGecko does not list this token"
+        },
+        "top_pool_liquidity_usd": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:19Z",
+          "status": "fresh"
+        },
+        "mint_authority": {
+          "source": "Solana mainnet RPC getMultipleAccounts",
+          "fetched_at": "2026-12-05T04:38:19Z",
+          "status": "fresh"
+        },
+        "freeze_authority": {
+          "source": "Solana mainnet RPC getMultipleAccounts",
+          "fetched_at": "2026-12-05T04:38:19Z",
+          "status": "fresh"
+        },
+        "token_program": {
+          "source": "Solana mainnet RPC getMultipleAccounts",
+          "fetched_at": "2026-12-05T04:38:19Z",
+          "status": "fresh"
+        },
+        "token_2022_extensions": {
+          "source": "Solana mainnet RPC getMultipleAccounts",
+          "fetched_at": "2026-12-05T04:38:19Z",
+          "status": "fresh"
+        },
+        "coingecko_listed": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:19Z",
+          "status": "fresh"
+        },
+        "coingecko_trust_score": {
+          "source": "CoinGecko onchain API (pro) /networks/solana/tokens/{address}/info",
+          "fetched_at": "2026-12-05T04:38:19Z",
+          "status": "fresh"
+        },
+        "top10_holder_pct": {
+          "source": "CoinGecko onchain API (pro) /networks/solana/tokens/{address}/info",
+          "fetched_at": "2026-12-05T03:09:15Z",
+          "status": "fresh"
+        },
+        "same_symbol_count": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:19Z",
+          "status": "fresh"
+        }
+      }
+    },
+    {
+      "searched_symbol": "JitoSOL",
+      "mint": "J1toso1uCk3RLmjorhTtrVwY9HJ7X8V9yYac6Y7kGCPn",
+      "symbol": "JitoSOL",
+      "name": "Jito Staked SOL",
+      "rank": "1",
+      "coingecko_coin_id": "jito-staked-sol",
+      "top_pool_liquidity_usd": "2816187.24",
+      "mint_authority": "set",
+      "freeze_authority": "none",
+      "token_program": "classic-spl-token",
+      "token_2022_extensions": "none",
+      "coingecko_listed": "yes",
+      "coingecko_trust_score": "89.6",
+      "top10_holder_pct": "35.79",
+      "same_symbol_count": "0",
+      "_sources": {
+        "searched_symbol": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:37:39Z",
+          "status": "fresh"
+        },
+        "mint": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:37:39Z",
+          "status": "fresh"
+        },
+        "symbol": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:37:39Z",
+          "status": "fresh"
+        },
+        "name": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:37:39Z",
+          "status": "fresh"
+        },
+        "rank": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:37:39Z",
+          "status": "fresh"
+        },
+        "coingecko_coin_id": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:37:39Z",
+          "status": "fresh"
+        },
+        "top_pool_liquidity_usd": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:37:39Z",
+          "status": "fresh"
+        },
+        "mint_authority": {
+          "source": "Solana mainnet RPC getMultipleAccounts",
+          "fetched_at": "2026-12-05T04:37:19Z",
+          "status": "fresh"
+        },
+        "freeze_authority": {
+          "source": "Solana mainnet RPC getMultipleAccounts",
+          "fetched_at": "2026-12-05T04:37:19Z",
+          "status": "fresh"
+        },
+        "token_program": {
+          "source": "Solana mainnet RPC getMultipleAccounts",
+          "fetched_at": "2026-12-05T04:37:19Z",
+          "status": "fresh"
+        },
+        "token_2022_extensions": {
+          "source": "Solana mainnet RPC getMultipleAccounts",
+          "fetched_at": "2026-12-05T04:37:19Z",
+          "status": "fresh"
+        },
+        "coingecko_listed": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:37:39Z",
+          "status": "fresh"
+        },
+        "coingecko_trust_score": {
+          "source": "CoinGecko onchain API (pro) /networks/solana/tokens/{address}/info",
+          "fetched_at": "2026-12-05T04:37:39Z",
+          "status": "fresh"
+        },
+        "top10_holder_pct": {
+          "source": "CoinGecko onchain API (pro) /networks/solana/tokens/{address}/info",
+          "fetched_at": "2026-12-05T04:35:51Z",
+          "status": "fresh"
+        },
+        "same_symbol_count": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:37:39Z",
+          "status": "fresh"
+        }
+      }
+    },
+    {
+      "searched_symbol": "mSOL",
+      "mint": "mSoLzYCxHdYgdzU16g5QSh3i5K3z3KZK7ytfqcJm7So",
+      "symbol": "mSOL",
+      "name": "Marinade staked SOL (mSOL)",
+      "rank": "1",
+      "coingecko_coin_id": "msol",
+      "top_pool_liquidity_usd": "954188.51",
+      "mint_authority": "set",
+      "freeze_authority": "none",
+      "token_program": "classic-spl-token",
+      "token_2022_extensions": "none",
+      "coingecko_listed": "yes",
+      "coingecko_trust_score": "40.1",
+      "top10_holder_pct": "37.68",
+      "same_symbol_count": "0",
+      "_sources": {
+        "searched_symbol": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:20Z",
+          "status": "fresh"
+        },
+        "mint": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:20Z",
+          "status": "fresh"
+        },
+        "symbol": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:20Z",
+          "status": "fresh"
+        },
+        "name": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:20Z",
+          "status": "fresh"
+        },
+        "rank": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:20Z",
+          "status": "fresh"
+        },
+        "coingecko_coin_id": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:20Z",
+          "status": "fresh"
+        },
+        "top_pool_liquidity_usd": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:20Z",
+          "status": "fresh"
+        },
+        "mint_authority": {
+          "source": "Solana mainnet RPC getMultipleAccounts",
+          "fetched_at": "2026-12-05T04:38:20Z",
+          "status": "fresh"
+        },
+        "freeze_authority": {
+          "source": "Solana mainnet RPC getMultipleAccounts",
+          "fetched_at": "2026-12-05T04:38:20Z",
+          "status": "fresh"
+        },
+        "token_program": {
+          "source": "Solana mainnet RPC getMultipleAccounts",
+          "fetched_at": "2026-12-05T04:38:20Z",
+          "status": "fresh"
+        },
+        "token_2022_extensions": {
+          "source": "Solana mainnet RPC getMultipleAccounts",
+          "fetched_at": "2026-12-05T04:38:20Z",
+          "status": "fresh"
+        },
+        "coingecko_listed": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:20Z",
+          "status": "fresh"
+        },
+        "coingecko_trust_score": {
+          "source": "CoinGecko onchain API (pro) /networks/solana/tokens/{address}/info",
+          "fetched_at": "2026-12-05T04:38:20Z",
+          "status": "fresh"
+        },
+        "top10_holder_pct": {
+          "source": "CoinGecko onchain API (pro) /networks/solana/tokens/{address}/info",
+          "fetched_at": "2026-12-05T04:38:17Z",
+          "status": "fresh"
+        },
+        "same_symbol_count": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:20Z",
+          "status": "fresh"
+        }
+      }
+    },
+    {
+      "searched_symbol": "ORCA",
+      "mint": "orcaEKTdK7LKz57vaAYr9QeNsVEPfiu6QeMU1kektZE",
+      "symbol": "ORCA",
+      "name": "Orca",
+      "rank": "1",
+      "coingecko_coin_id": "orca",
+      "top_pool_liquidity_usd": "586400.46",
+      "mint_authority": "set",
+      "freeze_authority": "none",
+      "token_program": "classic-spl-token",
+      "token_2022_extensions": "none",
+      "coingecko_listed": "yes",
+      "coingecko_trust_score": "76.1",
+      "top10_holder_pct": "62.38",
+      "same_symbol_count": "0",
+      "_sources": {
+        "searched_symbol": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:21Z",
+          "status": "fresh"
+        },
+        "mint": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:21Z",
+          "status": "fresh"
+        },
+        "symbol": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:21Z",
+          "status": "fresh"
+        },
+        "name": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:21Z",
+          "status": "fresh"
+        },
+        "rank": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:21Z",
+          "status": "fresh"
+        },
+        "coingecko_coin_id": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:21Z",
+          "status": "fresh"
+        },
+        "top_pool_liquidity_usd": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:21Z",
+          "status": "fresh"
+        },
+        "mint_authority": {
+          "source": "Solana mainnet RPC getMultipleAccounts",
+          "fetched_at": "2026-12-05T04:38:21Z",
+          "status": "fresh"
+        },
+        "freeze_authority": {
+          "source": "Solana mainnet RPC getMultipleAccounts",
+          "fetched_at": "2026-12-05T04:38:21Z",
+          "status": "fresh"
+        },
+        "token_program": {
+          "source": "Solana mainnet RPC getMultipleAccounts",
+          "fetched_at": "2026-12-05T04:38:21Z",
+          "status": "fresh"
+        },
+        "token_2022_extensions": {
+          "source": "Solana mainnet RPC getMultipleAccounts",
+          "fetched_at": "2026-12-05T04:38:21Z",
+          "status": "fresh"
+        },
+        "coingecko_listed": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:21Z",
+          "status": "fresh"
+        },
+        "coingecko_trust_score": {
+          "source": "CoinGecko onchain API (pro) /networks/solana/tokens/{address}/info",
+          "fetched_at": "2026-12-05T04:38:21Z",
+          "status": "fresh"
+        },
+        "top10_holder_pct": {
+          "source": "CoinGecko onchain API (pro) /networks/solana/tokens/{address}/info",
+          "fetched_at": "2026-12-05T04:35:58Z",
+          "status": "fresh"
+        },
+        "same_symbol_count": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:21Z",
+          "status": "fresh"
+        }
+      }
+    },
+    {
+      "searched_symbol": "W",
+      "mint": "85VBFQZC9TZkfaptBWjvUw7YbZjy52A6mjtPGjstQAmQ",
+      "symbol": "W",
+      "name": "Wormhole Token",
+      "rank": "1",
+      "coingecko_coin_id": "wormhole",
+      "top_pool_liquidity_usd": "92519.07",
+      "mint_authority": "none",
+      "freeze_authority": "none",
+      "token_program": "classic-spl-token",
+      "token_2022_extensions": "none",
+      "coingecko_listed": "yes",
+      "coingecko_trust_score": "40.1",
+      "top10_holder_pct": "35.57",
+      "same_symbol_count": "2",
+      "_sources": {
+        "searched_symbol": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:22Z",
+          "status": "fresh"
+        },
+        "mint": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:22Z",
+          "status": "fresh"
+        },
+        "symbol": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:22Z",
+          "status": "fresh"
+        },
+        "name": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:22Z",
+          "status": "fresh"
+        },
+        "rank": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:22Z",
+          "status": "fresh"
+        },
+        "coingecko_coin_id": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:22Z",
+          "status": "fresh"
+        },
+        "top_pool_liquidity_usd": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:22Z",
+          "status": "fresh"
+        },
+        "mint_authority": {
+          "source": "Solana mainnet RPC getMultipleAccounts",
+          "fetched_at": "2026-12-05T04:38:22Z",
+          "status": "fresh"
+        },
+        "freeze_authority": {
+          "source": "Solana mainnet RPC getMultipleAccounts",
+          "fetched_at": "2026-12-05T04:38:22Z",
+          "status": "fresh"
+        },
+        "token_program": {
+          "source": "Solana mainnet RPC getMultipleAccounts",
+          "fetched_at": "2026-12-05T04:38:22Z",
+          "status": "fresh"
+        },
+        "token_2022_extensions": {
+          "source": "Solana mainnet RPC getMultipleAccounts",
+          "fetched_at": "2026-12-05T04:38:22Z",
+          "status": "fresh"
+        },
+        "coingecko_listed": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:22Z",
+          "status": "fresh"
+        },
+        "coingecko_trust_score": {
+          "source": "CoinGecko onchain API (pro) /networks/solana/tokens/{address}/info",
+          "fetched_at": "2026-12-05T04:38:23Z",
+          "status": "fresh"
+        },
+        "top10_holder_pct": {
+          "source": "CoinGecko onchain API (pro) /networks/solana/tokens/{address}/info",
+          "fetched_at": "2026-12-05T04:27:37Z",
+          "status": "fresh"
+        },
+        "same_symbol_count": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:22Z",
+          "status": "fresh"
+        }
+      }
+    },
+    {
+      "searched_symbol": "W",
+      "mint": "75D9fvwWs5X5SL5z5uwNZY7hhb2UWDx8AF22srFbpump",
+      "symbol": "W",
+      "name": "flip your perspective",
+      "rank": "2",
+      "coingecko_coin_id": null,
+      "top_pool_liquidity_usd": "2521.70",
+      "mint_authority": "none",
+      "freeze_authority": "none",
+      "token_program": "token-2022",
+      "token_2022_extensions": "metadataPointer, tokenMetadata",
+      "coingecko_listed": "no",
+      "coingecko_trust_score": "2.1",
+      "top10_holder_pct": null,
+      "same_symbol_count": "2",
+      "_sources": {
+        "searched_symbol": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:22Z",
+          "status": "fresh"
+        },
+        "mint": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:22Z",
+          "status": "fresh"
+        },
+        "symbol": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:22Z",
+          "status": "fresh"
+        },
+        "name": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:22Z",
+          "status": "fresh"
+        },
+        "rank": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:22Z",
+          "status": "fresh"
+        },
+        "coingecko_coin_id": {
+          "source": "",
+          "fetched_at": null,
+          "status": "fresh",
+          "note": "CoinGecko does not list this token"
+        },
+        "top_pool_liquidity_usd": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:22Z",
+          "status": "fresh"
+        },
+        "mint_authority": {
+          "source": "Solana mainnet RPC getMultipleAccounts",
+          "fetched_at": "2026-12-05T04:38:22Z",
+          "status": "fresh"
+        },
+        "freeze_authority": {
+          "source": "Solana mainnet RPC getMultipleAccounts",
+          "fetched_at": "2026-12-05T04:38:22Z",
+          "status": "fresh"
+        },
+        "token_program": {
+          "source": "Solana mainnet RPC getMultipleAccounts",
+          "fetched_at": "2026-12-05T04:38:22Z",
+          "status": "fresh"
+        },
+        "token_2022_extensions": {
+          "source": "Solana mainnet RPC getMultipleAccounts",
+          "fetched_at": "2026-12-05T04:38:22Z",
+          "status": "fresh"
+        },
+        "coingecko_listed": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:22Z",
+          "status": "fresh"
+        },
+        "coingecko_trust_score": {
+          "source": "CoinGecko onchain API (pro) /networks/solana/tokens/{address}/info",
+          "fetched_at": "2026-12-05T04:38:23Z",
+          "status": "fresh"
+        },
+        "top10_holder_pct": {
+          "source": "",
+          "fetched_at": null,
+          "status": "no data",
+          "note": "can't tell: CoinGecko returned no holder breakdown for this token"
+        },
+        "same_symbol_count": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:22Z",
+          "status": "fresh"
+        }
+      }
+    },
+    {
+      "searched_symbol": "W",
+      "mint": "F2vkf1ntskAwv1wH8bV97piQk2sZBDdCkoEfpAxDpump",
+      "symbol": "W",
+      "name": "flip your perspective",
+      "rank": "3",
+      "coingecko_coin_id": null,
+      "top_pool_liquidity_usd": "1388.48",
+      "mint_authority": "none",
+      "freeze_authority": "none",
+      "token_program": "token-2022",
+      "token_2022_extensions": "metadataPointer, tokenMetadata",
+      "coingecko_listed": "no",
+      "coingecko_trust_score": "22.9",
+      "top10_holder_pct": "100.00",
+      "same_symbol_count": "2",
+      "_sources": {
+        "searched_symbol": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:22Z",
+          "status": "fresh"
+        },
+        "mint": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:22Z",
+          "status": "fresh"
+        },
+        "symbol": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:22Z",
+          "status": "fresh"
+        },
+        "name": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:22Z",
+          "status": "fresh"
+        },
+        "rank": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:22Z",
+          "status": "fresh"
+        },
+        "coingecko_coin_id": {
+          "source": "",
+          "fetched_at": null,
+          "status": "fresh",
+          "note": "CoinGecko does not list this token"
+        },
+        "top_pool_liquidity_usd": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:22Z",
+          "status": "fresh"
+        },
+        "mint_authority": {
+          "source": "Solana mainnet RPC getMultipleAccounts",
+          "fetched_at": "2026-12-05T04:38:22Z",
+          "status": "fresh"
+        },
+        "freeze_authority": {
+          "source": "Solana mainnet RPC getMultipleAccounts",
+          "fetched_at": "2026-12-05T04:38:22Z",
+          "status": "fresh"
+        },
+        "token_program": {
+          "source": "Solana mainnet RPC getMultipleAccounts",
+          "fetched_at": "2026-12-05T04:38:22Z",
+          "status": "fresh"
+        },
+        "token_2022_extensions": {
+          "source": "Solana mainnet RPC getMultipleAccounts",
+          "fetched_at": "2026-12-05T04:38:22Z",
+          "status": "fresh"
+        },
+        "coingecko_listed": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:22Z",
+          "status": "fresh"
+        },
+        "coingecko_trust_score": {
+          "source": "CoinGecko onchain API (pro) /networks/solana/tokens/{address}/info",
+          "fetched_at": "2026-12-05T04:38:23Z",
+          "status": "fresh"
+        },
+        "top10_holder_pct": {
+          "source": "CoinGecko onchain API (pro) /networks/solana/tokens/{address}/info",
+          "fetched_at": "2026-12-05T02:18:52Z",
+          "status": "fresh"
+        },
+        "same_symbol_count": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:22Z",
+          "status": "fresh"
+        }
+      }
+    },
+    {
+      "searched_symbol": "TRUMP",
+      "mint": "6p6xgHyF7AeE6TZkSmFsko444wqoP15icUSqi2jfGiPN",
+      "symbol": "TRUMP",
+      "name": "OFFICIAL TRUMP",
+      "rank": "1",
+      "coingecko_coin_id": "official-trump",
+      "top_pool_liquidity_usd": "3098813.21",
+      "mint_authority": "none",
+      "freeze_authority": "none",
+      "token_program": "classic-spl-token",
+      "token_2022_extensions": "none",
+      "coingecko_listed": "yes",
+      "coingecko_trust_score": "87.0",
+      "top10_holder_pct": "88.14",
+      "same_symbol_count": "0",
+      "_sources": {
+        "searched_symbol": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:37:34Z",
+          "status": "fresh"
+        },
+        "mint": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:37:34Z",
+          "status": "fresh"
+        },
+        "symbol": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:37:34Z",
+          "status": "fresh"
+        },
+        "name": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:37:34Z",
+          "status": "fresh"
+        },
+        "rank": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:37:34Z",
+          "status": "fresh"
+        },
+        "coingecko_coin_id": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:37:34Z",
+          "status": "fresh"
+        },
+        "top_pool_liquidity_usd": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:37:34Z",
+          "status": "fresh"
+        },
+        "mint_authority": {
+          "source": "Solana mainnet RPC getMultipleAccounts",
+          "fetched_at": "2026-12-05T04:37:19Z",
+          "status": "fresh"
+        },
+        "freeze_authority": {
+          "source": "Solana mainnet RPC getMultipleAccounts",
+          "fetched_at": "2026-12-05T04:37:19Z",
+          "status": "fresh"
+        },
+        "token_program": {
+          "source": "Solana mainnet RPC getMultipleAccounts",
+          "fetched_at": "2026-12-05T04:37:19Z",
+          "status": "fresh"
+        },
+        "token_2022_extensions": {
+          "source": "Solana mainnet RPC getMultipleAccounts",
+          "fetched_at": "2026-12-05T04:37:19Z",
+          "status": "fresh"
+        },
+        "coingecko_listed": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:37:34Z",
+          "status": "fresh"
+        },
+        "coingecko_trust_score": {
+          "source": "CoinGecko onchain API (pro) /networks/solana/tokens/{address}/info",
+          "fetched_at": "2026-12-05T04:37:33Z",
+          "status": "fresh"
+        },
+        "top10_holder_pct": {
+          "source": "CoinGecko onchain API (pro) /networks/solana/tokens/{address}/info",
+          "fetched_at": "2026-12-05T04:37:24Z",
+          "status": "fresh"
+        },
+        "same_symbol_count": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:37:34Z",
+          "status": "fresh"
+        }
+      }
+    },
+    {
+      "searched_symbol": "POPCAT",
+      "mint": "7GCihgDB8fe6KNjn2MYtkzZcRjQy3t9GHdC8uHYmW2hr",
+      "symbol": "POPCAT",
+      "name": "POPCAT",
+      "rank": "1",
+      "coingecko_coin_id": "popcat",
+      "top_pool_liquidity_usd": "1878846.47",
+      "mint_authority": "none",
+      "freeze_authority": "none",
+      "token_program": "classic-spl-token",
+      "token_2022_extensions": "none",
+      "coingecko_listed": "yes",
+      "coingecko_trust_score": "56.1",
+      "top10_holder_pct": "41.75",
+      "same_symbol_count": "1",
+      "_sources": {
+        "searched_symbol": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:24Z",
+          "status": "fresh"
+        },
+        "mint": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:24Z",
+          "status": "fresh"
+        },
+        "symbol": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:24Z",
+          "status": "fresh"
+        },
+        "name": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:24Z",
+          "status": "fresh"
+        },
+        "rank": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:24Z",
+          "status": "fresh"
+        },
+        "coingecko_coin_id": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:24Z",
+          "status": "fresh"
+        },
+        "top_pool_liquidity_usd": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:24Z",
+          "status": "fresh"
+        },
+        "mint_authority": {
+          "source": "Solana mainnet RPC getMultipleAccounts",
+          "fetched_at": "2026-12-05T04:38:24Z",
+          "status": "fresh"
+        },
+        "freeze_authority": {
+          "source": "Solana mainnet RPC getMultipleAccounts",
+          "fetched_at": "2026-12-05T04:38:24Z",
+          "status": "fresh"
+        },
+        "token_program": {
+          "source": "Solana mainnet RPC getMultipleAccounts",
+          "fetched_at": "2026-12-05T04:38:24Z",
+          "status": "fresh"
+        },
+        "token_2022_extensions": {
+          "source": "Solana mainnet RPC getMultipleAccounts",
+          "fetched_at": "2026-12-05T04:38:24Z",
+          "status": "fresh"
+        },
+        "coingecko_listed": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:24Z",
+          "status": "fresh"
+        },
+        "coingecko_trust_score": {
+          "source": "CoinGecko onchain API (pro) /networks/solana/tokens/{address}/info",
+          "fetched_at": "2026-12-05T04:38:25Z",
+          "status": "fresh"
+        },
+        "top10_holder_pct": {
+          "source": "CoinGecko onchain API (pro) /networks/solana/tokens/{address}/info",
+          "fetched_at": "2026-12-05T04:36:00Z",
+          "status": "fresh"
+        },
+        "same_symbol_count": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:24Z",
+          "status": "fresh"
+        }
+      }
+    },
+    {
+      "searched_symbol": "POPCAT",
+      "mint": "6RLhPtPZGED9sdiwCKzhug6rej2tsL69rcPh4JHKK7cY",
+      "symbol": "POPCAT",
+      "name": "POPCAT",
+      "rank": "2",
+      "coingecko_coin_id": null,
+      "top_pool_liquidity_usd": "214612661.40",
+      "mint_authority": "none",
+      "freeze_authority": "none",
+      "token_program": "classic-spl-token",
+      "token_2022_extensions": "none",
+      "coingecko_listed": "no",
+      "coingecko_trust_score": "49.1",
+      "top10_holder_pct": "100.00",
+      "same_symbol_count": "1",
+      "_sources": {
+        "searched_symbol": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:24Z",
+          "status": "fresh"
+        },
+        "mint": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:24Z",
+          "status": "fresh"
+        },
+        "symbol": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:24Z",
+          "status": "fresh"
+        },
+        "name": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:24Z",
+          "status": "fresh"
+        },
+        "rank": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:24Z",
+          "status": "fresh"
+        },
+        "coingecko_coin_id": {
+          "source": "",
+          "fetched_at": null,
+          "status": "fresh",
+          "note": "CoinGecko does not list this token"
+        },
+        "top_pool_liquidity_usd": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:24Z",
+          "status": "fresh"
+        },
+        "mint_authority": {
+          "source": "Solana mainnet RPC getMultipleAccounts",
+          "fetched_at": "2026-12-05T04:38:24Z",
+          "status": "fresh"
+        },
+        "freeze_authority": {
+          "source": "Solana mainnet RPC getMultipleAccounts",
+          "fetched_at": "2026-12-05T04:38:24Z",
+          "status": "fresh"
+        },
+        "token_program": {
+          "source": "Solana mainnet RPC getMultipleAccounts",
+          "fetched_at": "2026-12-05T04:38:24Z",
+          "status": "fresh"
+        },
+        "token_2022_extensions": {
+          "source": "Solana mainnet RPC getMultipleAccounts",
+          "fetched_at": "2026-12-05T04:38:24Z",
+          "status": "fresh"
+        },
+        "coingecko_listed": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:24Z",
+          "status": "fresh"
+        },
+        "coingecko_trust_score": {
+          "source": "CoinGecko onchain API (pro) /networks/solana/tokens/{address}/info",
+          "fetched_at": "2026-12-05T04:38:25Z",
+          "status": "fresh"
+        },
+        "top10_holder_pct": {
+          "source": "CoinGecko onchain API (pro) /networks/solana/tokens/{address}/info",
+          "fetched_at": "2026-12-05T04:24:36Z",
+          "status": "fresh"
+        },
+        "same_symbol_count": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:24Z",
+          "status": "fresh"
+        }
+      }
+    },
+    {
+      "searched_symbol": "MEW",
+      "mint": "MEW1gQWJ3nEXg2qgERiKu7FAFj79PHvQVREQUzScPP5",
+      "symbol": "MEW",
+      "name": "cat in a dogs world",
+      "rank": "1",
+      "coingecko_coin_id": "cat-in-a-dogs-world",
+      "top_pool_liquidity_usd": "5034357.46",
+      "mint_authority": "none",
+      "freeze_authority": "none",
+      "token_program": "classic-spl-token",
+      "token_2022_extensions": "none",
+      "coingecko_listed": "yes",
+      "coingecko_trust_score": "86.5",
+      "top10_holder_pct": "76.95",
+      "same_symbol_count": "2",
+      "_sources": {
+        "searched_symbol": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:26Z",
+          "status": "fresh"
+        },
+        "mint": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:26Z",
+          "status": "fresh"
+        },
+        "symbol": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:26Z",
+          "status": "fresh"
+        },
+        "name": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:26Z",
+          "status": "fresh"
+        },
+        "rank": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:26Z",
+          "status": "fresh"
+        },
+        "coingecko_coin_id": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:26Z",
+          "status": "fresh"
+        },
+        "top_pool_liquidity_usd": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:26Z",
+          "status": "fresh"
+        },
+        "mint_authority": {
+          "source": "Solana mainnet RPC getMultipleAccounts",
+          "fetched_at": "2026-12-05T04:38:26Z",
+          "status": "fresh"
+        },
+        "freeze_authority": {
+          "source": "Solana mainnet RPC getMultipleAccounts",
+          "fetched_at": "2026-12-05T04:38:26Z",
+          "status": "fresh"
+        },
+        "token_program": {
+          "source": "Solana mainnet RPC getMultipleAccounts",
+          "fetched_at": "2026-12-05T04:38:26Z",
+          "status": "fresh"
+        },
+        "token_2022_extensions": {
+          "source": "Solana mainnet RPC getMultipleAccounts",
+          "fetched_at": "2026-12-05T04:38:26Z",
+          "status": "fresh"
+        },
+        "coingecko_listed": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:26Z",
+          "status": "fresh"
+        },
+        "coingecko_trust_score": {
+          "source": "CoinGecko onchain API (pro) /networks/solana/tokens/{address}/info",
+          "fetched_at": "2026-12-05T04:38:26Z",
+          "status": "fresh"
+        },
+        "top10_holder_pct": {
+          "source": "CoinGecko onchain API (pro) /networks/solana/tokens/{address}/info",
+          "fetched_at": "2026-12-05T04:36:46Z",
+          "status": "fresh"
+        },
+        "same_symbol_count": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:26Z",
+          "status": "fresh"
+        }
+      }
+    },
+    {
+      "searched_symbol": "MEW",
+      "mint": "AuNhsb7EhBeQCBqiEVSH5GcLipw9rDiqoj3YgVQbQZcP",
+      "symbol": "Mew",
+      "name": "Mew",
+      "rank": "2",
+      "coingecko_coin_id": null,
+      "top_pool_liquidity_usd": "4186.49",
+      "mint_authority": "none",
+      "freeze_authority": "none",
+      "token_program": "classic-spl-token",
+      "token_2022_extensions": "none",
+      "coingecko_listed": "no",
+      "coingecko_trust_score": "49.1",
+      "top10_holder_pct": "87.44",
+      "same_symbol_count": "2",
+      "_sources": {
+        "searched_symbol": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:26Z",
+          "status": "fresh"
+        },
+        "mint": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:26Z",
+          "status": "fresh"
+        },
+        "symbol": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:26Z",
+          "status": "fresh"
+        },
+        "name": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:26Z",
+          "status": "fresh"
+        },
+        "rank": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:26Z",
+          "status": "fresh"
+        },
+        "coingecko_coin_id": {
+          "source": "",
+          "fetched_at": null,
+          "status": "fresh",
+          "note": "CoinGecko does not list this token"
+        },
+        "top_pool_liquidity_usd": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:26Z",
+          "status": "fresh"
+        },
+        "mint_authority": {
+          "source": "Solana mainnet RPC getMultipleAccounts",
+          "fetched_at": "2026-12-05T04:38:26Z",
+          "status": "fresh"
+        },
+        "freeze_authority": {
+          "source": "Solana mainnet RPC getMultipleAccounts",
+          "fetched_at": "2026-12-05T04:38:26Z",
+          "status": "fresh"
+        },
+        "token_program": {
+          "source": "Solana mainnet RPC getMultipleAccounts",
+          "fetched_at": "2026-12-05T04:38:26Z",
+          "status": "fresh"
+        },
+        "token_2022_extensions": {
+          "source": "Solana mainnet RPC getMultipleAccounts",
+          "fetched_at": "2026-12-05T04:38:26Z",
+          "status": "fresh"
+        },
+        "coingecko_listed": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:26Z",
+          "status": "fresh"
+        },
+        "coingecko_trust_score": {
+          "source": "CoinGecko onchain API (pro) /networks/solana/tokens/{address}/info",
+          "fetched_at": "2026-12-05T04:38:27Z",
+          "status": "fresh"
+        },
+        "top10_holder_pct": {
+          "source": "CoinGecko onchain API (pro) /networks/solana/tokens/{address}/info",
+          "fetched_at": "2026-12-05T00:28:39Z",
+          "status": "fresh"
+        },
+        "same_symbol_count": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:26Z",
+          "status": "fresh"
+        }
+      }
+    },
+    {
+      "searched_symbol": "MEW",
+      "mint": "3FEvMfxW3zx9V6cCnQ1UmWHKTozbxAVN2LeeTY4tpump",
+      "symbol": "MEW",
+      "name": "Mew",
+      "rank": "3",
+      "coingecko_coin_id": null,
+      "top_pool_liquidity_usd": "2138.98",
+      "mint_authority": "none",
+      "freeze_authority": "none",
+      "token_program": "token-2022",
+      "token_2022_extensions": "metadataPointer, tokenMetadata",
+      "coingecko_listed": "no",
+      "coingecko_trust_score": "49.1",
+      "top10_holder_pct": "86.13",
+      "same_symbol_count": "2",
+      "_sources": {
+        "searched_symbol": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:26Z",
+          "status": "fresh"
+        },
+        "mint": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:26Z",
+          "status": "fresh"
+        },
+        "symbol": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:26Z",
+          "status": "fresh"
+        },
+        "name": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:26Z",
+          "status": "fresh"
+        },
+        "rank": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:26Z",
+          "status": "fresh"
+        },
+        "coingecko_coin_id": {
+          "source": "",
+          "fetched_at": null,
+          "status": "fresh",
+          "note": "CoinGecko does not list this token"
+        },
+        "top_pool_liquidity_usd": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:26Z",
+          "status": "fresh"
+        },
+        "mint_authority": {
+          "source": "Solana mainnet RPC getMultipleAccounts",
+          "fetched_at": "2026-12-05T04:38:26Z",
+          "status": "fresh"
+        },
+        "freeze_authority": {
+          "source": "Solana mainnet RPC getMultipleAccounts",
+          "fetched_at": "2026-12-05T04:38:26Z",
+          "status": "fresh"
+        },
+        "token_program": {
+          "source": "Solana mainnet RPC getMultipleAccounts",
+          "fetched_at": "2026-12-05T04:38:26Z",
+          "status": "fresh"
+        },
+        "token_2022_extensions": {
+          "source": "Solana mainnet RPC getMultipleAccounts",
+          "fetched_at": "2026-12-05T04:38:26Z",
+          "status": "fresh"
+        },
+        "coingecko_listed": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:26Z",
+          "status": "fresh"
+        },
+        "coingecko_trust_score": {
+          "source": "CoinGecko onchain API (pro) /networks/solana/tokens/{address}/info",
+          "fetched_at": "2026-12-05T04:38:27Z",
+          "status": "fresh"
+        },
+        "top10_holder_pct": {
+          "source": "CoinGecko onchain API (pro) /networks/solana/tokens/{address}/info",
+          "fetched_at": "2026-12-05T02:13:29Z",
+          "status": "fresh"
+        },
+        "same_symbol_count": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:26Z",
+          "status": "fresh"
+        }
+      }
+    },
+    {
+      "searched_symbol": "RENDER",
+      "mint": "rndrizKT3MK1iimdxRdWabcF7Zg7AR5T4nud4EkHBof",
+      "symbol": "RENDER",
+      "name": "Render Token",
+      "rank": "1",
+      "coingecko_coin_id": "render-token",
+      "top_pool_liquidity_usd": "219886.12",
+      "mint_authority": "set",
+      "freeze_authority": "set",
+      "token_program": "classic-spl-token",
+      "token_2022_extensions": "none",
+      "coingecko_listed": "yes",
+      "coingecko_trust_score": "62.6",
+      "top10_holder_pct": "46.41",
+      "same_symbol_count": "3",
+      "_sources": {
+        "searched_symbol": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:28Z",
+          "status": "fresh"
+        },
+        "mint": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:28Z",
+          "status": "fresh"
+        },
+        "symbol": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:28Z",
+          "status": "fresh"
+        },
+        "name": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:28Z",
+          "status": "fresh"
+        },
+        "rank": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:28Z",
+          "status": "fresh"
+        },
+        "coingecko_coin_id": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:28Z",
+          "status": "fresh"
+        },
+        "top_pool_liquidity_usd": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:28Z",
+          "status": "fresh"
+        },
+        "mint_authority": {
+          "source": "Solana mainnet RPC getMultipleAccounts",
+          "fetched_at": "2026-12-05T04:38:28Z",
+          "status": "fresh"
+        },
+        "freeze_authority": {
+          "source": "Solana mainnet RPC getMultipleAccounts",
+          "fetched_at": "2026-12-05T04:38:28Z",
+          "status": "fresh"
+        },
+        "token_program": {
+          "source": "Solana mainnet RPC getMultipleAccounts",
+          "fetched_at": "2026-12-05T04:38:28Z",
+          "status": "fresh"
+        },
+        "token_2022_extensions": {
+          "source": "Solana mainnet RPC getMultipleAccounts",
+          "fetched_at": "2026-12-05T04:38:28Z",
+          "status": "fresh"
+        },
+        "coingecko_listed": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:28Z",
+          "status": "fresh"
+        },
+        "coingecko_trust_score": {
+          "source": "CoinGecko onchain API (pro) /networks/solana/tokens/{address}/info",
+          "fetched_at": "2026-12-05T04:38:28Z",
+          "status": "fresh"
+        },
+        "top10_holder_pct": {
+          "source": "CoinGecko onchain API (pro) /networks/solana/tokens/{address}/info",
+          "fetched_at": "2026-12-05T04:37:34Z",
+          "status": "fresh"
+        },
+        "same_symbol_count": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:28Z",
+          "status": "fresh"
+        }
+      }
+    },
+    {
+      "searched_symbol": "RENDER",
+      "mint": "7wcT8pY4Anv31b6QyPWFcXTmLVUcBkr2S7hNDqk4Qf9r",
+      "symbol": "RENDER",
+      "name": "Render",
+      "rank": "2",
+      "coingecko_coin_id": null,
+      "top_pool_liquidity_usd": "1727668921.43",
+      "mint_authority": "none",
+      "freeze_authority": "none",
+      "token_program": "classic-spl-token",
+      "token_2022_extensions": "none",
+      "coingecko_listed": "no",
+      "coingecko_trust_score": "58.0",
+      "top10_holder_pct": "100.00",
+      "same_symbol_count": "3",
+      "_sources": {
+        "searched_symbol": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:28Z",
+          "status": "fresh"
+        },
+        "mint": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:28Z",
+          "status": "fresh"
+        },
+        "symbol": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:28Z",
+          "status": "fresh"
+        },
+        "name": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:28Z",
+          "status": "fresh"
+        },
+        "rank": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:28Z",
+          "status": "fresh"
+        },
+        "coingecko_coin_id": {
+          "source": "",
+          "fetched_at": null,
+          "status": "fresh",
+          "note": "CoinGecko does not list this token"
+        },
+        "top_pool_liquidity_usd": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:28Z",
+          "status": "fresh"
+        },
+        "mint_authority": {
+          "source": "Solana mainnet RPC getMultipleAccounts",
+          "fetched_at": "2026-12-05T04:38:28Z",
+          "status": "fresh"
+        },
+        "freeze_authority": {
+          "source": "Solana mainnet RPC getMultipleAccounts",
+          "fetched_at": "2026-12-05T04:38:28Z",
+          "status": "fresh"
+        },
+        "token_program": {
+          "source": "Solana mainnet RPC getMultipleAccounts",
+          "fetched_at": "2026-12-05T04:38:28Z",
+          "status": "fresh"
+        },
+        "token_2022_extensions": {
+          "source": "Solana mainnet RPC getMultipleAccounts",
+          "fetched_at": "2026-12-05T04:38:28Z",
+          "status": "fresh"
+        },
+        "coingecko_listed": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:28Z",
+          "status": "fresh"
+        },
+        "coingecko_trust_score": {
+          "source": "CoinGecko onchain API (pro) /networks/solana/tokens/{address}/info",
+          "fetched_at": "2026-12-05T04:38:29Z",
+          "status": "fresh"
+        },
+        "top10_holder_pct": {
+          "source": "CoinGecko onchain API (pro) /networks/solana/tokens/{address}/info",
+          "fetched_at": "2026-12-05T04:30:54Z",
+          "status": "fresh"
+        },
+        "same_symbol_count": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:28Z",
+          "status": "fresh"
+        }
+      }
+    },
+    {
+      "searched_symbol": "RENDER",
+      "mint": "AEByTaDwTqn1eVNS3AuET1owY7xLYdNLW7Q8BugwnyaC",
+      "symbol": "RENDER",
+      "name": "Render",
+      "rank": "3",
+      "coingecko_coin_id": null,
+      "top_pool_liquidity_usd": "164022209.36",
+      "mint_authority": "none",
+      "freeze_authority": "none",
+      "token_program": "classic-spl-token",
+      "token_2022_extensions": "none",
+      "coingecko_listed": "no",
+      "coingecko_trust_score": "58.0",
+      "top10_holder_pct": "100.00",
+      "same_symbol_count": "3",
+      "_sources": {
+        "searched_symbol": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:28Z",
+          "status": "fresh"
+        },
+        "mint": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:28Z",
+          "status": "fresh"
+        },
+        "symbol": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:28Z",
+          "status": "fresh"
+        },
+        "name": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:28Z",
+          "status": "fresh"
+        },
+        "rank": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:28Z",
+          "status": "fresh"
+        },
+        "coingecko_coin_id": {
+          "source": "",
+          "fetched_at": null,
+          "status": "fresh",
+          "note": "CoinGecko does not list this token"
+        },
+        "top_pool_liquidity_usd": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:28Z",
+          "status": "fresh"
+        },
+        "mint_authority": {
+          "source": "Solana mainnet RPC getMultipleAccounts",
+          "fetched_at": "2026-12-05T04:38:28Z",
+          "status": "fresh"
+        },
+        "freeze_authority": {
+          "source": "Solana mainnet RPC getMultipleAccounts",
+          "fetched_at": "2026-12-05T04:38:28Z",
+          "status": "fresh"
+        },
+        "token_program": {
+          "source": "Solana mainnet RPC getMultipleAccounts",
+          "fetched_at": "2026-12-05T04:38:28Z",
+          "status": "fresh"
+        },
+        "token_2022_extensions": {
+          "source": "Solana mainnet RPC getMultipleAccounts",
+          "fetched_at": "2026-12-05T04:38:28Z",
+          "status": "fresh"
+        },
+        "coingecko_listed": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:28Z",
+          "status": "fresh"
+        },
+        "coingecko_trust_score": {
+          "source": "CoinGecko onchain API (pro) /networks/solana/tokens/{address}/info",
+          "fetched_at": "2026-12-05T04:38:29Z",
+          "status": "fresh"
+        },
+        "top10_holder_pct": {
+          "source": "CoinGecko onchain API (pro) /networks/solana/tokens/{address}/info",
+          "fetched_at": "2026-12-05T04:35:42Z",
+          "status": "fresh"
+        },
+        "same_symbol_count": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:28Z",
+          "status": "fresh"
+        }
+      }
+    },
+    {
+      "searched_symbol": "RENDER",
+      "mint": "H7PFDUjjFVXKnF4hmxYZc78N3mWmxni72jDHt99shkNz",
+      "symbol": "RENDER",
+      "name": "Render",
+      "rank": "4",
+      "coingecko_coin_id": null,
+      "top_pool_liquidity_usd": "36371030.64",
+      "mint_authority": "none",
+      "freeze_authority": "none",
+      "token_program": "classic-spl-token",
+      "token_2022_extensions": "none",
+      "coingecko_listed": "no",
+      "coingecko_trust_score": "48.1",
+      "top10_holder_pct": "100.00",
+      "same_symbol_count": "3",
+      "_sources": {
+        "searched_symbol": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:28Z",
+          "status": "fresh"
+        },
+        "mint": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:28Z",
+          "status": "fresh"
+        },
+        "symbol": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:28Z",
+          "status": "fresh"
+        },
+        "name": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:28Z",
+          "status": "fresh"
+        },
+        "rank": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:28Z",
+          "status": "fresh"
+        },
+        "coingecko_coin_id": {
+          "source": "",
+          "fetched_at": null,
+          "status": "fresh",
+          "note": "CoinGecko does not list this token"
+        },
+        "top_pool_liquidity_usd": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:28Z",
+          "status": "fresh"
+        },
+        "mint_authority": {
+          "source": "Solana mainnet RPC getMultipleAccounts",
+          "fetched_at": "2026-12-05T04:38:28Z",
+          "status": "fresh"
+        },
+        "freeze_authority": {
+          "source": "Solana mainnet RPC getMultipleAccounts",
+          "fetched_at": "2026-12-05T04:38:28Z",
+          "status": "fresh"
+        },
+        "token_program": {
+          "source": "Solana mainnet RPC getMultipleAccounts",
+          "fetched_at": "2026-12-05T04:38:28Z",
+          "status": "fresh"
+        },
+        "token_2022_extensions": {
+          "source": "Solana mainnet RPC getMultipleAccounts",
+          "fetched_at": "2026-12-05T04:38:28Z",
+          "status": "fresh"
+        },
+        "coingecko_listed": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:28Z",
+          "status": "fresh"
+        },
+        "coingecko_trust_score": {
+          "source": "CoinGecko onchain API (pro) /networks/solana/tokens/{address}/info",
+          "fetched_at": "2026-12-05T04:38:30Z",
+          "status": "fresh"
+        },
+        "top10_holder_pct": {
+          "source": "CoinGecko onchain API (pro) /networks/solana/tokens/{address}/info",
+          "fetched_at": "2026-12-05T03:09:21Z",
+          "status": "fresh"
+        },
+        "same_symbol_count": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:28Z",
+          "status": "fresh"
+        }
+      }
+    },
+    {
+      "searched_symbol": "HNT",
+      "mint": "hntyVP6YFm1Hg25TN9WGLqM12b8TQmcknKrdu1oxWux",
+      "symbol": "HNT",
+      "name": "Helium Network Token",
+      "rank": "1",
+      "coingecko_coin_id": "helium",
+      "top_pool_liquidity_usd": "183513.51",
+      "mint_authority": "set",
+      "freeze_authority": "none",
+      "token_program": "classic-spl-token",
+      "token_2022_extensions": "none",
+      "coingecko_listed": "yes",
+      "coingecko_trust_score": "66.3",
+      "top10_holder_pct": "28.33",
+      "same_symbol_count": "1",
+      "_sources": {
+        "searched_symbol": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:30Z",
+          "status": "fresh"
+        },
+        "mint": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:30Z",
+          "status": "fresh"
+        },
+        "symbol": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:30Z",
+          "status": "fresh"
+        },
+        "name": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:30Z",
+          "status": "fresh"
+        },
+        "rank": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:30Z",
+          "status": "fresh"
+        },
+        "coingecko_coin_id": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:30Z",
+          "status": "fresh"
+        },
+        "top_pool_liquidity_usd": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:30Z",
+          "status": "fresh"
+        },
+        "mint_authority": {
+          "source": "Solana mainnet RPC getMultipleAccounts",
+          "fetched_at": "2026-12-05T04:38:30Z",
+          "status": "fresh"
+        },
+        "freeze_authority": {
+          "source": "Solana mainnet RPC getMultipleAccounts",
+          "fetched_at": "2026-12-05T04:38:30Z",
+          "status": "fresh"
+        },
+        "token_program": {
+          "source": "Solana mainnet RPC getMultipleAccounts",
+          "fetched_at": "2026-12-05T04:38:30Z",
+          "status": "fresh"
+        },
+        "token_2022_extensions": {
+          "source": "Solana mainnet RPC getMultipleAccounts",
+          "fetched_at": "2026-12-05T04:38:30Z",
+          "status": "fresh"
+        },
+        "coingecko_listed": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:30Z",
+          "status": "fresh"
+        },
+        "coingecko_trust_score": {
+          "source": "CoinGecko onchain API (pro) /networks/solana/tokens/{address}/info",
+          "fetched_at": "2026-12-05T04:38:31Z",
+          "status": "fresh"
+        },
+        "top10_holder_pct": {
+          "source": "CoinGecko onchain API (pro) /networks/solana/tokens/{address}/info",
+          "fetched_at": "2026-12-05T04:38:25Z",
+          "status": "fresh"
+        },
+        "same_symbol_count": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:30Z",
+          "status": "fresh"
+        }
+      }
+    },
+    {
+      "searched_symbol": "HNT",
+      "mint": "9F4UatNR9XnvQVffUu6MojWEywTqwAwD1CtNL7Lht3pT",
+      "symbol": "HNT",
+      "name": "Helium",
+      "rank": "2",
+      "coingecko_coin_id": null,
+      "top_pool_liquidity_usd": "669376295.51",
+      "mint_authority": "none",
+      "freeze_authority": "none",
+      "token_program": "classic-spl-token",
+      "token_2022_extensions": "none",
+      "coingecko_listed": "no",
+      "coingecko_trust_score": "58.0",
+      "top10_holder_pct": "100.00",
+      "same_symbol_count": "1",
+      "_sources": {
+        "searched_symbol": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:30Z",
+          "status": "fresh"
+        },
+        "mint": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:30Z",
+          "status": "fresh"
+        },
+        "symbol": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:30Z",
+          "status": "fresh"
+        },
+        "name": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:30Z",
+          "status": "fresh"
+        },
+        "rank": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:30Z",
+          "status": "fresh"
+        },
+        "coingecko_coin_id": {
+          "source": "",
+          "fetched_at": null,
+          "status": "fresh",
+          "note": "CoinGecko does not list this token"
+        },
+        "top_pool_liquidity_usd": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:30Z",
+          "status": "fresh"
+        },
+        "mint_authority": {
+          "source": "Solana mainnet RPC getMultipleAccounts",
+          "fetched_at": "2026-12-05T04:38:30Z",
+          "status": "fresh"
+        },
+        "freeze_authority": {
+          "source": "Solana mainnet RPC getMultipleAccounts",
+          "fetched_at": "2026-12-05T04:38:30Z",
+          "status": "fresh"
+        },
+        "token_program": {
+          "source": "Solana mainnet RPC getMultipleAccounts",
+          "fetched_at": "2026-12-05T04:38:30Z",
+          "status": "fresh"
+        },
+        "token_2022_extensions": {
+          "source": "Solana mainnet RPC getMultipleAccounts",
+          "fetched_at": "2026-12-05T04:38:30Z",
+          "status": "fresh"
+        },
+        "coingecko_listed": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:30Z",
+          "status": "fresh"
+        },
+        "coingecko_trust_score": {
+          "source": "CoinGecko onchain API (pro) /networks/solana/tokens/{address}/info",
+          "fetched_at": "2026-12-05T04:38:31Z",
+          "status": "fresh"
+        },
+        "top10_holder_pct": {
+          "source": "CoinGecko onchain API (pro) /networks/solana/tokens/{address}/info",
+          "fetched_at": "2026-12-05T04:23:52Z",
+          "status": "fresh"
+        },
+        "same_symbol_count": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:30Z",
+          "status": "fresh"
+        }
+      }
+    },
+    {
+      "searched_symbol": "DRIFT",
+      "mint": "DriFtupJYLTosbwoN8koMbEYSx54aFAVLddWsbksjwg7",
+      "symbol": "DRIFT",
+      "name": "Drift",
+      "rank": "1",
+      "coingecko_coin_id": "drift-protocol",
+      "top_pool_liquidity_usd": "11205.34",
+      "mint_authority": "none",
+      "freeze_authority": "none",
+      "token_program": "classic-spl-token",
+      "token_2022_extensions": "none",
+      "coingecko_listed": "yes",
+      "coingecko_trust_score": "53.0",
+      "top10_holder_pct": "53.66",
+      "same_symbol_count": "2",
+      "_sources": {
+        "searched_symbol": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:32Z",
+          "status": "fresh"
+        },
+        "mint": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:32Z",
+          "status": "fresh"
+        },
+        "symbol": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:32Z",
+          "status": "fresh"
+        },
+        "name": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:32Z",
+          "status": "fresh"
+        },
+        "rank": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:32Z",
+          "status": "fresh"
+        },
+        "coingecko_coin_id": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:32Z",
+          "status": "fresh"
+        },
+        "top_pool_liquidity_usd": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:32Z",
+          "status": "fresh"
+        },
+        "mint_authority": {
+          "source": "Solana mainnet RPC getMultipleAccounts",
+          "fetched_at": "2026-12-05T04:38:32Z",
+          "status": "fresh"
+        },
+        "freeze_authority": {
+          "source": "Solana mainnet RPC getMultipleAccounts",
+          "fetched_at": "2026-12-05T04:38:32Z",
+          "status": "fresh"
+        },
+        "token_program": {
+          "source": "Solana mainnet RPC getMultipleAccounts",
+          "fetched_at": "2026-12-05T04:38:32Z",
+          "status": "fresh"
+        },
+        "token_2022_extensions": {
+          "source": "Solana mainnet RPC getMultipleAccounts",
+          "fetched_at": "2026-12-05T04:38:32Z",
+          "status": "fresh"
+        },
+        "coingecko_listed": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:32Z",
+          "status": "fresh"
+        },
+        "coingecko_trust_score": {
+          "source": "CoinGecko onchain API (pro) /networks/solana/tokens/{address}/info",
+          "fetched_at": "2026-12-05T04:38:32Z",
+          "status": "fresh"
+        },
+        "top10_holder_pct": {
+          "source": "CoinGecko onchain API (pro) /networks/solana/tokens/{address}/info",
+          "fetched_at": "2026-12-05T04:22:37Z",
+          "status": "fresh"
+        },
+        "same_symbol_count": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:32Z",
+          "status": "fresh"
+        }
+      }
+    },
+    {
+      "searched_symbol": "DRIFT",
+      "mint": "HV2SQgzSPAWm35Cg8NQCVQEiHygqHntVba7jkoWgpump",
+      "symbol": "DRIFT",
+      "name": "Driftnook",
+      "rank": "2",
+      "coingecko_coin_id": null,
+      "top_pool_liquidity_usd": "1287.57",
+      "mint_authority": "none",
+      "freeze_authority": "none",
+      "token_program": "token-2022",
+      "token_2022_extensions": "metadataPointer, tokenMetadata",
+      "coingecko_listed": "no",
+      "coingecko_trust_score": "23.9",
+      "top10_holder_pct": "100.00",
+      "same_symbol_count": "2",
+      "_sources": {
+        "searched_symbol": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:32Z",
+          "status": "fresh"
+        },
+        "mint": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:32Z",
+          "status": "fresh"
+        },
+        "symbol": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:32Z",
+          "status": "fresh"
+        },
+        "name": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:32Z",
+          "status": "fresh"
+        },
+        "rank": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:32Z",
+          "status": "fresh"
+        },
+        "coingecko_coin_id": {
+          "source": "",
+          "fetched_at": null,
+          "status": "fresh",
+          "note": "CoinGecko does not list this token"
+        },
+        "top_pool_liquidity_usd": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:32Z",
+          "status": "fresh"
+        },
+        "mint_authority": {
+          "source": "Solana mainnet RPC getMultipleAccounts",
+          "fetched_at": "2026-12-05T04:38:32Z",
+          "status": "fresh"
+        },
+        "freeze_authority": {
+          "source": "Solana mainnet RPC getMultipleAccounts",
+          "fetched_at": "2026-12-05T04:38:32Z",
+          "status": "fresh"
+        },
+        "token_program": {
+          "source": "Solana mainnet RPC getMultipleAccounts",
+          "fetched_at": "2026-12-05T04:38:32Z",
+          "status": "fresh"
+        },
+        "token_2022_extensions": {
+          "source": "Solana mainnet RPC getMultipleAccounts",
+          "fetched_at": "2026-12-05T04:38:32Z",
+          "status": "fresh"
+        },
+        "coingecko_listed": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:32Z",
+          "status": "fresh"
+        },
+        "coingecko_trust_score": {
+          "source": "CoinGecko onchain API (pro) /networks/solana/tokens/{address}/info",
+          "fetched_at": "2026-12-05T04:38:33Z",
+          "status": "fresh"
+        },
+        "top10_holder_pct": {
+          "source": "CoinGecko onchain API (pro) /networks/solana/tokens/{address}/info",
+          "fetched_at": "2026-12-05T00:28:48Z",
+          "status": "fresh"
+        },
+        "same_symbol_count": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:32Z",
+          "status": "fresh"
+        }
+      }
+    },
+    {
+      "searched_symbol": "DRIFT",
+      "mint": "Fi6EaNnJK71FJodRcXpburZ4vvUTg6okeXwcBgZopump",
+      "symbol": "DRIFT",
+      "name": "Driftland",
+      "rank": "3",
+      "coingecko_coin_id": null,
+      "top_pool_liquidity_usd": "1271.80",
+      "mint_authority": "none",
+      "freeze_authority": "none",
+      "token_program": "token-2022",
+      "token_2022_extensions": "metadataPointer, tokenMetadata",
+      "coingecko_listed": "no",
+      "coingecko_trust_score": "23.9",
+      "top10_holder_pct": "100.00",
+      "same_symbol_count": "2",
+      "_sources": {
+        "searched_symbol": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:32Z",
+          "status": "fresh"
+        },
+        "mint": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:32Z",
+          "status": "fresh"
+        },
+        "symbol": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:32Z",
+          "status": "fresh"
+        },
+        "name": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:32Z",
+          "status": "fresh"
+        },
+        "rank": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:32Z",
+          "status": "fresh"
+        },
+        "coingecko_coin_id": {
+          "source": "",
+          "fetched_at": null,
+          "status": "fresh",
+          "note": "CoinGecko does not list this token"
+        },
+        "top_pool_liquidity_usd": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:32Z",
+          "status": "fresh"
+        },
+        "mint_authority": {
+          "source": "Solana mainnet RPC getMultipleAccounts",
+          "fetched_at": "2026-12-05T04:38:32Z",
+          "status": "fresh"
+        },
+        "freeze_authority": {
+          "source": "Solana mainnet RPC getMultipleAccounts",
+          "fetched_at": "2026-12-05T04:38:32Z",
+          "status": "fresh"
+        },
+        "token_program": {
+          "source": "Solana mainnet RPC getMultipleAccounts",
+          "fetched_at": "2026-12-05T04:38:32Z",
+          "status": "fresh"
+        },
+        "token_2022_extensions": {
+          "source": "Solana mainnet RPC getMultipleAccounts",
+          "fetched_at": "2026-12-05T04:38:32Z",
+          "status": "fresh"
+        },
+        "coingecko_listed": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:32Z",
+          "status": "fresh"
+        },
+        "coingecko_trust_score": {
+          "source": "CoinGecko onchain API (pro) /networks/solana/tokens/{address}/info",
+          "fetched_at": "2026-12-05T04:38:33Z",
+          "status": "fresh"
+        },
+        "top10_holder_pct": {
+          "source": "CoinGecko onchain API (pro) /networks/solana/tokens/{address}/info",
+          "fetched_at": "2026-12-05T00:28:48Z",
+          "status": "fresh"
+        },
+        "same_symbol_count": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:32Z",
+          "status": "fresh"
+        }
+      }
+    },
+    {
+      "searched_symbol": "KMNO",
+      "mint": "KMNo3nJsBXfcpJTVhZcXLW7RmTwTt4GVFE7suUBo9sS",
+      "symbol": "KMNO",
+      "name": "Kamino",
+      "rank": "1",
+      "coingecko_coin_id": "kamino",
+      "top_pool_liquidity_usd": "1236238.25",
+      "mint_authority": "none",
+      "freeze_authority": "none",
+      "token_program": "classic-spl-token",
+      "token_2022_extensions": "none",
+      "coingecko_listed": "yes",
+      "coingecko_trust_score": "65.1",
+      "top10_holder_pct": "52.58",
+      "same_symbol_count": "0",
+      "_sources": {
+        "searched_symbol": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:33Z",
+          "status": "fresh"
+        },
+        "mint": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:33Z",
+          "status": "fresh"
+        },
+        "symbol": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:33Z",
+          "status": "fresh"
+        },
+        "name": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:33Z",
+          "status": "fresh"
+        },
+        "rank": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:33Z",
+          "status": "fresh"
+        },
+        "coingecko_coin_id": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:33Z",
+          "status": "fresh"
+        },
+        "top_pool_liquidity_usd": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:33Z",
+          "status": "fresh"
+        },
+        "mint_authority": {
+          "source": "Solana mainnet RPC getMultipleAccounts",
+          "fetched_at": "2026-12-05T04:38:33Z",
+          "status": "fresh"
+        },
+        "freeze_authority": {
+          "source": "Solana mainnet RPC getMultipleAccounts",
+          "fetched_at": "2026-12-05T04:38:33Z",
+          "status": "fresh"
+        },
+        "token_program": {
+          "source": "Solana mainnet RPC getMultipleAccounts",
+          "fetched_at": "2026-12-05T04:38:33Z",
+          "status": "fresh"
+        },
+        "token_2022_extensions": {
+          "source": "Solana mainnet RPC getMultipleAccounts",
+          "fetched_at": "2026-12-05T04:38:33Z",
+          "status": "fresh"
+        },
+        "coingecko_listed": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:33Z",
+          "status": "fresh"
+        },
+        "coingecko_trust_score": {
+          "source": "CoinGecko onchain API (pro) /networks/solana/tokens/{address}/info",
+          "fetched_at": "2026-12-05T04:38:34Z",
+          "status": "fresh"
+        },
+        "top10_holder_pct": {
+          "source": "CoinGecko onchain API (pro) /networks/solana/tokens/{address}/info",
+          "fetched_at": "2026-12-05T04:36:25Z",
+          "status": "fresh"
+        },
+        "same_symbol_count": {
+          "source": "CoinGecko onchain API (pro) /search/pools",
+          "fetched_at": "2026-12-05T04:38:33Z",
+          "status": "fresh"
+        }
+      }
+    }
+  ]
+}

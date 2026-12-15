@@ -1,32 +1,39 @@
-import { PrivyProvider } from '@privy-io/expo'
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
-import { AppIdentity, createSolanaDevnet, MobileWalletProvider } from '@wallet-ui/react-native-kit'
-import { HeroUINativeProvider } from 'heroui-native/provider'
+import { CDPHooksProvider, type Config } from '@coinbase/cdp-hooks'
+import { MobileWalletProvider } from '@wallet-ui/react-native-kit'
 import { ReactNode } from 'react'
-import { GestureHandlerRootView } from 'react-native-gesture-handler'
 
-const cluster = createSolanaDevnet()
-const identity: AppIdentity = { name: 'Kobby', uri: 'kobby://kobby' }
-const privyAppId = process.env.EXPO_PUBLIC_PRIVY_APP_ID
-const privyClientId = process.env.EXPO_PUBLIC_PRIVY_CLIENT_ID
-const queryClient = new QueryClient()
+import { APP_IDENTITY, MAINNET_RPC } from '@/lib/wallet/types'
+
+import { CdpSignOutBridge, CdpSignerBridge, baseCdpConfig, cdpConfigured } from './cdp-shared'
+
+// Two ways in, nested: Coinbase's CDP embedded wallets outside (email, Google, Apple: the person
+// gets a Solana wallet without installing anything), the Mobile Wallet Adapter inside (Phantom,
+// Solflare, the Seeker wallet). CDP mounts only when its project id is set; without it the app still
+// runs on the wallets alone. The query client and gesture root live in app/_layout.tsx.
+export { cdpConfigured }
+
+/** Where Google and Apple hand the person back to the app. Also listed in the CDP Portal's domains. */
+export const CDP_OAUTH_CALLBACK = 'kobby://oauth-callback'
+
+const cdpConfig: Config = { ...baseCdpConfig, nativeOAuthCallback: CDP_OAUTH_CALLBACK }
+
+const cluster = {
+  id: 'solana:mainnet' as const,
+  url: MAINNET_RPC,
+  urlWs: 'wss://api.mainnet-beta.solana.com',
+}
 
 export function AppProviders({ children }: { children: ReactNode }) {
-  if (!privyAppId || !privyClientId) {
-    throw new Error('Missing Privy environment variables')
-  }
-
+  const wallet = (
+    <MobileWalletProvider cluster={cluster} identity={APP_IDENTITY}>
+      {children}
+    </MobileWalletProvider>
+  )
+  if (!cdpConfigured) return wallet
   return (
-    <GestureHandlerRootView className="flex-1">
-      <HeroUINativeProvider config={{ devInfo: { stylingPrinciples: false } }}>
-        <QueryClientProvider client={queryClient}>
-          <PrivyProvider appId={privyAppId} clientId={privyClientId}>
-            <MobileWalletProvider cluster={cluster} identity={identity}>
-              {children}
-            </MobileWalletProvider>
-          </PrivyProvider>
-        </QueryClientProvider>
-      </HeroUINativeProvider>
-    </GestureHandlerRootView>
+    <CDPHooksProvider config={cdpConfig}>
+      <CdpSignOutBridge />
+      <CdpSignerBridge>{wallet}</CdpSignerBridge>
+    </CDPHooksProvider>
   )
 }
