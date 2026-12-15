@@ -3,6 +3,10 @@
 // tests/i18n-catalog.test.ts. A function not listed here is called with one name, "Phantom".
 export const FIXTURES: Record<string, unknown[]> = {
   "review.screen.vaultCheckPassed": ["Steakhouse USDC"],
+  "review.relayPreview.usdcOut": ["0.10"],
+  "review.relayPreview.usdcIn": ["0.10"],
+  "review.relayPreview.usdcTo": ["0.10", "maria.skr"],
+  "review.relayPreview.feePaid": ["0"],
   "review.screen.signMany": [3],
   "review.screen.transactionOf": [2, 3],
   "review.screen.signature": ["4Nd1mBq9"],

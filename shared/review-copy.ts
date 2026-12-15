@@ -46,6 +46,23 @@ export const REVIEW_SCREEN_COPY = {
   amountIn: (label: string, unit: string) => `${label} in ${unit}`,
 } as const;
 
+/**
+ * "Checked on this phone" on a fee-relayed review (lib/wallet/relay-preview.ts). Amounts arrive
+ * formatted; `who` is the .skr name or short address the review shows. `walletNote` explains the
+ * sheet some wallets show when Plunko's fee service has signed first.
+ */
+export const RELAY_PREVIEW_COPY = {
+  title: "Checked on this phone",
+  usdcOut: (amount: string) => `−${amount} USDC from your wallet`,
+  usdcIn: (amount: string) => `+${amount} USDC to your wallet`,
+  usdcTo: (amount: string, who: string) => `+${amount} USDC to ${who}`,
+  sharesIn: "Vault shares arrive in your wallet",
+  sharesOut: "Vault shares leave your wallet",
+  feePaid: (sol: string) => `Network fee: paid by Plunko (${sol} SOL from you)`,
+  walletNote:
+    "Your wallet may say it couldn't preview this payment, because Plunko pays the network fee. The numbers above are checked on this phone.",
+} as const;
+
 export const WALLET_ROW_COPY = {
   connect: "Connect your wallet",
   copy: "Copy",

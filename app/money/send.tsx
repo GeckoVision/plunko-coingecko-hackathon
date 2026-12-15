@@ -2,15 +2,18 @@ import * as Clipboard from "expo-clipboard";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { router, useLocalSearchParams, type Href } from "expo-router";
 import { useMemo, useState } from "react";
-import { Linking, ScrollView, Text, TextInput, View } from "react-native";
+import { Linking, Platform, ScrollView, Text, TextInput, View } from "react-native";
 
+import { RelayPreviewBlock } from "@/components/kobby/relay-preview";
 import { AdvancedDisclosure, CoinGeckoAttribution } from "@/components/kobby/trust";
 import { BackButton, Button, Card, Eyebrow, K } from "@/components/kobby/ui";
 import { ScreenContainer } from "@/components/screen-container";
 import { FONT } from "@/lib/font-names";
 import { useT } from "@/lib/i18n/use-copy";
 import { useKobby } from "@/lib/state/kobby-store";
-import { readWalletFunds, rpcFunds, rpcLandedTransaction } from "@/lib/wallet/device-reads";
+import { phoneRpc, readWalletFunds, rpcFunds, rpcLandedTransaction, rpcSimulator } from "@/lib/wallet/device-reads";
+import { previewRelaySend, relayPreviewShown, relayWalletNoteShown } from "@/lib/wallet/relay-preview";
+import { feeRoute } from "@/shared/fee-route";
 import { shortWallet } from "@/lib/wallet/today-wallet";
 import { PLUNKO_WALLET_SIGN_SOON } from "@/lib/wallet/wallet-source";
 import { trpc } from "@/lib/trpc";
@@ -66,8 +69,9 @@ export default function SendScreen() {
   const t = useT();
   const words = t.copy.moneyMove.send;
   const owner = wallet.connected ? wallet.address : null;
-  // The sign-in wallet sends through Plunko's fee relay; the note shows only while it is off.
-  const relay = trpc.kobby.relayConfig.useQuery(undefined, { enabled: wallet.source === "plunko", staleTime: 60_000, retry: 1 });
+  // The sign-in wallet sends through Plunko's fee relay; the note shows only while it is off. A
+  // wallet app reads it too, for the relay's "Checked on this phone" block on the review.
+  const relay = trpc.kobby.relayConfig.useQuery(undefined, { enabled: wallet.source === "plunko" || wallet.source === "wallet-app", staleTime: 60_000, retry: 1 });
   const queryClient = useQueryClient();
   const utils = trpc.useUtils();
   // A code from Scan to pay arrives whole and is read again here, so this screen trusts only what
@@ -136,6 +140,26 @@ export default function SendScreen() {
     retry: 3,
   });
   const landedOk = landed.data ? landed.data.meta.err === null : null;
+  // On the fee relay: this phone simulates the USDC send as the relay compiles it (Kora pays) and
+  // the review shows what moves, because some wallets won't preview a transaction Kora has
+  // already signed. Display only; onSend builds, checks and signs exactly as before.
+  const koraPayer = relay.data?.feePayer ?? null;
+  const onRelay = Boolean(koraPayer) && feeRoute({ source: wallet.source, relay: relay.data }) === "relay" && relayPreviewShown(wallet.source, Platform.OS);
+  const relayPreview = useQuery({
+    queryKey: ["relay-preview", review?.owner ?? null, review?.recipient ?? null, review ? String(review.atomic) : null, review?.references?.join(",") ?? null, koraPayer],
+    queryFn: () =>
+      previewRelaySend(review as SendRequest, {
+        feePayer: koraPayer as string,
+        getLatestBlockhash: async () => {
+          const { context, value } = await phoneRpc().getLatestBlockhash().send();
+          return { blockhash: value.blockhash, lastValidBlockHeight: value.lastValidBlockHeight, slot: context.slot };
+        },
+        simulate: rpcSimulator(),
+      }),
+    enabled: Boolean(review) && onRelay && !signature,
+    staleTime: 30_000,
+    retry: false,
+  });
 
   async function onSend() {
     if (!review && !solReview) return;
@@ -218,6 +242,13 @@ export default function SendScreen() {
             ) : null}
             {scanned && review.recipient === scanned.recipient && scanned.label ? <Text className="font-sans text-[13px] leading-5 text-muted">{scanWords.codeLabel(scanned.label)}</Text> : null}
             <Text className="font-sans text-[13px] leading-5 text-muted">{words.checkUsdc}</Text>
+            {onRelay ? (
+              <RelayPreviewBlock
+                preview={relayPreview.data}
+                recipientLabel={reviewName ?? shortWallet(review.recipient)}
+                walletNote={relayWalletNoteShown(wallet.source)}
+              />
+            ) : null}
             <Button label={busy ? words.waitingWallet : words.signSend} icon="arrow-up" loading={busy} disabled={busy} onPress={onSend} />
             <Button label={words.change} variant="ghost" disabled={busy} onPress={() => setReview(null)} />
           </Card>

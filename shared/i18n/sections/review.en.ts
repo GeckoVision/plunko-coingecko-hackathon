@@ -5,13 +5,14 @@
 import { PLUNKO_WALLET_BODY, PLUNKO_WALLET_TITLE, WALLET_IDLE_AT_SIGN, WALLET_STATUS_COPY } from "../../../lib/wallet/today-wallet";
 import { planPart } from "../../best-fit";
 import { BUY_REVIEW_COPY } from "../../buy";
-import { REVIEW_SCREEN_COPY, WALLET_ROW_COPY } from "../../review-copy";
+import { RELAY_PREVIEW_COPY, REVIEW_SCREEN_COPY, WALLET_ROW_COPY } from "../../review-copy";
 import { RPC_COPY } from "../../rpc-error";
 import { DEPOSITS_BANNERS, VAULT_LINES, VAULT_REASONS, VAULT_SCREEN_COPY } from "../../vault";
 import { WALLET_MESSAGE_LINES, WALLET_MESSAGES } from "../../wallet-messages";
 
 export const reviewEn = {
   screen: REVIEW_SCREEN_COPY,
+  relayPreview: RELAY_PREVIEW_COPY,
   buy: BUY_REVIEW_COPY,
   walletRow: {
     ...WALLET_ROW_COPY,

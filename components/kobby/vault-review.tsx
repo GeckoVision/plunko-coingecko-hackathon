@@ -1,15 +1,17 @@
 import { Ionicons } from "@expo/vector-icons";
 import { useEffect, useRef } from "react";
-import { Text, View } from "react-native";
+import { Platform, Text, View } from "react-native";
 
 import { Row } from "@/components/kobby/buy-ui";
 import { ErrorNote } from "@/components/kobby/plan-ui";
+import { RelayPreviewBlock } from "@/components/kobby/relay-preview";
 import { ReceiptCard, ReviewCosts, TechnicalDetails, TestRunLine } from "@/components/kobby/trade-review";
 import { SignerLine } from "@/components/kobby/trust";
 import { Button, Card, Eyebrow, K } from "@/components/kobby/ui";
 import { track } from "@/lib/data/events";
 import { useT } from "@/lib/i18n/use-copy";
 import { PLUNKO_FEE_BPS } from "@/lib/wallet/phone-policy";
+import { relayPreviewShown, relayWalletNoteShown } from "@/lib/wallet/relay-preview";
 import type { SentTransaction } from "@/lib/wallet/trade-send";
 import { useVaultLandedChecks, useVaultReview } from "@/lib/wallet/use-trade-review";
 import { useWallet } from "@/lib/wallet/wallet-provider";
@@ -144,6 +146,12 @@ export function VaultReview({
         )}
         <TechnicalDetails simulations={simulations} sizes={review.sizes} guardDetails={guardLine?.details ?? null} />
       </Card>
+
+      {/* The fee relay: what this phone's simulation of the relay's bytes moves, and why a wallet
+          app's own sheet may not preview it (lib/wallet/relay-preview.ts). Nothing when unreadable. */}
+      {prepared.relayPaid === true && relayPreviewShown(wallet.source, Platform.OS) ? (
+        <RelayPreviewBlock preview={review.preview} walletNote={relayWalletNoteShown(wallet.source)} />
+      ) : null}
 
       <ReviewCosts checking={review.checking} networkFee={review.networkFee} accountCost={review.accountCost} relayPaid={prepared.relayPaid === true} />
 

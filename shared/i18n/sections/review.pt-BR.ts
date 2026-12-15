@@ -4,6 +4,17 @@
 import type { Catalog } from "../catalog";
 
 export const reviewPt = {
+  relayPreview: {
+    title: "Conferido neste celular",
+    usdcOut: (amount: string) => `−${amount} USDC da sua conta`,
+    usdcIn: (amount: string) => `+${amount} USDC para a sua conta`,
+    usdcTo: (amount: string, who: string) => `+${amount} USDC para ${who}`,
+    sharesIn: "Cotas do cofre entram na sua conta",
+    sharesOut: "Cotas do cofre saem da sua conta",
+    feePaid: (sol: string) => `Taxa da rede: paga pelo Plunko (${sol} SOL saem de você)`,
+    walletNote:
+      "A sua carteira pode dizer que não conseguiu mostrar uma prévia deste pagamento, porque o Plunko paga a taxa da rede. Os valores acima foram conferidos neste celular.",
+  },
   screen: {
     yourDeposit: "O seu depósito",
     yourWithdrawal: "A sua retirada",

@@ -5,6 +5,17 @@
 import type { Catalog } from "../catalog";
 
 export const reviewEs = {
+  relayPreview: {
+    title: "Revisado en este teléfono",
+    usdcOut: (amount: string) => `−${amount} USDC de tu cuenta`,
+    usdcIn: (amount: string) => `+${amount} USDC a tu cuenta`,
+    usdcTo: (amount: string, who: string) => `+${amount} USDC a ${who}`,
+    sharesIn: "Participaciones de la bóveda entran a tu cuenta",
+    sharesOut: "Participaciones de la bóveda salen de tu cuenta",
+    feePaid: (sol: string) => `Comisión de red: la paga Plunko (${sol} SOL salen de ti)`,
+    walletNote:
+      "Tu billetera puede decir que no pudo mostrar una vista previa de este pago, porque Plunko paga la comisión de red. Los montos de arriba se revisaron en este teléfono.",
+  },
   screen: {
     yourDeposit: "Tu depósito",
     yourWithdrawal: "Tu retiro",

@@ -29,10 +29,12 @@ import {
 import { openFacts, ownerAta, type TradeGuardResult, type TradeRequest } from "./trade-guard";
 import { verifyLanded, verifyVaultLanded, type LandedCheck } from "./trade-landed";
 import { networkFeeLamports } from "./network-fee";
-import { phoneCheck, type DeviceReads } from "./trade-phone";
+import { phoneCheck, type DeviceReads, type PhoneSimulation, type PhoneSimulator } from "./trade-phone";
 import { compileWithTables, TradeRefusal, type SentTransaction, type TableGroup, type TradeCheck } from "./trade-send";
 import { guardView, RELAY_OFF, sponsorShareRent } from "./relay-send";
 import { vaultPhoneCheck } from "./vault-phone";
+import { vaultOwnerAccounts } from "./vault-balances";
+import { vaultPreviewFromWatched, type RelayPreview } from "./relay-preview";
 import { trpc } from "../trpc";
 import { getApiBaseUrl } from "../../constants/api";
 import { useWallet } from "./wallet-provider";
@@ -226,9 +228,11 @@ export type VaultReviewState = {
   funding: FundingResult | null;
   networkFee: bigint | null;
   accountCost: AccountCost | null;
+  /** On the fee relay: what this phone's simulation of the relay's bytes moves, once the check passed. */
+  preview: RelayPreview | null;
 };
 
-const VAULT_EMPTY: VaultReviewState = { checking: false, guard: null, sizes: [], funding: null, networkFee: null, accountCost: null };
+const VAULT_EMPTY: VaultReviewState = { checking: false, guard: null, sizes: [], funding: null, networkFee: null, accountCost: null, preview: null };
 
 function vaultGroupsOf(prepared: VaultPreparation): TableGroup[] {
   return prepared.groups.map((group) => ({ instructions: group.instructions, addressLookupTableAddresses: group.addressLookupTableAddresses ?? [] }));
@@ -285,17 +289,34 @@ export function useVaultReview(request: VaultRequest | null, prepared: VaultPrep
         const sizes = compiled.map((group) => group.sizeBytes);
         const over = sizes.find((size) => size > MAX_TRANSACTION_BYTES);
         const viewed = compiled.map((group) => group.instructions);
+        // The check's own simulation, kept so the card can show what it moved (display only).
+        const seen: { run: PhoneSimulation | null } = { run: null };
+        const simulator = rpcSimulator();
+        const simulate: PhoneSimulator = async (wire, watch) => {
+          const run = await simulator(wire, watch);
+          seen.run = run;
+          return run;
+        };
         const guard: TradeGuardResult =
           over !== undefined
             ? { ok: false, reason: `The transaction is ${over} bytes; Solana accepts at most ${MAX_TRANSACTION_BYTES}.` }
-            : await vaultCheck(request, prepared)({
+            : await vaultPhoneCheck(request, prepared, { simulate })({
                 groups: kora ? guardView(viewed, request.owner, kora, mint) : viewed,
                 transactionBytes: sizes,
                 staticAccounts: compiled.map((group) => group.staticAccounts),
                 wireTransactions: compiled.map((group) => group.wireBase64),
               });
         const networkFee = networkFeeLamports(compiled.map((group) => group.instructions));
-        return { checking: false, guard, sizes, funding, networkFee, accountCost: vaultAccountCost(prepared) };
+        // Display only: a preview that can't be read is no preview, never a failed check.
+        const vault = vaultByAddress(request.vault);
+        const run = seen.run;
+        const preview =
+          kora && guard.ok && run?.ok && vault
+            ? await vaultOwnerAccounts(request.owner, vault)
+                .then((accounts) => vaultPreviewFromWatched(run.watched, accounts, vault))
+                .catch(() => null)
+            : null;
+        return { checking: false, guard, sizes, funding, networkFee, accountCost: vaultAccountCost(prepared), preview };
       } catch (error) {
         return {
           ...VAULT_EMPTY,
