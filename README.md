@@ -26,11 +26,27 @@ Track: Seeker Mobile Apps with CoinGecko Data (Superteam Long Tail).
 | **Why a phone** | Seed Vault signs. The camera pays a QR code. The phone tells you when the dollar moves. |
 | **CoinGecko** | Every price in the app: your dollars in your currency, the past year, the weekly news, the notifications. |
 
-<p align="center">
-  <img src="docs/images/screenshot-1-home.png" width="200" alt="Home: the wallet balance in dollars and in reais at CoinGecko's price, with Add, Receive, Pay, Send and Pot" />
-  <img src="docs/images/screenshot-2-simulate.png" width="200" alt="Simulate: what saving earlier would have done, on real past data" />
-  <img src="docs/images/screenshot-3-sign.png" width="200" alt="Checked before you sign: real USDC, then a free signed promise, then the first deposit" />
-</p>
+## How it works, in four steps
+
+1. **Try it first.** Simulate shows what saving earlier would have done, on real past prices.
+2. **Sign your goal, then deposit.** Seed Vault signs with your fingerprint. Plunko pays the network fee.
+3. **Watch your dollars.** Home shows them in your currency, at CoinGecko's price.
+4. **Pay with the camera.** Scan a QR code and sign. The phone also tells you when the dollar moves.
+
+<table>
+  <tr>
+    <th align="center">1. Try it first</th>
+    <th align="center">2. Sign and deposit</th>
+    <th align="center">3. Watch your dollars</th>
+    <th align="center">4. Pay with the camera</th>
+  </tr>
+  <tr>
+    <td align="center" valign="top"><img src="docs/images/screenshot-2-simulate.png" width="190" alt="Simulate: what saving earlier would have done, on real past data" /></td>
+    <td align="center" valign="top"><img src="docs/images/screenshot-3-sign.png" width="190" alt="Checked before you sign: real USDC, then a free signed promise, then the first deposit" /></td>
+    <td align="center" valign="top"><img src="docs/images/screenshot-1-home.png" width="190" alt="Home: the wallet balance in dollars and in reais at CoinGecko's price, with Add, Receive, Pay, Send and Pot" /></td>
+    <td align="center" valign="top"><img src="docs/images/screenshot-4-pay.png" width="190" alt="Scan to pay: what will move, the payee, and the amount in reais at CoinGecko's price, before the wallet signs" /></td>
+  </tr>
+</table>
 
 <p align="center"><img src="docs/images/notification-dollar-rose.png" width="520" alt="A Plunko notification on a Seeker: The dollar rose 1.4% this week" /></p>
 
